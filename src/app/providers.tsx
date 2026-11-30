@@ -60,7 +60,7 @@
  *   theme and a density.
  * - P-4: no statement here claims that the application establishes a configuration, prevents a copy
  *   or resists an edit.
- * - P-7: the product's own vocabulary only — Site Intelligence and the FileMap canvas — and no
+ * - P-7: the product's own vocabulary only — Site Intelligence and the Map canvas — and no
  *   company, customer or model name of the real world.
  *
  * No test hook. Nothing here reads a query parameter, a global or a flag to change behaviour, and no
@@ -89,7 +89,7 @@ import { observeWriteReads } from '../services/write-reads';
  *
  * Seven values, each owned by exactly one surface and read by several: the active role (the role
  * switcher, read by this file for the theme's default density), the scope filters (the top bar, read
- * by every list call and aggregate), the selected node (both FileMap canvas lenses), the wall-mode
+ * by every list call and aggregate), the selected node (both Map canvas lenses), the wall-mode
  * flag (the canvas), the simulation popover's open state (the badge and the popover itself), the one
  * sentence the shell announces after an action that closes its own panel, and the count of
  * demonstration resets that a screen holding a view choice of its own reads its choice against.
@@ -134,7 +134,7 @@ export interface ShellState {
   scope: Scope;
 
   /**
-   * The node selected on the FileMap canvas, or `null` when nothing is selected.
+   * The node selected on the Map canvas, or `null` when nothing is selected.
    *
    * One selection serves both lenses (AAP 0.12.4): switching between the map and the graph keeps the
    * record under the reader's attention, so the value is an identifier rather than a lens-specific

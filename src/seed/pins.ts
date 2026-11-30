@@ -1,5 +1,5 @@
 /**
- * The evidence pins of the FileMap canvas: the reviewable claims attached to its nodes, and the
+ * The evidence pins of the Map canvas: the reviewable claims attached to its nodes, and the
  * per-node counts the canvas badges from.
  *
  * Fixing inputs:

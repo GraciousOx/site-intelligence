@@ -4,7 +4,7 @@ What follows is the delivery, the evidence behind it, what remains open, and wha
 
 ## 1.1 Project Overview
 
-Site Intelligence, by Gracious Intelligence, is a decision workspace for manufacturers running several plants. A planner sees a disruption, sees what it touches, compares response options with their arithmetic, approves one, watches a simulated write-back, and reads the audit record. The workspace is the FileMap canvas: a map lens and a dependency-graph lens over one scope.
+Site Intelligence, by Gracious Intelligence, is a decision workspace for manufacturers running several plants. A planner sees a disruption, sees what it touches, compares response options with their arithmetic, approves one, watches a simulated write-back, and reads the audit record. The workspace is the Map canvas: a map lens and a dependency-graph lens over one scope.
 
 One Vite application on React 19 and strict TypeScript: no server, database, model call or sign-in. An in-browser backend sits behind one typed service interface, and a pure domain core owns every number.
 
@@ -95,7 +95,7 @@ The hours below are the plan's own scope: 1,481 hours of delivered work across 2
 | Append-only hash chain and verification | 30 | Canonical JSON, SHA-256 through the platform digest, chain append and a verification that reports every break; 1 suite, 21 tests |
 | Policy engine and permission matrix | 42 | Four evaluated policies with POL-009 declared and never evaluated, the permission matrix with plant scoping, prototype-safe lookups and the forbidden card that mirrors a refusal; 1 suite, 82 tests |
 | Screens SCR-01 to SCR-07 | 240 | Overview, exception queue, investigation, scenario comparison, approvals and audit, evidence assistant, sovereignty and policies — each with its charts, tables, primary action and fixed empty or disabled text; 14 suites, 481 tests |
-| FileMap canvas SCR-12 | 96 | Map lens with three zoom levels and five view presets, graph lens with six lanes, dimming and path tracing, selection carried across lenses, timeline dock, pins by state, wall mode and a table view on both lenses; 4 suites, 70 tests |
+| Map canvas SCR-12 | 96 | Map lens with three zoom levels and five view presets, graph lens with six lanes, dimming and path tracing, selection carried across lenses, timeline dock, pins by state, wall mode and a table view on both lenses; 4 suites, 70 tests |
 | Competitive atlas SCR-13 | 78 | Pack banner, selectors, competitor network, five-axis radar, chokepoint table, chokepoint alert strip, canvas overlay and halos, and the brief export; 3 suites, 60 tests |
 | Evidence drawer and reference families | 54 | The four-section drawer with focus trapping and focus return, nine record families plus the solver-case family, redaction and the refusal wording for an unresolved reference |
 | Seven screen states and the simulation popover | 36 | One boundary with a rendering per state, nine triggers reachable only from the single popover, the tampered event and the emptied queue |
@@ -171,7 +171,7 @@ Driven in headless Chromium against the production bundle served by `vite previe
 - ✅ Shell, navigation and persona switching — the top bar, the 13 entries in three groups, the role switcher, the theme and density switches, and the identifier search all operate; switching persona moves the session to that persona's entry route without a reload.
 - ✅ Planner journey end to end — disruption → impact chain → options with their arithmetic → approval requested as one persona and decided as another → simulated write-back steps → the audit record naming both, with the on-screen figures equal to the solver's output.
 - ✅ The seven states — loading, empty, stale, partial, offline, forbidden and conflicting update all render, driven only from the single simulation popover; the conflicting-update state replaces the record and the emptied queue leaves the queue and the overview agreeing that nothing is open.
-- ✅ FileMap canvas — map and graph lenses over one selection, three zoom levels, five view presets, pins by state, the timeline dock resolving the exception a selected plant answers, wall mode, and the table view on both lenses.
+- ✅ Map canvas — map and graph lenses over one selection, three zoom levels, five view presets, pins by state, the timeline dock resolving the exception a selected plant answers, wall mode, and the table view on both lenses.
 - ✅ Competitive atlas — the simulated-pack banner, the product-class selector, the network with shared chokepoints, the five-axis radar with separately labelled series, the chokepoint table, the alert strip and the brief download.
 - ✅ Accessibility — axe with the four WCAG tags on every route in both themes, zero serious or critical violations, keyboard operation with a visible focus ring throughout.
 - ✅ Offline containment and the built bundle — no request to a foreign origin on any route in either theme; 32 built files and 26 served assets carry no barred product name, no real vendor name, no placeholder Latin and no credential shape.
@@ -286,7 +286,7 @@ pie title Remaining Work by Priority
 
 # 8. Summary & Recommendations
 
-Site Intelligence is delivered at **88% of the plan's scoped hours** — 1,481 of 1,680 — and it is a working application rather than a scaffold. All three stages the plan scopes are present: the decision loop and governance screens, the FileMap canvas with both lenses, and the competitive atlas with its network, radar, chokepoint table and brief export. Every screen and component is reached from the entry route through the visible interface, the planner journey runs end to end with the solver's figures on screen, and the whole gate — type check, 2,499 unit, component and source-check tests, a production build, and 64 browser tests including a per-route accessibility sweep in both themes — passes in about 6.7 minutes against a ten-minute budget.
+Site Intelligence is delivered at **88% of the plan's scoped hours** — 1,481 of 1,680 — and it is a working application rather than a scaffold. All three stages the plan scopes are present: the decision loop and governance screens, the Map canvas with both lenses, and the competitive atlas with its network, radar, chokepoint table and brief export. Every screen and component is reached from the entry route through the visible interface, the planner journey runs end to end with the solver's figures on screen, and the whole gate — type check, 2,499 unit, component and source-check tests, a production build, and 64 browser tests including a per-route accessibility sweep in both themes — passes in about 6.7 minutes against a ten-minute budget.
 
 What makes the delivery dependable is not the feature count but the enforcement. One typed service interface with two conformant adapters and a single binding point means no screen can reach a data source directly, and a source check proves it. Every number comes from a pure domain function, and a second source check proves no figure is typed into a component. The audit chain hashes 200 seeded events through the platform digest and reports a tampered event at its exact position while repairing nothing. Four policies deny with the rule and a plain reason, and the permission matrix with plant scoping is enforced in the adapter, so a disabled control is an explanation rather than a defence. Accessibility is a test rather than a claim, and the built bundle requests nothing from a third-party host.
 
@@ -392,7 +392,7 @@ This chains `typecheck`, `test`, `build` and `test:e2e` with `&&`, so it stops a
 
 ### A first walk through the application
 
-1. Open the root path; the default persona lands on the `/canvas` FileMap canvas with its six computed ribbon tiles, both lenses, the urgent-exception stack and the timeline dock.
+1. Open the root path; the default persona lands on the `/canvas` Map canvas with its six computed ribbon tiles, both lenses, the urgent-exception stack and the timeline dock.
 2. Take the navigation to `/exceptions`, open a row, and read the impact chain and the projected-stock chart. Every figure opens the four-section evidence drawer: value and formula, source and freshness, inputs and downstream records, confidence and missing inputs.
 3. Choose "Compare options" to reach the scenario comparison: one column per option, the recommended option carrying its rule and trade-off, the sandbox recomputing every measure at once, and the write-back preview.
 4. Request approval, then switch persona to the plant manager and decide it; the tracker steps through the five simulated write-backs and the outcome card sets planned against resulting figures.
@@ -439,7 +439,7 @@ The application serves one client-side route table from a single origin; no serv
 | `/approvals`, `/approvals/:approvalId`, `/audit` | SCR-05 inbox, detail and audit trail |
 | `/assistant` | SCR-06 evidence assistant |
 | `/admin/sovereignty`, `/admin/policies/:policyId` | SCR-07 sovereignty and policy detail |
-| `/canvas` | SCR-12 FileMap canvas |
+| `/canvas` | SCR-12 Map canvas |
 | `/competitive` | SCR-13 competitive atlas |
 | `/evidence`, `/suppliers`, `/suppliers/:supplierId`, `/materials/:materialId`, `/plants/:plantId/plan`, `/admin/sources`, `/admin/models` | Stage-notice pages for the routes a later stage owns |
 | anything else | Not-found page linking to `/exceptions` |
@@ -530,7 +530,7 @@ A deployment adds its own configuration behind the HTTP client: the client is th
 
 | Term | Meaning in this codebase |
 |---|---|
-| FileMap canvas | The product's visual workspace: the map lens and the dependency-graph lens over one selection and one scope, on `/canvas` |
+| Map canvas | The product's visual workspace: the map lens and the dependency-graph lens over one selection and one scope, on `/canvas` |
 | SCR-nn | A screen identifier from the specification; the feature folders are named after them |
 | T-nn | An acceptance test identifier, carried as the first word of a test title so one test runs by name |
 | Port | The single typed `SiteIntelligenceService` interface; the only vocabulary screens and adapters share |

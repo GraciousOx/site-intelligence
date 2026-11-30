@@ -1,5 +1,5 @@
 /**
- * The right stack of the FileMap canvas: the exceptions that need a response now, and how each
+ * The right stack of the Map canvas: the exceptions that need a response now, and how each
  * product stands.
  *
  * WHERE IT COMES FROM. AAP §0.12.4's SCR-12 row fixes the stack's content — "right stack with the
@@ -61,7 +61,7 @@
  * competitor reading can appear — every value here is a first-party or computed record field, and the
  * component has no member through which a market-intelligence figure could be blended with one. Every
  * name on screen is a field of a seeded record, so no company, plant, product or person is written
- * here, and the workspace is the FileMap canvas the product names. Nothing is fetched, no
+ * here, and the workspace is the Map canvas the product names. Nothing is fetched, no
  * configuration is read and no credential exists in the file.
  *
  * KEYBOARD, SEMANTICS AND THEMES — rule B-3. Each group is a real `<ul>` of `<li>` items so four rows
@@ -626,7 +626,7 @@ function ProductHealthCard({ product }: ProductHealthCardProps): ReactElement {
 }
 
 /**
- * The FileMap canvas's right stack: the urgent exceptions on top, one health card per product beneath
+ * The Map canvas's right stack: the urgent exceptions on top, one health card per product beneath
  * them.
  *
  * The component is presentational by design (rules P-2, P-6): the canvas screen owns the scope, the

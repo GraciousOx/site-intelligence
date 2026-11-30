@@ -47,7 +47,7 @@
  * comes from the in-browser mock backend and a foreign request would mean it no longer did; P-6 — no
  * figure, amount, date or record identifier is written here, and the assertions count requests and
  * routes rather than reading a business value; P-7 — the product's own vocabulary only, Site
- * Intelligence and the FileMap canvas.
+ * Intelligence and the Map canvas.
  */
 import { expect, test } from '@playwright/test';
 import type { Page, TestInfo } from '@playwright/test';
@@ -69,7 +69,7 @@ const THEMES: readonly ThemeName[] = ['command', 'paper'];
 
 /**
  * The time this test is given. The suite's default is 30 s per case, which suits a spec that visits
- * one screen; this one visits every route twice, switches persona three times and drives the FileMap
+ * one screen; this one visits every route twice, switches persona three times and drives the Map
  * canvas's controls, while every read behind a screen carries the mock backend's own latency. The
  * ceiling stays well inside the gate's ten-minute budget: it bounds a sweep that should settle in
  * well under a minute, and it is a ceiling rather than a wait.
@@ -100,7 +100,7 @@ const COMPARE_OPTIONS_ACTION = 'Compare options';
 /** The sovereignty screen's policy card, titled by `SOVEREIGNTY_SCREEN_TEXT.policiesTitle`. */
 const POLICIES_REGION = 'Policies';
 
-/** The canvas's lens switch group, `FILEMAP_CANVAS_TEXT.lensGroupLabel`. */
+/** The canvas's lens switch group, `MAP_CANVAS_SCREEN_TEXT.lensGroupLabel`. */
 const CANVAS_LENS_GROUP = 'Canvas lens';
 
 /** The map lens's zoom controls, `MAP_CANVAS_TEXT.zoomInLabel` and `zoomOutLabel`. */
@@ -112,7 +112,7 @@ const MAP_VIEW_GROUP = 'Map view';
 
 /**
  * The map region itself: the drawing's accessible name, `MAP_LENS_TEXT.title` of
- * `src/features/scr-12-filemap-canvas/map-lens.tsx`, which the drawing names its own SVG with.
+ * `src/features/scr-12-map-canvas/map-lens.tsx`, which the drawing names its own SVG with.
  *
  * The region is a focus stop in its own right and carries the description that states how it is panned,
  * so the keyboard half of the pan is driven from it rather than from the page.
@@ -140,7 +140,7 @@ const NETWORK_NODE_NAME = /evidence pins?/i;
 const EVIDENCE_DIALOG = 'Evidence';
 
 /**
- * The three paths this file names: the exception queue, the approvals inbox and the FileMap canvas,
+ * The three paths this file names: the exception queue, the approvals inbox and the Map canvas,
  * each an entry of `NAV_GROUPS` in `src/app/nav-items.ts`. They are routes the router declares,
  * never a record's address, and each is followed by activating the navigation entry that carries it.
  */
@@ -464,7 +464,7 @@ async function visitApprovalDetail(page: Page): Promise<string> {
 }
 
 /**
- * Drives the FileMap canvas as the one persona whose role reads everything the screen asks for, so
+ * Drives the Map canvas as the one persona whose role reads everything the screen asks for, so
  * the map lens's controls are on screen rather than behind a permission card.
  *
  * PANNING AND ZOOMING ARE BOTH DRIVEN. AAP §0.9 makes this test the one that exercises "panning and
@@ -490,7 +490,7 @@ async function visitApprovalDetail(page: Page): Promise<string> {
  * @param page The Playwright page showing the application.
  * @returns The path the canvas was reached at, plus the paths of every route it moved through.
  */
-async function exerciseFileMapCanvas(page: Page): Promise<readonly string[]> {
+async function exerciseMapCanvas(page: Page): Promise<readonly string[]> {
   await followNavigationEntry(page, CANVAS_PATH);
 
   const zoomIn = page.getByRole('button', { name: MAP_ZOOM_IN, exact: true });
@@ -498,7 +498,7 @@ async function exerciseFileMapCanvas(page: Page): Promise<readonly string[]> {
 
   await expect(
     zoomIn,
-    `The FileMap canvas at ${CANVAS_PATH} rendered no "${MAP_ZOOM_IN}" control, so the map lens is not on screen.`,
+    `The Map canvas at ${CANVAS_PATH} rendered no "${MAP_ZOOM_IN}" control, so the map lens is not on screen.`,
   ).toBeEnabled();
   await zoomIn.click();
   await expect(
@@ -761,7 +761,7 @@ test('T-20 no request leaves the application origin on any route, in either them
     await switchRole(page, personaIdFor('auditor'));
     await expectRouteRendered(page, 'The audit trail');
     visited.push(new URL(page.url()).pathname);
-    visited.push(...(await exerciseFileMapCanvas(page)));
+    visited.push(...(await exerciseMapCanvas(page)));
 
     await switchRole(page, personaIdFor('platform-administrator'));
     await expectRouteRendered(page, 'The sovereignty screen');

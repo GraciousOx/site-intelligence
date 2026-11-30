@@ -3,8 +3,8 @@
  *
  * The behaviour under test is the sentence's casing. The notice is built from a navigation label,
  * and the label must read as the continuation of a sentence without the product's own names being
- * re-cased: rule P-7 fixes the workspace as the "FileMap canvas", so a whole-label lower-casing
- * transform - which would write "filemap canvas" - is exactly what these cases rule out. The first
+ * re-cased: the workspace is named "Map canvas", so a whole-label lower-casing
+ * transform - which would write "map canvas" - is exactly what these cases rule out. The first
  * row of the table is the sentence AAP section 0.12.4 fixes for the evidence route, word for word.
  *
  * The page's own contract is checked beside it: one level-one heading and no other heading level
@@ -52,17 +52,17 @@ interface SentenceCase {
 /**
  * The labels whose casing the sentence decides.
  *
- * The evidence and further-route labels are the ones the application reaches today; "FileMap
- * canvas" is the name rule P-7 fixes, and it is the case a whole-label transform misspells. The
- * other three carry no capital past their first letter, so they prove the first character is still
+ * The evidence and further-route labels are the ones the application reaches today; "Map
+ * canvas" is the product name, and it is the case a whole-label transform misspells. The
+ * other three are generic labels, so they prove the first character is still
  * lowered and the notice reads as a sentence rather than as a title.
  */
 const SENTENCE_CASES: readonly SentenceCase[] = [
   { stage: 4, name: 'Evidence workspace', sentence: EVIDENCE_SENTENCE },
   {
     stage: 4,
-    name: 'FileMap canvas',
-    sentence: 'The FileMap canvas workspace arrives in stage S4.',
+    name: 'Map canvas',
+    sentence: 'The Map canvas workspace arrives in stage S4.',
   },
   { stage: 5, name: 'data sources', sentence: 'The data sources workspace arrives in stage S5.' },
   { stage: 4, name: 'Suppliers', sentence: 'The suppliers workspace arrives in stage S4.' },

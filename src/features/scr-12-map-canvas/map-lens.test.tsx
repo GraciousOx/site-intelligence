@@ -1,5 +1,5 @@
 /**
- * Component suite for `map-lens.tsx`, the framed map lens of the FileMap canvas (SCR-12, stage S2).
+ * Component suite for `map-lens.tsx`, the framed map lens of the Map canvas (SCR-12, stage S2).
  *
  * WHAT IS UNDER TEST. `MapLens` composes the drawing in `src/components/map-canvas.tsx` inside
  * `src/components/chart-frame.tsx`, holds the map's view state, forwards the shared selection and hands

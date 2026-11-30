@@ -49,7 +49,7 @@
  *   and repairs nothing (rule P-4).
  * - No claim that the demonstration establishes a configuration, prevents a copy or resists an edit
  *   (rule P-4), and no real vendor, customer or model name (rule P-7 — the product is Site
- *   Intelligence and its workspace is the FileMap canvas).
+ *   Intelligence and its workspace is the Map canvas).
  *
  * Rules served: P-1 (the panel is matched by the exact §5.3 label `Simulated control`, the reset
  * action by its exact text, and the badge by the `Simulated data` label), P-8 (a control that cannot

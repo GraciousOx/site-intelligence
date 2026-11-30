@@ -1,5 +1,5 @@
 /**
- * Component suite for `graph-lens.tsx`, the framed graph lens of the FileMap canvas (SCR-12, stage S2).
+ * Component suite for `graph-lens.tsx`, the framed graph lens of the Map canvas (SCR-12, stage S2).
  *
  * WHAT IS UNDER TEST. `GraphLens` composes the six-lane drawing in `src/components/dependency-graph.tsx`
  * inside `src/components/chart-frame.tsx`, derives the emphasis the shared selection gives it and hands

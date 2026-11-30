@@ -51,7 +51,7 @@
  * - `'drawer'` — the hit is a record the workspace shows through the evidence drawer, so the drawer
  *   opens on the target's reference here in the shell, the reference is written to the shell store's
  *   `selectedNodeId` slot so the screen that owns the record focuses its own evidence affordance, and
- *   the reader is moved to the FileMap canvas — the workspace whose selection that slot names.
+ *   the reader is moved to the Map canvas — the workspace whose selection that slot names.
  * `SearchHit` carries no owner route for the second case, and deriving one from the grouping word
  * would type the adapter's record-kind names into the shell; the workspace is the honest destination
  * and the drawer is what actually shows the record, so the reader is never taken somewhere that
@@ -77,7 +77,7 @@
  *   strings belong to the surfaces that carry them (the evidence drawer labels its own figure).
  * - It states nothing about where a record is held, whether it could be altered or whether anything
  *   was verified (rule P-4), and it names no company, customer, model or product of the real world
- *   (rule P-7): the vocabulary is Site Intelligence, the FileMap canvas, and whatever the records
+ *   (rule P-7): the vocabulary is Site Intelligence, the Map canvas, and whatever the records
  *   themselves say.
  * - It makes no request of its own (rule B-1) and reads no configuration, environment value or
  *   credential (rule B-2). The read resolves from records already in this browser.
@@ -164,7 +164,7 @@ export const SEARCH_FIELD_TEXT = {
 const TYPE_DELAY_MS = 250;
 
 /**
- * The workspace a hit without a screen of its own moves the reader to: the FileMap canvas, whose
+ * The workspace a hit without a screen of its own moves the reader to: the Map canvas, whose
  * selection is the shell store's `selectedNodeId` slot.
  *
  * A route the shell's own navigation table publishes rather than a record value (rule P-6), and the
@@ -530,7 +530,7 @@ export function SearchField(): ReactElement {
    *
    * The two destinations are the whole of `SearchTarget`: a route is navigated to, and a reference
    * opens the evidence drawer here in the shell, is written to the selection slot so the screen that
-   * owns the record focuses its own affordance, and moves the reader to the FileMap canvas.
+   * owns the record focuses its own affordance, and moves the reader to the Map canvas.
    */
   const activate = (hit: SearchHit): void => {
     if (hit.target.kind === 'route') {

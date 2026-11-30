@@ -3,7 +3,7 @@
  * competitive atlas of stage S3 labels what is simulated series by series, keeps market intelligence
  * out of every first-party figure, lists the pack's shared crossings and alerts on them, and refuses
  * the external supplier engineer with an explanation the refusal itself supplies. The overlay and the
- * halos the same stage adds to the FileMap canvas are covered in the third test, and the same surface
+ * halos the same stage adds to the Map canvas are covered in the third test, and the same surface
  * drawn without them is covered in the second, so both halves of one requirement are observed.
  *
  * WHAT THIS FILE COVERS, AND WHAT IT DELIBERATELY LEAVES ALONE. Five tests:
@@ -30,7 +30,7 @@
  * THE CANVAS DRAWS THE OVERLAY WHEN THE PACK'S READ IS ADMITTED. The canvas derives its state from
  * the topology, ribbon and urgent reads alone: the atlas is its one optional read and the audit trail
  * the dock's accessory read, whose refusal states itself inside the dock rather than blanking the
- * surface (`filemap-canvas-screen.tsx`). The head of supply chain therefore sees the competitor
+ * surface (`map-canvas-screen.tsx`). The head of supply chain therefore sees the competitor
  * overlay and the chokepoint halos on `/canvas`, while the auditor — who may read the trail and not the
  * pack — sees the first-party drawing alone. The second and third tests assert those two states.
  *
@@ -121,11 +121,11 @@ const NAV_LANDMARK = 'Primary';
 
 /** The navigation entries these tests drive. */
 const ATLAS_ENTRY = 'Competitive atlas';
-const CANVAS_ENTRY = 'FileMap canvas';
+const CANVAS_ENTRY = 'Map canvas';
 
 /** The level-one heading each screen publishes, which is how a navigation is confirmed to have arrived. */
 const ATLAS_TITLE = 'Competitive atlas';
-const CANVAS_TITLE = 'FileMap canvas';
+const CANVAS_TITLE = 'Map canvas';
 
 /** The banner region's accessible name on SCR-13. */
 const BANNER_REGION = 'Market-intelligence pack';
@@ -179,7 +179,7 @@ const CHOKEPOINT_ALERTS_REGION = 'Chokepoint alerts';
 /** The label of the control that swaps a chart for the same data as a table (rule B-3). */
 const VIEW_AS_TABLE = 'View as table';
 
-/** The region, lens surface, node group and overlay group of the FileMap canvas, and its ribbon. */
+/** The region, lens surface, node group and overlay group of the Map canvas, and its ribbon. */
 const CANVAS_REGION = 'Canvas';
 const MAP_TITLE = 'Network map';
 const NODES_GROUP = 'Network nodes';
@@ -199,9 +199,9 @@ const PERMISSION_TITLE_PREFIX = 'Permission required: ';
  * The personas these tests act as.
  *
  * USR-03 is the head of supply chain, the persona contracts §7.1 grants `competitive.read` to whose
- * entry route is the FileMap canvas; USR-08 is the external supplier engineer, whose only permission
+ * entry route is the Map canvas; USR-08 is the external supplier engineer, whose only permission
  * is `evidence.read` and whose entry route is the evidence workspace; USR-06 is the auditor, who holds
- * the two permissions the FileMap canvas's own reads require — `exception.read` for the topology, the
+ * the two permissions the Map canvas's own reads require — `exception.read` for the topology, the
  * ribbon and the queue, and `audit.read` for the dock — and none for the atlas, which is why the
  * canvas it reads draws the client network alone. None of the three is a figure or a record name: they
  * are the demonstration personas AAP 0.12.4 fixes, and `switchRole` takes them as its argument.
@@ -514,7 +514,7 @@ test('T-21 the atlas labels each simulated series on its own and keeps market in
 });
 
 /* ---------------------------------------------------------------------------------------------
- * The S3 additions on the FileMap canvas, half one — the surface as the persona the pack refuses,
+ * The S3 additions on the Map canvas, half one — the surface as the persona the pack refuses,
  * where what a first-party figure must never carry is the whole of what can be observed
  * ------------------------------------------------------------------------------------------- */
 
@@ -579,7 +579,7 @@ test('the canvas keeps every competitor figure out of its first-party surface fo
 });
 
 /* ---------------------------------------------------------------------------------------------
- * The S3 additions on the FileMap canvas, half two — the overlay and the halos as the persona the
+ * The S3 additions on the Map canvas, half two — the overlay and the halos as the persona the
  * pack's read admits
  * ------------------------------------------------------------------------------------------- */
 

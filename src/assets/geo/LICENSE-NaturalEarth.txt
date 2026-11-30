@@ -8,7 +8,7 @@ File covered: src/assets/geo/countries-110m.json
 countries-110m.json holds the Natural Earth 1:110m admin-0 country boundaries as
 TopoJSON, roughly 105 KB (107,761 bytes). It is committed in the repository and
 compiled into the application bundle, where it supplies the geometry drawn by the
-FileMap canvas map lens. The TopoJSON topology carries two objects, "countries"
+Map canvas map lens. The TopoJSON topology carries two objects, "countries"
 and "land".
 
 2. The data: Natural Earth 4.1.0, public domain

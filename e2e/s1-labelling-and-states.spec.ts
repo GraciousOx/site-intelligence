@@ -284,7 +284,7 @@ interface DisabledEntry {
  * shell renders against an expectation of its own instead of against the table it is checking.
  */
 const ENABLED_ENTRIES: readonly EnabledEntry[] = [
-  { label: 'FileMap canvas', path: '/canvas' },
+  { label: 'Map canvas', path: '/canvas' },
   { label: 'Overview', path: '/overview' },
   { label: 'Exceptions', path: '/exceptions' },
   { label: 'Competitive atlas', path: '/competitive' },

@@ -2,7 +2,7 @@
  * The titled surface primitive of the Site Intelligence workspace.
  *
  * A card is the bounded surface that groups one subject: the overview's "Changed since your last
- * visit" block, the investigation's "What changed" card, the per-product health card in the FileMap
+ * visit" block, the investigation's "What changed" card, the per-product health card in the Map
  * canvas right stack, and the post-approval outcome card. It carries a background, a 1 px boundary
  * and the card radius, and it owns its own `<h2>` so that the heading of a titled group is emitted
  * by the component that owns it rather than by a screen. A screen's single top-level heading belongs

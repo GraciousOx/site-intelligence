@@ -1,5 +1,5 @@
 /**
- * The topology family of the in-browser mock adapter: the FileMap canvas's one read payload and the
+ * The topology family of the in-browser mock adapter: the Map canvas's one read payload and the
  * six tiles of the ribbon above it.
  *
  * Implements the "Handlers" row of AAP 0.12.1 at the `handlers/` path AAP 0.13.1 fixes: the S2
@@ -734,7 +734,7 @@ function retainedNodes(
  * ------------------------------------------------------------------------------------------- */
 
 /**
- * Reads the FileMap canvas's topology: the five node families, the lanes joining them and each node's
+ * Reads the Map canvas's topology: the five node families, the lanes joining them and each node's
  * evidence-pin counts, narrowed to the one resolved scope.
  *
  * The whole payload is a reading of the session's records through the permission matrix; nothing is
@@ -954,7 +954,7 @@ function aggregateBundle(
 }
 
 /**
- * Reads the six tiles of the FileMap canvas ribbon for one scope.
+ * Reads the six tiles of the Map canvas ribbon for one scope.
  *
  * The ribbon adds no arithmetic of its own: `computeRibbonTiles` copies the overview's aggregate values,
  * reports the critical count `countAtHeadOfUrgency` derives and counts the plants the resolved scope

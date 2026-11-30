@@ -111,7 +111,7 @@ const TRACE_ID = 'trace-search-field-under-test';
 /** The address every case opens on, so the destination a hit navigates to is a change of state. */
 const START_ROUTE = '/the-starting-screen';
 
-/** The address the field moves a drawer hit to: the FileMap canvas whose selection names the record. */
+/** The address the field moves a drawer hit to: the Map canvas whose selection names the record. */
 const WORKSPACE_ROUTE = '/canvas';
 
 /** The lead-in the route probe prints, so the current path is read off the page. */

@@ -61,7 +61,7 @@ export interface Line {
 }
 
 /**
- * One plant: a place a disruption lands on, a node of the FileMap canvas, and one of the values the
+ * One plant: a place a disruption lands on, a node of the Map canvas, and one of the values the
  * top bar's plant filter and the role's plant scope select between.
  *
  * `latitude` and `longitude` are decimal degrees in the order the type states them; they are seed

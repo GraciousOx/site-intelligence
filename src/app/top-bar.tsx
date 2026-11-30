@@ -5,7 +5,7 @@
  *
  * WHAT THIS FILE IS. `src/app/app.tsx` renders `TopBar` once, above the router outlet, so every route
  * — the overview, the exception queue, the investigation, the scenario comparison, the approvals
- * inbox, the audit trail, the assistant, the sovereignty screens, the FileMap canvas, the competitive
+ * inbox, the audit trail, the assistant, the sovereignty screens, the Map canvas, the competitive
  * atlas, the stage-notice pages and the not-found page — carries the same identity and reaches the
  * same controls. Functional requirement F1 and AAP §0.12.1 are this file: "Wordmark with 'by Gracious
  * Intelligence' beneath it, scope filters, identifier search, six freshness pills, sovereignty pill,

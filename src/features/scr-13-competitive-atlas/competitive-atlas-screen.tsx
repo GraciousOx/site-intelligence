@@ -1713,7 +1713,7 @@ export function CompetitiveAtlasScreen(props: CompetitiveAtlasScreenProps): Reac
    * a table to fill, so `hasContent` holds while either half is present and the empty state renders
    * exactly when that sentence — no competitor series and no shared crossing in view — is true of the
    * pack, because AAP §0.12.4's SCR-13 row fixes the radar and the chokepoint table as content this
-   * surface may not deny. The canvas in `src/features/scr-12-filemap-canvas` reads its own payload the
+   * surface may not deny. The canvas in `src/features/scr-12-map-canvas` reads its own payload the
    * same way for the same reason.
    */
   const hasContent = series.length > 0 || chokepoints.length > 0;

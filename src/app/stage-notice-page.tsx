@@ -116,10 +116,10 @@ function workspaceNameFor(pathname: string): string | null {
  *
  * Only the first character is ever lower-cased, so the label continues the sentence rather than
  * opening it while every character after the first keeps the case the navigation table gave it. A
- * capital after the first character marks a name the product writes in its own case - the
- * workspace's own name, "FileMap canvas", is one - and such a label is kept verbatim, its first
- * character included: rule P-7 fixes that spelling, and lower-casing its opening would still write
- * "fileMap canvas". A name absent or blank answers the empty string, which the sentence renders
+ * capital after the first character marks a name the product writes in its own case. Such labels
+ * and the workspace's own name, "Map canvas", are kept verbatim, including the first character.
+ * Lower-casing the product name's opening would incorrectly write "map canvas".
+ * A name absent or blank answers the empty string, which the sentence renders
  * without a name.
  *
  * @param workspaceName The name read from the navigation table, or `null` where the path has none.
@@ -132,16 +132,18 @@ function sentenceCasedName(workspaceName: string | null): string {
   }
 
   const rest = trimmed.slice(1);
-  return /[A-Z]/.test(rest) ? trimmed : `${trimmed.charAt(0).toLowerCase()}${rest}`;
+  return trimmed === 'Map canvas' || /[A-Z]/.test(rest)
+    ? trimmed
+    : `${trimmed.charAt(0).toLowerCase()}${rest}`;
 }
 
 /**
  * The one sentence the page states.
  *
  * `The <workspace> workspace arrives in stage S<stage>.` is the fixed shape. The name's first
- * character is lower-cased where the label is not a mixed-case name of the product's own, so the
- * name reads as the rest of the sentence while the remainder keeps its own case: rule P-7 fixes the
- * workspace's name as "FileMap canvas", and lower-casing it would write "fileMap canvas". A label
+ * character is lower-cased where the label is not a name of the product's own, so the
+ * name reads as the rest of the sentence while the remainder keeps its own case: the product names the
+ * workspace's name as "Map canvas", and lower-casing it would write "map canvas". A label
  * that already ends in "workspace" - the evidence entry is called "Evidence workspace" - contributes
  * that word itself rather than repeating it, because the evidence route must read "The evidence
  * workspace arrives in stage S4." A name absent or blank leaves the sentence without one, keeping

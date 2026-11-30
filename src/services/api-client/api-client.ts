@@ -63,7 +63,7 @@
  * this file — the call counter its latency band is derived from (see `http.ts`) — so nothing about a
  * call is retained here.
  *
- * NAMING. The product is Site Intelligence and its workspace is the FileMap canvas; every path this
+ * NAMING. The product is Site Intelligence and its workspace is the Map canvas; every path this
  * file calls serves that workspace (rule P-7).
  *
  * THE EXPORTS ARE COMPOSED, NOT FETCHED. The three export members carry no §9 path, because contracts
@@ -1022,11 +1022,11 @@ export class ApiClient implements SiteIntelligenceService {
   }
 
   /* -------------------------------------------------------------------------------------------
-   * FileMap canvas — specification §6 and SCR-12, AAP 0.12.3
+   * Map canvas — specification §6 and SCR-12, AAP 0.12.3
    * ------------------------------------------------------------------------------------------- */
 
   /**
-   * Reads the topology both lenses of the FileMap canvas render through `GET /topology`, the path
+   * Reads the topology both lenses of the Map canvas render through `GET /topology`, the path
    * `paths.topologyPath` holds, with the selection as query parameters.
    *
    * `exception.read` is the permission the endpoint requires, within the reach left by the selection
@@ -1046,7 +1046,7 @@ export class ApiClient implements SiteIntelligenceService {
   }
 
   /**
-   * Reads the six computed tiles of the FileMap canvas ribbon through `GET /topology/ribbon`, the
+   * Reads the six computed tiles of the Map canvas ribbon through `GET /topology/ribbon`, the
    * path `paths.canvasRibbonPath` holds, with the selection as query parameters — the same encoding
    * `getTopology` sends.
    *

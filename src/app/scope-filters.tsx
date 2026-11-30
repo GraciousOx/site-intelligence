@@ -19,7 +19,7 @@
  * before a list is filtered or an aggregate computed, so this file states no scoping rule of its own.
  *
  * WHERE THE OPTIONS COME FROM, AND WHY THAT READ (rules P-2, P-6). Every option is a record the
- * service returns: `getTopology` — the read the FileMap canvas makes — is asked once for the
+ * service returns: `getTopology` — the read the Map canvas makes — is asked once for the
  * unfiltered selection, and the plants it returns are the plants the acting role may see, because an
  * empty plant selection resolves to that role's whole plant scope rather than to "no plants". Asking
  * with the unfiltered selection is deliberate: an option list narrowed by the reader's own filter
@@ -59,7 +59,7 @@
  *   and the persistent `Simulated data` badge is the shell's, mounted above the router outlet.
  * - P-4: nothing here states or implies that the application establishes a configuration, prevents a
  *   copy or resists an edit; a refusal says that the read did not happen and nothing more.
- * - P-7: the product's own vocabulary only — Site Intelligence, the FileMap canvas — and every plant
+ * - P-7: the product's own vocabulary only — Site Intelligence, the Map canvas — and every plant
  *   and product named on screen is a synthetic seed record. No company, customer or model name of the
  *   real world appears, and no placeholder text is used.
  * - B-1: nothing here requests anything: the read resolves from records already in this browser.

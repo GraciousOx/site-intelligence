@@ -185,7 +185,7 @@ describe('the refusal the exception reads produce', () => {
     }
 
     expect(problem.message).toBe(demonstrationForbiddenReason(acting.role, permission));
-    expect(problem.message).not.toContain('FileMap');
+    expect(problem.message).not.toContain('Map');
   }, CASE_TIMEOUT_MS);
 
   it('names the permission and the roles that hold it when the role really lacks it, naming no screen', async () => {
@@ -207,7 +207,7 @@ describe('the refusal the exception reads produce', () => {
     expect(problem.rolesWithPermission).toEqual(rolesWith(permission));
     expect(problem.message).toContain(permission);
     expect(problem.message).toContain(acting.role);
-    expect(problem.message).not.toContain('FileMap');
+    expect(problem.message).not.toContain('Map');
   }, CASE_TIMEOUT_MS);
 });
 

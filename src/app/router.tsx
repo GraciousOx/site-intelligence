@@ -46,7 +46,7 @@ import type { AuditScreenProps } from '../features/scr-05-approvals-and-audit/au
 import type { AssistantScreenProps } from '../features/scr-06-evidence-assistant/assistant-screen';
 import type { SovereigntyScreenProps } from '../features/scr-07-sovereignty-and-policies/sovereignty-screen';
 import type { PolicyDetailScreenProps } from '../features/scr-07-sovereignty-and-policies/policy-detail-screen';
-import type { FilemapCanvasScreenProps } from '../features/scr-12-filemap-canvas/filemap-canvas-screen';
+import type { MapCanvasScreenProps } from '../features/scr-12-map-canvas/map-canvas-screen';
 import type { CompetitiveAtlasScreenProps } from '../features/scr-13-competitive-atlas/competitive-atlas-screen';
 import type { IsoDate } from '../types';
 import { EXCEPTION_QUEUE_PATH } from '../types/routes';
@@ -401,7 +401,7 @@ function PolicyDetailRoute({
 function CanvasRoute({
   Screen,
 }: {
-  readonly Screen: ComponentType<FilemapCanvasScreenProps>;
+  readonly Screen: ComponentType<MapCanvasScreenProps>;
 }): ReactElement {
   const scope = useShellStore((state) => state.scope);
   const selectedNodeId = useShellStore((state) => state.selectedNodeId);
@@ -572,11 +572,11 @@ export const appRoutes: RouteObject[] = [
   }),
   ...stageNoticeRoutes(),
   lazyRoute('canvas', async () => {
-    const { FilemapCanvasScreen } = await import(
-      '../features/scr-12-filemap-canvas/filemap-canvas-screen'
+    const { MapCanvasScreen } = await import(
+      '../features/scr-12-map-canvas/map-canvas-screen'
     );
 
-    return <CanvasRoute Screen={FilemapCanvasScreen} />;
+    return <CanvasRoute Screen={MapCanvasScreen} />;
   }),
   lazyRoute('competitive', async () => {
     const { CompetitiveAtlasScreen } = await import(

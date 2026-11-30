@@ -1,5 +1,5 @@
 /**
- * Component suite for `timeline-dock.tsx`, the bottom dock of the FileMap canvas: the projected
+ * Component suite for `timeline-dock.tsx`, the bottom dock of the Map canvas: the projected
  * closing stock of the selected exception and the five latest audit events (AAP §0.12.4's SCR-12
  * row, AAP §0.5.2, AAP §0.12.1).
  *

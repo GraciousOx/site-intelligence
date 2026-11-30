@@ -1,5 +1,5 @@
 /**
- * Acceptance test T-19 and the four descriptive browser tests of the FileMap canvas (SCR-12, stage S2)
+ * Acceptance test T-19 and the four descriptive browser tests of the Map canvas (SCR-12, stage S2)
  * at `/canvas`: one surface, two lenses, one selection.
  *
  * WHAT THIS FILE DRIVES, AND WHY EACH TEST STARTS WHERE THE APPLICATION LEAVES THE READER. AAP 0.7
@@ -10,7 +10,7 @@
  * added to the application, and no test hook, storage seed, query parameter or global is used
  * (AAP 0.7, 0.9; rule P-8 keeps every route reachable from the entry point).
  *
- * T-19's SUBSTANCE IS THE CARRY-ACROSS. `FilemapCanvasScreen` holds one `selectedNodeId` and hands it
+ * T-19's SUBSTANCE IS THE CARRY-ACROSS. `MapCanvasScreen` holds one `selectedNodeId` and hands it
  * to both lenses, so a node chosen in the graph lens is the selection the map lens draws and the
  * reverse. The test proves it in both directions and, for every node it touches, re-asserts the
  * selection after the lens has been switched away and back. On the graph lens the selection and the
@@ -61,7 +61,7 @@
  *   requirement is that they are operable that way; the pin states are asserted as an icon beside a
  *   label, never as a colour; nothing is asserted about pixel geometry.
  * - B-1, B-2: no address, host or origin is named and no configuration or credential is read.
- * - P-7: the product's own vocabulary only — the FileMap canvas — and every company, plant and place
+ * - P-7: the product's own vocabulary only — the Map canvas — and every company, plant and place
  *   name printed is the payload's own.
  */
 import { expect, test } from '@playwright/test';
@@ -122,7 +122,7 @@ const INVESTIGATE = 'Investigate selected exception';
 /**
  * The exact sentence the primary action carries while the selected node answers no exception.
  *
- * It is `FILEMAP_CANVAS_TEXT.primaryActionUnavailable` — the screen's own wording, naming the node to
+ * It is `MAP_CANVAS_SCREEN_TEXT.primaryActionUnavailable` — the screen's own wording, naming the node to
  * select and why a plant is that node — so it is quoted here character for character rather than
  * paraphrased, the way {@link STAGE_FOUR_REASON} quotes the one fixed stage string.
  */
@@ -131,7 +131,7 @@ const INVESTIGATE_BLOCKED_REASON =
 
 /**
  * The sentence the dock printed for a selection it could not resolve, quoted character for character
- * from `FILEMAP_CANVAS_TEXT.dockEmpty`.
+ * from `MAP_CANVAS_SCREEN_TEXT.dockEmpty`.
  *
  * A browser spec compares rendered text rather than importing the screen's wording, so the sentence is
  * restated here; the case that uses it asserts it is ABSENT for a plant that answers an exception,
@@ -207,7 +207,7 @@ const DOCK_EVENTS = /Latest audit events/;
 /** The table views' captions, which are also their accessible names (rule B-3). */
 const GRAPH_TABLE_CAPTION = 'Dependency graph nodes by lane';
 const MAP_TABLE_CAPTION =
-  'FileMap canvas marks, with family, network, connected nodes, evidence pins and provenance';
+  'Map canvas marks, with family, network, connected nodes, evidence pins and provenance';
 
 /**
  * The sentence the graph drawing prints inside a lane the payload places no node in, and that the table

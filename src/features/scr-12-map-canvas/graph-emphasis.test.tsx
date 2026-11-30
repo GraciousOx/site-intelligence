@@ -1,5 +1,5 @@
 /**
- * Emphasis suite for `graph-lens.tsx`, the framed graph lens of the FileMap canvas (SCR-12, stage S2). It sits beside `graph-lens.test.tsx`, which covers the table rows the lens hands the frame.
+ * Emphasis suite for `graph-lens.tsx`, the framed graph lens of the Map canvas (SCR-12, stage S2). It sits beside `graph-lens.test.tsx`, which covers the table rows the lens hands the frame.
  *
  * WHAT IS UNDER TEST, AND WHY IT IS THIS FILE'S. `GraphLens` composes the drawing in
  * `src/components/dependency-graph.tsx` inside `src/components/chart-frame.tsx`, holds the reader's

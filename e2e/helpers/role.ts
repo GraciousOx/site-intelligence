@@ -41,7 +41,7 @@
  * role and identifies a persona by an option's value, never by a class, a colour or a position (rule
  * B-3); it types no figure, amount, date, threshold or record identifier of the application's data
  * and imports no seed and no fixture (rule P-6); and it writes nothing into the application's own
- * text (rule P-7 — the product is Site Intelligence and its workspace is the FileMap canvas).
+ * text (rule P-7 — the product is Site Intelligence and its workspace is the Map canvas).
  *
  * WHY THE FAILURES ARE ERRORS AND NOT ASSERTIONS. A lookup that finds no control, no option or no
  * landing route is reported as an `Error` naming the control, the state it was asked for and what was
@@ -99,7 +99,7 @@ const ROUTE_TIMEOUT_MS = 10_000;
  * The identifier is the option value the role switcher itself carries, so a spec passes the same
  * value a reader's choice would; the role is the `Role` union member that identifier names, which is
  * what the shell resolves an entry route from; and the entry route is where AAP 0.12.4 says that
- * persona lands once the FileMap canvas exists.
+ * persona lands once the Map canvas exists.
  */
 export interface Persona {
   /** The persona's identifier, `USR-01` to `USR-08`, as the roster of the bound adapter reports it. */

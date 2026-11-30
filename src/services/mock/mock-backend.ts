@@ -2165,11 +2165,11 @@ export class MockBackend implements SiteIntelligenceService, DemonstrationContro
   }
 
   /* -------------------------------------------------------------------------------------------
-   * FileMap canvas — specification §6 and SCR-12
+   * Map canvas — specification §6 and SCR-12
    * ----------------------------------------------------------------------------------------- */
 
   /**
-   * Reads the topology both lenses of the FileMap canvas draw, narrowed to the shell's selection.
+   * Reads the topology both lenses of the Map canvas draw, narrowed to the shell's selection.
    *
    * A plant chosen in the top bar narrows the graph exactly as it narrows the queue (AAP 0.2.1,
    * AAP 0.12.3 "`exception.read` in scope"), and the pin counts travel here, so a node badge needs no
@@ -2184,7 +2184,7 @@ export class MockBackend implements SiteIntelligenceService, DemonstrationContro
   }
 
   /**
-   * Reads the six computed tiles of the FileMap canvas ribbon for the shell's selection.
+   * Reads the six computed tiles of the Map canvas ribbon for the shell's selection.
    *
    * The ribbon is the exception family's aggregation, not this adapter's arithmetic, so the only thing
    * this member supplies is the scope. That scope reaches the canvas family through `selectionOf`, as
