@@ -25,7 +25,7 @@
  *   that explains itself in words. This module is the single source of that state, so no second
  *   list can drift from it, and the shell renders a disabled entry as an action control with its
  *   reason rather than as a link.
- * - P-7: every label uses the product's own vocabulary, Site Intelligence and the FileMap canvas,
+ * - P-7: every label uses the product's own vocabulary, Site Intelligence and the Map canvas,
  *   and names no real company or product.
  * - P-4: no label states or implies a deployment property. The governance entries are named for the
  *   screen that shows declared configuration, and nothing here describes what that configuration
@@ -146,7 +146,7 @@ export const STAGE_5_TOOLTIP = 'Arrives in stage S5';
  * The navigation in render order: three groups, thirteen entries.
  *
  * The groups follow the work a person does rather than the stage that built each screen, so the
- * FileMap canvas sits first even though it arrived in S2: it is the workspace the product is named
+ * Map canvas sits first even though it arrived in S2: it is the workspace the product is named
  * for and the entry route four of the eight personas land on. Every entry whose stage is S4 or S5
  * carries its tooltip and navigates nowhere; every other entry carries a route and no tooltip.
  */
@@ -157,7 +157,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
     items: [
       {
         id: 'canvas',
-        label: 'FileMap canvas',
+        label: 'Map canvas',
         to: '/canvas',
         screenId: 'SCR-12',
         stage: 2,
@@ -418,7 +418,7 @@ export function disabledTooltipFor(stage: NavStage): string | null {
  * Typed as a total `Record<Role, string>`, so a role added to the union fails compilation until its
  * landing route is stated here. The personas of specification section 3 map as follows:
  * - USR-01 material planner, USR-03 head of supply chain, USR-05 production planner and USR-07
- *   supplier quality engineer land on the FileMap canvas, the workspace the product is named for;
+ *   supplier quality engineer land on the Map canvas, the workspace the product is named for;
  * - USR-02 plant manager lands on the approvals inbox, the queue that asks for a decision;
  * - USR-04 platform administrator lands on the declared-configuration screen;
  * - USR-06 auditor lands on the audit trail;

@@ -859,7 +859,7 @@ test(
     await sweep('the evidence assistant', /\/assistant$/);
 
     await switchRole(page, 'USR-03');
-    await sweep('the FileMap canvas', new RegExp(`${entryRouteForPersona('USR-03')}$`));
+    await sweep('the Map canvas', new RegExp(`${entryRouteForPersona('USR-03')}$`));
 
     await page.getByRole('link', { name: 'Competitive atlas', exact: true }).click();
     await sweep('the competitive atlas', /\/competitive$/);
@@ -923,14 +923,14 @@ test(
  * ------------------------------------------------------------------------------------------- */
 
 /**
- * Proves that `prefers-reduced-motion: reduce` is honoured, on a chart and on the FileMap canvas.
+ * Proves that `prefers-reduced-motion: reduce` is honoured, on a chart and on the Map canvas.
  *
  * The measurement is the browser's resolved styles, not the stylesheet's intent: with the preference
  * off the document must declare transitions (otherwise the block below would have nothing to still
  * and would pass vacuously), and with it on no element may run an animation or a transition longer
  * than the 0.01 ms `src/styles/index.css` declares.
  *
- * THE CANVAS. The FileMap canvas is the entry route of the four planning personas — USR-01, USR-03,
+ * THE CANVAS. The Map canvas is the entry route of the four planning personas — USR-01, USR-03,
  * USR-05 and USR-07 — and it renders for them: its state is derived from the topology, ribbon and
  * urgent reads alone, so a refused audit read states itself inside the dock's events half rather than
  * blanking the surface they land on (rule P-8). The reduced-motion clause is therefore measured on the
@@ -976,17 +976,17 @@ test(
     ).toBeLessThanOrEqual(REDUCED_MOTION_MAX_SECONDS);
 
     await switchRole(page, 'USR-03');
-    await awaitRoute(page, new RegExp(`${entryRouteForPersona('USR-03')}$`), 'the FileMap canvas');
+    await awaitRoute(page, new RegExp(`${entryRouteForPersona('USR-03')}$`), 'the Map canvas');
 
     const canvas = await motionReport(page);
     expect(canvas.reducedMotion, 'the preference must survive the role switch').toBe(true);
     expect(
       canvas.longestAnimationSeconds,
-      `the FileMap canvas must still every animation under prefers-reduced-motion: reduce, but its longest is ${canvas.longestAnimationSeconds}s (rule B-3)`,
+      `the Map canvas must still every animation under prefers-reduced-motion: reduce, but its longest is ${canvas.longestAnimationSeconds}s (rule B-3)`,
     ).toBeLessThanOrEqual(REDUCED_MOTION_MAX_SECONDS);
     expect(
       canvas.longestTransitionSeconds,
-      `the FileMap canvas must disable every transition under prefers-reduced-motion: reduce, but its longest is ${canvas.longestTransitionSeconds}s (rule B-3)`,
+      `the Map canvas must disable every transition under prefers-reduced-motion: reduce, but its longest is ${canvas.longestTransitionSeconds}s (rule B-3)`,
     ).toBeLessThanOrEqual(REDUCED_MOTION_MAX_SECONDS);
 });
 

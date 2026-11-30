@@ -246,7 +246,7 @@ const SCREEN_SHAPES: readonly ScreenShape[] = [
     hasContent: true,
   },
   {
-    name: 'filemap canvas',
+    name: 'map canvas',
     passesRouteFlag: false,
     refusals: NO_REFUSALS,
     staleSourcePreference: APPROVAL_GATE_SOURCE,

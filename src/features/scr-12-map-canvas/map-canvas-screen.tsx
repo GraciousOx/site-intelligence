@@ -1,5 +1,5 @@
 /**
- * SCR-12 FileMap canvas, the stage S2 surface on which a planner reads the whole client network
+ * SCR-12 Map canvas, the stage S2 surface on which a planner reads the whole client network
  * through two lenses that share one selection, and reaches the exception the selection resolves to.
  *
  * Implements AAP §0.12.4's SCR-12 row in full — "Ribbon of six computed tiles; canvas at 65% width
@@ -53,8 +53,8 @@
  * here: this file authors no competitor string, prints no competitor figure beside a first-party one
  * and combines no two series, so the market intelligence the overlay draws stays labelled by the
  * component that draws it. The one thing this file owes a degraded overlay is its reason: the refusal's
- * own `Problem.type` chooses {@link FILEMAP_CANVAS_TEXT.atlasRefused} or
- * {@link FILEMAP_CANVAS_TEXT.atlasUnavailable}, which the lens paints in its own caption, so a reader
+ * own `Problem.type` chooses {@link MAP_CANVAS_SCREEN_TEXT.atlasRefused} or
+ * {@link MAP_CANVAS_SCREEN_TEXT.atlasUnavailable}, which the lens paints in its own caption, so a reader
  * can tell a scope that holds no pack from a read that was refused or never answered.
  *
  * CONTROLS — rule P-8. The lens switch, the wall-mode toggle, the graph lens's scenario preview switch
@@ -64,16 +64,16 @@
  * navigates to `/exceptions/<identifier>` for the exception the selection resolves to through the
  * service. The primary action is on screen whatever the selection is: while an exception does resolve
  * it investigates that exception, and while the selection is not a plant node it is rendered disabled
- * carrying {@link FILEMAP_CANVAS_TEXT.primaryActionUnavailable}, the sentence that names the node to
+ * carrying {@link MAP_CANVAS_SCREEN_TEXT.primaryActionUnavailable}, the sentence that names the node to
  * select and the reason a plant is the node that can be investigated — so a reader who selected a
  * supplier, a material, an origin or a customer is told what to do rather than left without the
  * control (rule P-8). A selected plant whose exceptions the four-row window does not reach puts the
  * action in three further states, and each states its own fact rather than repeating that advice:
  * while the read that covers that plant is in flight the reason is
- * {@link FILEMAP_CANVAS_TEXT.primaryActionReading}, and when that read did not answer it is
- * {@link FILEMAP_CANVAS_TEXT.primaryActionUnread}, because the action does have an exception to
+ * {@link MAP_CANVAS_SCREEN_TEXT.primaryActionReading}, and when that read did not answer it is
+ * {@link MAP_CANVAS_SCREEN_TEXT.primaryActionUnread}, because the action does have an exception to
  * investigate and cannot reach it yet; when that read answered with no open row at all the reason is
- * {@link FILEMAP_CANVAS_TEXT.primaryActionNoOpenException}, because the plant is the node the reader
+ * {@link MAP_CANVAS_SCREEN_TEXT.primaryActionNoOpenException}, because the plant is the node the reader
  * was told to select and the absence it answered with is why the action has nothing to investigate.
  * An exception whose set offers no option leaves the preview switch visibly disabled carrying the
  * drawing's own reason, which this file neither restates nor replaces. The only fixed disabled string
@@ -120,7 +120,7 @@
  * 6. The shell that mounts this screen must hand it the scope it holds, and take the selection and the
  *    wall-mode request back: a screen may not read the shell's stores (AAP §0.18.1), so with no
  *    `scope` prop the reads run on `Scope`'s empty "all plants and all products" selection. The
- *    obligation is stated on {@link FilemapCanvasScreenProps} rather than assumed here.
+ *    obligation is stated on {@link MapCanvasScreenProps} rather than assumed here.
  *
  * Rules this module is built to satisfy: B-1 (no address, no request, no remote image), B-2 (no
  * credential, no configuration read), B-3 (regions named, controls keyboard operable with the shared
@@ -128,7 +128,7 @@
  * figure carries the imported `Simulated calculation` label and no badge is rendered here), P-2
  * (`useService()` is the only data path), P-4 (the dock shows audit events as records and claims
  * nothing about resistance), P-5 (no competitor figure is printed or combined here), P-6 (no figure,
- * identifier, arithmetic or format), P-7 (the `FileMap canvas` name, and every place and party name
+ * identifier, arithmetic or format), P-7 (the `Map canvas` name, and every place and party name
  * from the payload), and P-8 (every control acts or does not render).
  */
 import { skipToken, useQuery } from '@tanstack/react-query';
@@ -196,12 +196,12 @@ import { MapLens } from './map-lens';
  * implement (rule P-4). The seven §5.3 simulation labels are never retyped here: they are read from
  * `SIM_LABELS`.
  */
-export const FILEMAP_CANVAS_TEXT = {
+export const MAP_CANVAS_SCREEN_TEXT = {
   /** The eyebrow above the title: the product name rule P-7 fixes. */
   eyebrow: 'Site Intelligence',
 
   /** The screen's title, in the one level-one heading it renders (conflict K1 names the workspace). */
-  title: 'FileMap canvas',
+  title: 'Map canvas',
 
   /** The one-line account of what the two lenses and the dock below have in common. */
   description:
@@ -220,9 +220,9 @@ export const FILEMAP_CANVAS_TEXT = {
    * kind a selection can be investigated from. The sentence therefore names the node to select instead
    * of restating the absence. That advice holds only for a selection that is not a plant, because a
    * selection that already is one has followed it: a plant states its own reason through
-   * {@link FILEMAP_CANVAS_TEXT.primaryActionNoOpenException},
-   * {@link FILEMAP_CANVAS_TEXT.primaryActionReading} and
-   * {@link FILEMAP_CANVAS_TEXT.primaryActionUnread}. It types no identifier, no figure and no record
+   * {@link MAP_CANVAS_SCREEN_TEXT.primaryActionNoOpenException},
+   * {@link MAP_CANVAS_SCREEN_TEXT.primaryActionReading} and
+   * {@link MAP_CANVAS_SCREEN_TEXT.primaryActionUnread}. It types no identifier, no figure and no record
    * name (rule P-6), and it claims nothing about a capability the demonstration does not implement
    * (rule P-4).
    */
@@ -234,9 +234,9 @@ export const FILEMAP_CANVAS_TEXT = {
    * exception.
    *
    * The selection is a plant, so the advice
-   * {@link FILEMAP_CANVAS_TEXT.primaryActionUnavailable} gives has already been followed, and the read
+   * {@link MAP_CANVAS_SCREEN_TEXT.primaryActionUnavailable} gives has already been followed, and the read
    * narrowed to that plant has answered rather than failed: no open row lands on it, which is the same
-   * fact the dock states through {@link FILEMAP_CANVAS_TEXT.dockEmpty}. The sentence therefore states
+   * fact the dock states through {@link MAP_CANVAS_SCREEN_TEXT.dockEmpty}. The sentence therefore states
    * that absence instead of repeating the not-a-plant advice, so the reader is told why this action has
    * nothing to investigate (rule P-8). It types no identifier, no figure and no record name (rule P-6),
    * and it claims nothing about a capability the demonstration does not implement (rule P-4).
@@ -260,7 +260,7 @@ export const FILEMAP_CANVAS_TEXT = {
    * Why the primary action cannot act when the read that covers the selected plant did not answer.
    *
    * A failed read is not an absence of exceptions, so the reason states what happened to the read
-   * instead of repeating {@link FILEMAP_CANVAS_TEXT.primaryActionUnavailable}'s advice, which the
+   * instead of repeating {@link MAP_CANVAS_SCREEN_TEXT.primaryActionUnavailable}'s advice, which the
    * reader has already followed by selecting the plant. It describes the cause the screen observed and
    * claims nothing about why the read failed (rule P-4), and it types no identifier and no figure
    * (rule P-6).
@@ -308,7 +308,7 @@ export const FILEMAP_CANVAS_TEXT = {
    * The sentence asserts an absence, so it prints only once both sources agree on it: the four-row
    * window answered the selection with nothing AND the read narrowed to the selected plant answered
    * with nothing. A failed plant read is not agreement — it is no answer at all — and states itself
-   * through {@link FILEMAP_CANVAS_TEXT.selectionUnread} instead.
+   * through {@link MAP_CANVAS_SCREEN_TEXT.selectionUnread} instead.
    */
   dockEmpty: 'No open exception in this selection is answered by the node selected on the canvas.',
 
@@ -317,7 +317,7 @@ export const FILEMAP_CANVAS_TEXT = {
    *
    * The four-row window missed this plant, so the dock's only source for it is the read narrowed to
    * that plant, and that read failed. The dock therefore has no exception to project and no evidence
-   * that none exists, which is why it prints this instead of {@link FILEMAP_CANVAS_TEXT.dockEmpty}:
+   * that none exists, which is why it prints this instead of {@link MAP_CANVAS_SCREEN_TEXT.dockEmpty}:
    * the absence is unproven, and a sentence asserting one would be false for a plant whose exception
    * the failed read would have returned (rule P-8). The boundary renders it beside the retry that
    * repeats that one read, so the reader can recover without reloading the canvas. It types no
@@ -579,29 +579,29 @@ function aggregateRef(key: string, scope: Scope): string {
 function ribbonPresentation(scope: Scope): CanvasRibbonProps['presentation'] {
   return {
     'open-exceptions': {
-      label: FILEMAP_CANVAS_TEXT.tileOpenExceptions,
+      label: MAP_CANVAS_SCREEN_TEXT.tileOpenExceptions,
       evidenceRef: aggregateRef('open-exceptions', scope),
     },
     'critical-exceptions': {
-      label: FILEMAP_CANVAS_TEXT.tileCriticalExceptions,
+      label: MAP_CANVAS_SCREEN_TEXT.tileCriticalExceptions,
       evidenceRef: aggregateRef('critical-exceptions', scope),
     },
     'revenue-at-risk': {
-      label: FILEMAP_CANVAS_TEXT.tileRevenueAtRisk,
+      label: MAP_CANVAS_SCREEN_TEXT.tileRevenueAtRisk,
       evidenceRef: aggregateRef('revenue-at-risk', scope),
       kind: 'money',
     },
     'customer-orders-at-risk': {
-      label: FILEMAP_CANVAS_TEXT.tileCustomerOrdersAtRisk,
+      label: MAP_CANVAS_SCREEN_TEXT.tileCustomerOrdersAtRisk,
       evidenceRef: aggregateRef('customer-orders-at-risk', scope),
     },
     'median-hours-to-approved-plan': {
-      label: FILEMAP_CANVAS_TEXT.tileMedianHours,
+      label: MAP_CANVAS_SCREEN_TEXT.tileMedianHours,
       evidenceRef: aggregateRef('median-hours-to-approved-plan', scope),
       kind: 'measured-hours',
     },
     'plants-in-scope': {
-      label: FILEMAP_CANVAS_TEXT.tilePlantsInScope,
+      label: MAP_CANVAS_SCREEN_TEXT.tilePlantsInScope,
       evidenceRef: aggregateRef('plants-in-scope', scope),
     },
   };
@@ -829,7 +829,7 @@ function productHealthOf(urgentRows: readonly ExceptionRow[]): readonly ProductH
         productName: productId,
         figures: [
           {
-            label: FILEMAP_CANVAS_TEXT.productRevenueAtRiskOn(row.id),
+            label: MAP_CANVAS_SCREEN_TEXT.productRevenueAtRiskOn(row.id),
             value: row.revenueAtRiskEur,
             kind: 'money',
             evidenceRef: row.id,
@@ -848,7 +848,7 @@ function productHealthOf(urgentRows: readonly ExceptionRow[]): readonly ProductH
  * ------------------------------------------------------------------------------------------- */
 
 /**
- * Props of {@link FilemapCanvasScreen}.
+ * Props of {@link MapCanvasScreen}.
  *
  * Every member is optional and defaulted inside the component, because the route element that renders
  * this screen is declared elsewhere in the shell and may hand it none of them: a shell that owns the
@@ -862,10 +862,10 @@ function productHealthOf(urgentRows: readonly ExceptionRow[]): readonly ProductH
  * screen reads the empty selection, which `Scope` defines as "all plants and all products" and which
  * is the right reading only for a shell that has not filtered yet. The same holds, the other way
  * round, for the selection and the wall-mode request — a shell that displays either must receive it
- * through {@link FilemapCanvasScreenProps.onSelectedNodeChange} and
- * {@link FilemapCanvasScreenProps.onWallModeChange}, or the reader's choice stays inside this screen.
+ * through {@link MapCanvasScreenProps.onSelectedNodeChange} and
+ * {@link MapCanvasScreenProps.onWallModeChange}, or the reader's choice stays inside this screen.
  */
-export interface FilemapCanvasScreenProps {
+export interface MapCanvasScreenProps {
   /**
    * The shell's plant and product selection, forwarded unchanged to every port call that takes one:
    * `getTopology`, `getCanvasRibbon` and `listExceptions`. The other reads — `getExceptionDetail`,
@@ -1031,7 +1031,7 @@ function useLensInView(epoch: number): readonly [LensId, (lens: LensId) => void]
  * ------------------------------------------------------------------------------------------- */
 
 /**
- * SCR-12 FileMap canvas: the ribbon, the two lenses, the right stack and the dock.
+ * SCR-12 Map canvas: the ribbon, the two lenses, the right stack and the dock.
  *
  * Eight reads go through the port, each keyed by its method's own name and the arguments it was made
  * with (AAP §0.6.2), so a scope change re-reads the topology, the ribbon and the queue together and a
@@ -1061,11 +1061,11 @@ function useLensInView(epoch: number): readonly [LensId, (lens: LensId) => void]
  * ({@link useLensInView}).
  *
  * @param props - The shell's scope, the selection it holds and the two callbacks it offers. See
- *   {@link FilemapCanvasScreenProps}: every member is optional.
+ *   {@link MapCanvasScreenProps}: every member is optional.
  * @returns The header with its primary action, the ribbon, the toolbar, the two regions and the dock,
  *   all inside the state boundary the reads settled to.
  */
-export function FilemapCanvasScreen(props: FilemapCanvasScreenProps): ReactElement {
+export function MapCanvasScreen(props: MapCanvasScreenProps): ReactElement {
   const service = useService();
   const navigate = useNavigate();
 
@@ -1149,8 +1149,8 @@ export function FilemapCanvasScreen(props: FilemapCanvasScreenProps): ReactEleme
     atlasFailure === null || atlasFailure === undefined
       ? undefined
       : isProblem(atlasFailure) && atlasFailure.type === 'permission'
-        ? FILEMAP_CANVAS_TEXT.atlasRefused
-        : FILEMAP_CANVAS_TEXT.atlasUnavailable;
+        ? MAP_CANVAS_SCREEN_TEXT.atlasRefused
+        : MAP_CANVAS_SCREEN_TEXT.atlasUnavailable;
 
   const topology = topologyQuery.data?.data;
   const ribbonTiles = ribbonQuery.data?.data ?? NO_TILES;
@@ -1445,25 +1445,25 @@ export function FilemapCanvasScreen(props: FilemapCanvasScreenProps): ReactEleme
             },
           }
         : plantReadPending
-          ? { disabled: true, disabledReason: FILEMAP_CANVAS_TEXT.primaryActionReading }
+          ? { disabled: true, disabledReason: MAP_CANVAS_SCREEN_TEXT.primaryActionReading }
           : plantReadFailed
-            ? { disabled: true, disabledReason: FILEMAP_CANVAS_TEXT.primaryActionUnread }
+            ? { disabled: true, disabledReason: MAP_CANVAS_SCREEN_TEXT.primaryActionUnread }
             : selectedPlantId !== null
-              ? { disabled: true, disabledReason: FILEMAP_CANVAS_TEXT.primaryActionNoOpenException }
-              : { disabled: true, disabledReason: FILEMAP_CANVAS_TEXT.primaryActionUnavailable })}
+              ? { disabled: true, disabledReason: MAP_CANVAS_SCREEN_TEXT.primaryActionNoOpenException }
+              : { disabled: true, disabledReason: MAP_CANVAS_SCREEN_TEXT.primaryActionUnavailable })}
     >
-      {FILEMAP_CANVAS_TEXT.primaryAction}
+      {MAP_CANVAS_SCREEN_TEXT.primaryAction}
     </ActionButton>
   );
 
-  const lensLabel = lens === 'map' ? FILEMAP_CANVAS_TEXT.mapLens : FILEMAP_CANVAS_TEXT.graphLens;
+  const lensLabel = lens === 'map' ? MAP_CANVAS_SCREEN_TEXT.mapLens : MAP_CANVAS_SCREEN_TEXT.graphLens;
 
   return (
     <div className={SCREEN_CLASSES}>
       <PageHeader
-        title={FILEMAP_CANVAS_TEXT.title}
-        eyebrow={FILEMAP_CANVAS_TEXT.eyebrow}
-        description={FILEMAP_CANVAS_TEXT.description}
+        title={MAP_CANVAS_SCREEN_TEXT.title}
+        eyebrow={MAP_CANVAS_SCREEN_TEXT.eyebrow}
+        description={MAP_CANVAS_SCREEN_TEXT.description}
         actions={headerActions}
       />
 
@@ -1471,9 +1471,9 @@ export function FilemapCanvasScreen(props: FilemapCanvasScreenProps): ReactEleme
         state={state}
         stale={staleRecord}
         onRetry={retryReads}
-        emptyMessage={FILEMAP_CANVAS_TEXT.empty}
-        partialMessage={FILEMAP_CANVAS_TEXT.partial}
-        conflictMessage={FILEMAP_CANVAS_TEXT.conflict}
+        emptyMessage={MAP_CANVAS_SCREEN_TEXT.empty}
+        partialMessage={MAP_CANVAS_SCREEN_TEXT.partial}
+        conflictMessage={MAP_CANVAS_SCREEN_TEXT.conflict}
         forbidden={forbiddenRecord}
       >
         {topology === undefined ? null : (
@@ -1483,7 +1483,7 @@ export function FilemapCanvasScreen(props: FilemapCanvasScreenProps): ReactEleme
             <div className={TOOLBAR_CLASSES}>
               <div
                 role="group"
-                aria-label={FILEMAP_CANVAS_TEXT.lensGroupLabel}
+                aria-label={MAP_CANVAS_SCREEN_TEXT.lensGroupLabel}
                 className={LENS_SWITCH_CLASSES}
               >
                 <ActionButton
@@ -1493,7 +1493,7 @@ export function FilemapCanvasScreen(props: FilemapCanvasScreenProps): ReactEleme
                     setLens('map');
                   }}
                 >
-                  {FILEMAP_CANVAS_TEXT.mapLens}
+                  {MAP_CANVAS_SCREEN_TEXT.mapLens}
                 </ActionButton>
                 <ActionButton
                   variant={lens === 'graph' ? 'selected' : 'secondary'}
@@ -1502,25 +1502,25 @@ export function FilemapCanvasScreen(props: FilemapCanvasScreenProps): ReactEleme
                     setLens('graph');
                   }}
                 >
-                  {FILEMAP_CANVAS_TEXT.graphLens}
+                  {MAP_CANVAS_SCREEN_TEXT.graphLens}
                 </ActionButton>
                 {/* The lens in view, in words: the two controls differ by label and the state is
                     stated here rather than by colour alone (rule B-3). The caption changes without a
                     page load, so this status region announces the lens the reader switched to
                     (WCAG 2.2 SC 4.1.3). */}
                 <span role="status" className={LENS_CAPTION_CLASSES}>
-                  {`${FILEMAP_CANVAS_TEXT.lensCaptionPrefix} ${lensLabel}`}
+                  {`${MAP_CANVAS_SCREEN_TEXT.lensCaptionPrefix} ${lensLabel}`}
                 </span>
               </div>
 
               <ActionButton onClick={toggleWallMode}>
-                {wallMode ? FILEMAP_CANVAS_TEXT.wallModeExit : FILEMAP_CANVAS_TEXT.wallModeEnter}
+                {wallMode ? MAP_CANVAS_SCREEN_TEXT.wallModeExit : MAP_CANVAS_SCREEN_TEXT.wallModeEnter}
               </ActionButton>
             </div>
 
             <div className={CANVAS_ROW_CLASSES}>
               <section
-                aria-label={FILEMAP_CANVAS_TEXT.canvasRegionLabel}
+                aria-label={MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel}
                 className={wallMode ? CANVAS_REGION_WALL_CLASSES : CANVAS_REGION_CLASSES}
               >
                 {lens === 'map' ? (
@@ -1540,7 +1540,7 @@ export function FilemapCanvasScreen(props: FilemapCanvasScreenProps): ReactEleme
                         region and the change is announced (WCAG 2.2 SC 4.1.3, rule B-3). */}
                     {activeScenario !== undefined && armedPreviewId === activeScenario.id ? (
                       <p role="status" className={LENS_CAPTION_CLASSES}>
-                        {`${FILEMAP_CANVAS_TEXT.previewCaptionPrefix} ${activeScenario.name}`}
+                        {`${MAP_CANVAS_SCREEN_TEXT.previewCaptionPrefix} ${activeScenario.name}`}
                       </p>
                     ) : null}
                     <GraphLens
@@ -1557,7 +1557,7 @@ export function FilemapCanvasScreen(props: FilemapCanvasScreenProps): ReactEleme
 
               {wallMode ? null : (
                 <aside
-                  aria-label={FILEMAP_CANVAS_TEXT.stackRegionLabel}
+                  aria-label={MAP_CANVAS_SCREEN_TEXT.stackRegionLabel}
                   className={STACK_REGION_CLASSES}
                 >
                   <CanvasRightStack
@@ -1583,7 +1583,7 @@ export function FilemapCanvasScreen(props: FilemapCanvasScreenProps): ReactEleme
                 <StateBoundary
                   state="offline"
                   onRetry={retryPlantRead}
-                  offlineMessage={FILEMAP_CANVAS_TEXT.selectionUnread}
+                  offlineMessage={MAP_CANVAS_SCREEN_TEXT.selectionUnread}
                 >
                   {null}
                 </StateBoundary>
@@ -1596,7 +1596,7 @@ export function FilemapCanvasScreen(props: FilemapCanvasScreenProps): ReactEleme
                 <StateBoundary
                   state="offline"
                   onRetry={retryDetailRead}
-                  offlineMessage={FILEMAP_CANVAS_TEXT.dockDetailUnavailable}
+                  offlineMessage={MAP_CANVAS_SCREEN_TEXT.dockDetailUnavailable}
                 >
                   {null}
                 </StateBoundary>
@@ -1612,7 +1612,7 @@ export function FilemapCanvasScreen(props: FilemapCanvasScreenProps): ReactEleme
                 {/* No exception to project: the dock explains the gap rather than showing empty axes.
                     Both sources agree on that absence here — the window answered nothing and the read
                     narrowed to the selection answered nothing — so the sentence is true. */}
-                <StateBoundary state="empty" emptyMessage={FILEMAP_CANVAS_TEXT.dockEmpty}>
+                <StateBoundary state="empty" emptyMessage={MAP_CANVAS_SCREEN_TEXT.dockEmpty}>
                   {null}
                 </StateBoundary>
               </div>
@@ -1646,7 +1646,7 @@ export function FilemapCanvasScreen(props: FilemapCanvasScreenProps): ReactEleme
                   }
                   auditEvents={auditEvents}
                   auditEmptyMessage={
-                    trailRefused ? FILEMAP_CANVAS_TEXT.auditUnavailable : undefined
+                    trailRefused ? MAP_CANVAS_SCREEN_TEXT.auditUnavailable : undefined
                   }
                 />
               </div>

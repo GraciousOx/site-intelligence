@@ -1,6 +1,6 @@
 /**
  * Component suite for `line-chart.tsx`, the SVG line surface of SCR-01's fourteen-day counts, SCR-03's
- * projected stock and the FileMap canvas dock.
+ * projected stock and the Map canvas dock.
  *
  * Each case asserts a clause the surface is relied on for rather than its markup: the accessible name
  * that says which series it draws, one path per series, the dashed path that tells a baseline from a

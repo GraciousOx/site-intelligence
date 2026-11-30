@@ -7,7 +7,7 @@
  * §5 (AAP 0.8, AAP 0.12.1): the affected lines an exception places at risk, the revenue those lines
  * represent, the exception queue's rows, the overview's four tiles with its by-plant table, its
  * fourteen-day series, its changed-since list, its median hours to an approved plan and its
- * alternate-source readiness share, the outbound ledger's two counts, the FileMap canvas ribbon's six
+ * alternate-source readiness share, the outbound ledger's two counts, the Map canvas ribbon's six
  * tiles, the urgent ordering the queue and the canvas stack share, a package's readiness as a whole
  * percent, and the one scope resolver every list
  * call and every aggregate read the same selection through. The probe cases pin each rule against the
@@ -1992,7 +1992,7 @@ describe('package readiness', () => {
 });
 
 /* ---------------------------------------------------------------------------------------------
- * M. The FileMap canvas ribbon — SCR-12; AAP 0.12.1
+ * M. The Map canvas ribbon — SCR-12; AAP 0.12.1
  * ------------------------------------------------------------------------------------------- */
 
 describe('computeRibbonTiles', () => {

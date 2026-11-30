@@ -3081,7 +3081,7 @@ describe("the port's remaining reads", () => {
     { family: 'origin', lane: 'origins' },
     { family: 'customer', lane: 'customers' },
   ] as const)(
-    'resolves the evidence behind a $family node of the FileMap canvas',
+    'resolves the evidence behind a $family node of the Map canvas',
     async ({ lane }) => {
       const backend = await readyBackend();
 

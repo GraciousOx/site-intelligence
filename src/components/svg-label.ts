@@ -1,7 +1,7 @@
 /**
  * Fitting and placing the text an SVG drawing prints, in that drawing's own user units.
  *
- * WHY ONE MODULE. Four surfaces in this layer print a record's name beside a mark — the FileMap map's
+ * WHY ONE MODULE. Four surfaces in this layer print a record's name beside a mark — the Map map's
  * nodes and crossings, the atlas network view, the radar's scale and the line chart's annotations — and
  * every one of them meets the same two problems. An SVG `<text>` has neither `text-overflow` nor
  * wrapping, so a long name prints past the box it belongs to; and two marks can stand closer together

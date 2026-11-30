@@ -1,5 +1,5 @@
 /**
- * Urgency ordering and the FileMap canvas ribbon: the two aggregates that order and summarise the
+ * Urgency ordering and the Map canvas ribbon: the two aggregates that order and summarise the
  * exception figures the rest of `src/domain/aggregation` computed, and compute none of their own.
  *
  * Fixing inputs:
@@ -289,7 +289,7 @@ export function countAtHeadOfUrgency(
 }
 
 /**
- * Builds the FileMap canvas ribbon: six computed tiles, in the order the module header states.
+ * Builds the Map canvas ribbon: six computed tiles, in the order the module header states.
  *
  * Implements SCR-12's "ribbon of six computed tiles" (AAP 0.12.4) and AAP 0.12.1's "six ribbon tiles"
  * for the canvas. It adds no figure: each value is an `Overview` member copied across, the length of one

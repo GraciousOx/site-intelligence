@@ -1,5 +1,5 @@
 /**
- * The graph lens of the FileMap canvas: the six-lane drawing of `src/components/dependency-graph.tsx`,
+ * The graph lens of the Map canvas: the six-lane drawing of `src/components/dependency-graph.tsx`,
  * composed into the frame that carries its table view and its simulation label, with the emphasis the
  * shared selection and the reader's own choice of direction give it.
  *
@@ -777,7 +777,7 @@ export interface GraphLensProps {
    *
    * FORWARDED, NOT DERIVED (rule P-6). The topology payload carries a node's pin *counts*, so a
    * reference the service's evidence read would resolve cannot be built here without inventing an
-   * identifier, and the screen is what knows which record it drew for a node. The screen of the FileMap
+   * identifier, and the screen is what knows which record it drew for a node. The screen of the Map
    * canvas answers each node's own identifier, which the evidence read resolves for the plant, supplier,
    * origin and customer families. When no mapper is supplied the drawing is given the honest answer for
    * every node — no record stands behind it — so activating a node still reports the selection and opens

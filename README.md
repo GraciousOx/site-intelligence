@@ -2,7 +2,7 @@
 
 by Gracious Intelligence
 
-Site Intelligence is a customer-controlled decision workspace for manufacturers with several plants, and its visual workspace is the FileMap canvas. This repository is a self-contained, browser-only demonstration of that product on synthetic data: a planner sees a supply disruption, sees what it touches, compares response options with their arithmetic, approves one, watches a simulated write-back and reads the audit record. Nothing leaves the browser — there is no backend, no database, no model, no sign-in and no connector.
+Site Intelligence is a customer-controlled decision workspace for manufacturers with several plants, and its visual workspace is the Map canvas. This repository is a self-contained, browser-only demonstration of that product on synthetic data: a planner sees a supply disruption, sees what it touches, compares response options with their arithmetic, approves one, watches a simulated write-back and reads the audit record. Nothing leaves the browser — there is no backend, no database, no model, no sign-in and no connector.
 
 ## Run
 
@@ -97,7 +97,7 @@ Every state a screen can be in comes from one popover, `src/app/simulation-contr
 - the seven screen states: loading, empty, stale, partial, offline, forbidden and conflict;
 - the tampered audit event, which edits the recorded result of `AUD-000142` without recomputing its hash, so "Verify chain" reports the break at sequence 142 and repairs nothing;
 - the empty queue, which leaves the exception queue with no rows to match;
-- `Reset demo data`, which restores the seeded records, restores the audit trail hashed from them, lifts every trigger and puts the demonstration's opening view back: the FileMap canvas returns to the selection its own records resolve, with wall mode off, the map lens and its opening zoom and preset, and the competitive atlas drops the class and entity it was showing and opens on the class the top bar's product selection implies. The persona the role switcher selected, the top-bar scope filters and the row density are the reader's own and survive the reset, and the panel closes itself with the outcome announced in a status region for a reader who cannot see it close.
+- `Reset demo data`, which restores the seeded records, restores the audit trail hashed from them, lifts every trigger and puts the demonstration's opening view back: the Map canvas returns to the selection its own records resolve, with wall mode off, the map lens and its opening zoom and preset, and the competitive atlas drops the class and entity it was showing and opens on the class the top bar's product selection implies. The persona the role switcher selected, the top-bar scope filters and the row density are the reader's own and survive the reset, and the panel closes itself with the outcome announced in a status region for a reader who cannot see it close.
 
 Every trigger goes through the service interface (`setSimulation` and `resetDemo`), so it changes what the backend answers rather than which branch a component takes. No query parameter, no global and no flag changes behaviour: this popover and the role switcher are the product's only demonstration levers, and the tests drive them the way a reader does.
 

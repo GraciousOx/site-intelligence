@@ -51,7 +51,7 @@ import type {
 /**
  * The room a case places labels in: a small drawing, stated rather than borrowed from any component.
  *
- * The bounds are a third of the FileMap map's width, so a case that seats nine clustered labels here
+ * The bounds are a third of the Map map's width, so a case that seats nine clustered labels here
  * seats them on any surface in the layer; `maxTextWidth` is one line of ten characters, which is what
  * makes the shortening case bite.
  */

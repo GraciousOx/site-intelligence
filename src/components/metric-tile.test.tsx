@@ -1,5 +1,5 @@
 /**
- * Component suite for `metric-tile.tsx`, the tile the overview and the FileMap canvas ribbon show a
+ * Component suite for `metric-tile.tsx`, the tile the overview and the Map canvas ribbon show a
  * computed figure in.
  *
  * Every case asserts a duty the tile exists for rather than its markup: the caller's caption as the

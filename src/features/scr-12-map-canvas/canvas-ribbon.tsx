@@ -1,5 +1,5 @@
 /**
- * The computed ribbon above the FileMap canvas: one labelled tile per aggregate the canvas read
+ * The computed ribbon above the Map canvas: one labelled tile per aggregate the canvas read
  * returned, each carrying its own `Simulated calculation` label and the reference that opens its
  * evidence.
  *
@@ -120,7 +120,7 @@ const CALCULATION_LABEL: SimLabel = SIM_LABELS[1];
  * authors.
  *
  * It names the region rather than the figures: it carries no number, no record identifier, no §5.3
- * label and no company, so it describes a layout position on the FileMap canvas (rule P-7) without
+ * label and no company, so it describes a layout position on the Map canvas (rule P-7) without
  * stating anything about the workspace that the demonstration does not implement (rule P-4).
  */
 const RIBBON_LABEL = 'Canvas ribbon';
@@ -240,7 +240,7 @@ export interface CanvasRibbonProps {
 }
 
 /**
- * Renders the FileMap canvas ribbon: one `MetricTile` per supplied tile, in the supplied order, inside
+ * Renders the Map canvas ribbon: one `MetricTile` per supplied tile, in the supplied order, inside
  * one named group.
  *
  * The caption, the figure and the evidence reference reach the tile from the payload and the

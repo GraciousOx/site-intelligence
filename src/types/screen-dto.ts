@@ -662,7 +662,7 @@ export interface SearchHit {
  * ------------------------------------------------------------------------------------------- */
 
 /**
- * One tile of the FileMap canvas ribbon: an aggregate key, the value computed for it, and the
+ * One tile of the Map canvas ribbon: an aggregate key, the value computed for it, and the
  * provenance of that value.
  *
  * Declared here rather than beside the module that builds it because the port resolves it: the canvas

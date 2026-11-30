@@ -1,6 +1,6 @@
 /**
  * The line surface of the four custom SVG charts: the projected closing-stock series of SCR-03, the
- * fourteen-day opened-and-resolved counts of SCR-01, and the stock series the FileMap canvas dock
+ * fourteen-day opened-and-resolved counts of SCR-01, and the stock series the Map canvas dock
  * reuses through `timeline-dock.tsx`.
  *
  * A PURE SURFACE, NOT A FRAME. `src/components/chart-frame.tsx` owns the `<figure>`, its

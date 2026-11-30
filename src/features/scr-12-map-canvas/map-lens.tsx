@@ -1,5 +1,5 @@
 /**
- * The map lens of the FileMap canvas (SCR-12, stage S2): the client's network drawn over the bundled
+ * The map lens of the Map canvas (SCR-12, stage S2): the client's network drawn over the bundled
  * world boundaries, framed so a reader can take the same marks as a table.
  *
  * WHAT THIS MODULE IS AND IS NOT. `src/components/map-canvas.tsx` is the drawing — the projection,
@@ -89,7 +89,7 @@
  * - P-7: the lens authors no company, product or place name; every label is a payload record's own.
  * - P-8: the lens renders no control of its own, so it can render none that does nothing.
  *
- * Implements AAP 0.13.1 and 0.15.1 (`src/features/scr-12-filemap-canvas/map-lens.tsx`), AAP 0.12.4's
+ * Implements AAP 0.13.1 and 0.15.1 (`src/features/scr-12-map-canvas/map-lens.tsx`), AAP 0.12.4's
  * SCR-12 row for the map lens, and AAP 0.14.1's S2 scope for the shared selection and the table view.
  */
 import { useMemo, useState } from 'react';
@@ -140,7 +140,7 @@ export const MAP_LENS_TEXT = {
     'The client network on the bundled world boundaries, with each node’s evidence pins, the lanes joining the nodes, and every mark the atlas draws over it.',
   /** The table view's accessible name: its `<caption>`, and the name no table may go without. */
   tableCaption:
-    'FileMap canvas marks, with family, network, connected nodes, evidence pins and provenance',
+    'Map canvas marks, with family, network, connected nodes, evidence pins and provenance',
   /** The column printing the mark's own label: a node's, a crossing's or a competitor site's. */
   markColumn: 'Mark',
   /** The column printing which family the mark belongs to: a node family, a crossing or a site. */
@@ -601,14 +601,14 @@ export interface MapLensProps {
    * resolves live with the screen, so a screen that can name each node's
    * record passes one and the drawer opens from the map; a screen that cannot leaves the default in place
    * and the drawing opens nothing rather than a drawer for a record it was never given. A node of the
-   * FileMap canvas is named by its own identifier, which the service's evidence read resolves for the
+   * Map canvas is named by its own identifier, which the service's evidence read resolves for the
    * plant, supplier, origin and customer families.
    */
   readonly evidenceRefForNode?: ((node: TopologyNode) => string | undefined) | undefined;
 }
 
 /**
- * The map lens of the FileMap canvas: the drawing, framed, with the table view of the marks it draws.
+ * The map lens of the Map canvas: the drawing, framed, with the table view of the marks it draws.
  *
  * The lens holds the map's view state and nothing else. The zoom level and the view preset are the
  * surface's own presentation, so they live here and the drawing's controls report into them; the

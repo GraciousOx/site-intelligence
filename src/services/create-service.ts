@@ -55,7 +55,7 @@
  * adapter or the readiness step establishes a configuration, prevents a copy or defeats an edit: the
  * chain and the controls that show it carry their own label where they surface (rule P-4).
  *
- * The product is Site Intelligence and its workspace is the FileMap canvas (rule P-7).
+ * The product is Site Intelligence and its workspace is the Map canvas (rule P-7).
  */
 
 import { MockBackend } from './mock/mock-backend';

@@ -1,5 +1,5 @@
 /**
- * The graph lens of the FileMap canvas: the same network the map lens draws, hand-laid in six lanes.
+ * The graph lens of the Map canvas: the same network the map lens draws, hand-laid in six lanes.
  *
  * THE FIXING INPUTS. AAP 0.5.2 places `DependencyGraph` in this folder with "topology typed prop,
  * selection callbacks" and the graph "hand-laid in six lanes"; AAP 0.12.4 fixes the lens — "six

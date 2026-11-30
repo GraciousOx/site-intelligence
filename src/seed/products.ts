@@ -64,7 +64,7 @@ export interface Product {
   /** The product's identifier: `PRD-R75`, `PRD-A200` or `PRD-V40`. */
   id: ProductId;
 
-  /** The name the exception queue, the FileMap canvas and the atlas print for the product. */
+  /** The name the exception queue, the Map canvas and the atlas print for the product. */
   name: string;
 
   /** The class the competitive atlas's selector filters by (AAP 0.12.4 SCR-13). */

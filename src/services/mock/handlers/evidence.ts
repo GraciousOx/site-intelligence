@@ -389,7 +389,7 @@ const SERIES_DATE_SEPARATOR = '/';
 const OUTCOME_SERIES_TEXT = 'Daily closing stock';
 
 /**
- * `PLT-…`, one plant — a node of the FileMap canvas, the record itself, and the client site the
+ * `PLT-…`, one plant — a node of the Map canvas, the record itself, and the client site the
  * competitive atlas's network view places beside the competitor networks.
  *
  * The four node prefixes below select the family the drawing's four lanes carry, and each node's
@@ -468,7 +468,7 @@ type AggregateRoot = (typeof AGGREGATE_REF_ROOTS)[number];
 /** What each root says about itself in the payload's `inputs`, so a reader sees the composing surface. */
 const AGGREGATE_ROOT_PROSE: Readonly<Record<AggregateRoot, string>> = {
   overview: 'the overview screen (SCR-01)',
-  canvas: 'the FileMap canvas ribbon (SCR-12)',
+  canvas: 'the Map canvas ribbon (SCR-12)',
 };
 
 /** The query parameter a composed reference carries the shell's plant selection in. */
@@ -3963,7 +3963,7 @@ function pinEvidence(records: SeedRecordSet, pin: EvidencePin): Evidence {
     provenance: 'first_party',
     label: SIMULATED_DATA,
     formula:
-      'A pin records the review state of the evidence attached to one node of the FileMap canvas: the ' +
+      'A pin records the review state of the evidence attached to one node of the Map canvas: the ' +
       'canvas badge counts the pins of a node by state, and the reviewer that decides a pin sets the ' +
       'state the record carries (contracts §8).',
     inputs: [
@@ -4330,7 +4330,7 @@ function radarSeriesEvidence(
  * The evidence behind one plant: the site the record states, the lines it runs and the records that
  * name it.
  *
- * A plant is reached two ways and drawn from the one record both times: a node of the FileMap canvas,
+ * A plant is reached two ways and drawn from the one record both times: a node of the Map canvas,
  * because `topology.ts` copies the record into its node, and the client site the competitive atlas's
  * network view places beside the competitor networks. The value and the inputs are the record's own
  * members — its name, place, coordinates and the lines it runs — and the records that name the plant
@@ -5381,7 +5381,7 @@ function plantsServedBy(records: SeedRecordSet, supplierId: SupplierId): PlantId
 }
 
 /**
- * The plants a node of the FileMap canvas is placed in by the records, or none when the records place
+ * The plants a node of the Map canvas is placed in by the records, or none when the records place
  * it nowhere.
  *
  * A plant node is its own plant. A supplier reaches the plants of the products its materials go into

@@ -1,5 +1,5 @@
 /**
- * Component suite for `dependency-graph.tsx`, the six-lane graph lens of the FileMap canvas.
+ * Component suite for `dependency-graph.tsx`, the six-lane graph lens of the Map canvas.
  *
  * Each case asserts one clause of the component's own contract, and together they cover the four
  * obligations that make the lens a pass condition rather than a drawing: the six lanes AAP 0.12.4

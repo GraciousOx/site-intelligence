@@ -471,13 +471,13 @@ test("the planner journey: from the disruption to the audit record, with the sol
   let approvalId: string | undefined;
   let plannedSteps: readonly string[] | undefined;
 
-  await test.step('1 · entry: the head of supply chain lands on the FileMap canvas', async () => {
+  await test.step('1 · entry: the head of supply chain lands on the Map canvas', async () => {
     await page.goto('/');
     await switchRole(page, 'USR-03');
 
     await expect
       .poll(() => pathnameOf(page), {
-        message: 'the head of supply chain lands on the FileMap canvas',
+        message: 'the head of supply chain lands on the Map canvas',
       })
       .toBe(entryRouteForPersona('USR-03'));
 

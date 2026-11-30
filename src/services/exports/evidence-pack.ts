@@ -252,7 +252,7 @@ const CHAIN_NOTE = `${SIMULATED_CONTROL}: this shows the mechanism, not producti
 const PRODUCT_NAME = 'Site Intelligence';
 
 /** The workspace the pack was produced in, as `platform-specification.md` §0 names it. */
-const WORKSPACE_NAME = 'FileMap canvas';
+const WORKSPACE_NAME = 'Map canvas';
 
 /** The suggested file name. Fixed, because a name carrying a clock reading would vary by export. */
 const FILE_NAME = 'evidence-pack.json';

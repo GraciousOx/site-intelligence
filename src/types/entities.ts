@@ -298,7 +298,7 @@ export interface AffectedLine {
 }
 
 /**
- * One evidence pin: a reviewable claim attached to a node of the FileMap canvas.
+ * One evidence pin: a reviewable claim attached to a node of the Map canvas.
  *
  * AAP 0.12.2 fixes the four members — the pin's identifier, the node it belongs to, its state, and
  * optionally the vendor it concerns. The vendor member exists because USR-08 sees only its own

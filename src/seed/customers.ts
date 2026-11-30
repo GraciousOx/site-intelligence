@@ -1,6 +1,6 @@
 /**
  * Customer master records of the synthetic Site Intelligence dataset: the parties the 40 customer
- * orders belong to, and the `customer` node family the FileMap canvas places on its map lens.
+ * orders belong to, and the `customer` node family the Map canvas places on its map lens.
  *
  * Fixing inputs:
  * - `platform-seed-data.md` §1 is the section the customer record belongs to, and AAP 0.2.3 fixes

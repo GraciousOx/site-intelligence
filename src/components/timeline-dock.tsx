@@ -1,5 +1,5 @@
 /**
- * The bottom dock of the FileMap canvas: the projected closing stock of the selected exception — the
+ * The bottom dock of the Map canvas: the projected closing stock of the selected exception — the
  * baseline and the option in view, over one scale — and the five latest events of the audit trail.
  *
  * WHERE IT COMES FROM. AAP §0.12.4's SCR-12 row fixes the dock's content — "bottom dock with

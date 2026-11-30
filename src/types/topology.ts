@@ -1,5 +1,5 @@
 /**
- * Topology vocabulary of the S2 FileMap canvas: the five node families, the lanes between them and
+ * Topology vocabulary of the S2 Map canvas: the five node families, the lanes between them and
  * the per-node evidence-pin counts that one surface renders through two lenses.
  *
  * Fixing inputs:

@@ -394,7 +394,7 @@ export const packageElementReviewPath = `${API_BASE_PATH}/package-elements/revie
 export const searchPath = `${API_BASE_PATH}/search`;
 
 /* ---------------------------------------------------------------------------------------------
- * FileMap canvas — specification §6 and SCR-12
+ * Map canvas — specification §6 and SCR-12
  * ------------------------------------------------------------------------------------------- */
 
 /**

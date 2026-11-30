@@ -452,7 +452,7 @@ export interface SiteIntelligenceService {
   searchIdentifiers(term: string, scope: Scope): Promise<Result<SearchHit[]>>;
 
   /**
-   * Reads the topology the FileMap canvas renders through both lenses: the five node families, the
+   * Reads the topology the Map canvas renders through both lenses: the five node families, the
    * lanes joining them and each node's evidence-pin counts (specification §6 and SCR-12; contracts §9
    * `GET /topology`). The selection narrows both lenses and the plant scope still applies, so the two
    * read one payload; the pin counts travel here so a node badge needs no second call.
@@ -460,7 +460,7 @@ export interface SiteIntelligenceService {
   getTopology(scope: Scope): Promise<Result<Topology>>;
 
   /**
-   * Reads the six computed tiles of the FileMap canvas ribbon for the caller's selection
+   * Reads the six computed tiles of the Map canvas ribbon for the caller's selection
    * (specification SCR-12; AAP 0.12.1's "Urgency" row fixes the module that builds them and their
    * order). Each tile is an aggregate's output copied across or a count of the rows the same scope
    * returns, so a caller supplies no figure and can add no seventh tile (rule P-6); a tile carries its

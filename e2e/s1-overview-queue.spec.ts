@@ -4,7 +4,7 @@
  * WHAT THIS SPEC PROVES. Acceptance test T-01 of `platform-specification.md` §9 is about reachability:
  * the exception queue is reached the way a reader reaches it, from the workspace the application opens
  * on and through the shell's navigation, never by typing an address. AAP §0.7 attaches that to the
- * head of the supply chain (`USR-03`), whose entry route is the FileMap canvas, so the first test
+ * head of the supply chain (`USR-03`), whose entry route is the Map canvas, so the first test
  * switches to that persona, watches the application land on `/canvas`, and only then follows the
  * navigation entry to `/exceptions`. Beside it this file states what SCR-01 and SCR-02 must show once
  * a reader arrives: the queue's twelve columns in their implemented order, its default order proved
@@ -472,7 +472,7 @@ function regionNamed(page: Page, name: string): Locator {
  * ------------------------------------------------------------------------------------------- */
 
 /**
- * T-01: the exception queue is reached from the FileMap canvas through the shell's navigation.
+ * T-01: the exception queue is reached from the Map canvas through the shell's navigation.
  *
  * A head of supply chain lands on `/canvas` (AAP §0.12.4's entry-route table), so the test starts
  * there and walks to the queue the way that persona would. Everything the queue must then show is
@@ -481,7 +481,7 @@ function regionNamed(page: Page, name: string): Locator {
  * column's exact label, and the evidence drawer behind one row's figure — including the focus
  * returning to the figure that opened it (rule B-3).
  */
-test('T-01 the exception queue is reached from the FileMap canvas through the navigation', async ({
+test('T-01 the exception queue is reached from the Map canvas through the navigation', async ({
   page,
 }) => {
   await page.goto('/');

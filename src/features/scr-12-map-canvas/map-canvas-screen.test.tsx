@@ -1,5 +1,5 @@
 /**
- * Component suite for `filemap-canvas-screen.tsx`, the SCR-12 FileMap canvas of stage S2.
+ * Component suite for `map-canvas-screen.tsx`, the SCR-12 Map canvas of stage S2.
  *
  * WHAT IS UNDER TEST. The screen is the listener of `/canvas` and the composer of four presentational
  * siblings, so every case below asserts a clause of that composition rather than its markup: the lens
@@ -46,7 +46,7 @@
  * domain-identifier shapes, so the figures scan that covers `src/features/**` reads this file without
  * a collision, and the only literals a case states are structural: six tiles, five rows, one button.
  * The wording this suite drives by name is imported from the module that owns it wherever the module
- * exports it (`FILEMAP_CANVAS_TEXT`, `STATE_BOUNDARY_TEXT`, `DEPENDENCY_GRAPH_TEXT`,
+ * exports it (`MAP_CANVAS_SCREEN_TEXT`, `STATE_BOUNDARY_TEXT`, `DEPENDENCY_GRAPH_TEXT`,
  * `MAP_CANVAS_TEXT`, `TIMELINE_DOCK_TEXT`, `SOURCE_LABELS`, `SIM_LABELS`); `CanvasRibbon`'s group
  * name is the one string kept private upstream and restated once in {@link UI}, so a reworded
  * caption reaches one place here.
@@ -69,7 +69,7 @@
  * - P-2: only the provider module is mocked; the stub is typed against `SiteIntelligenceService`, so a
  *   renamed port member fails the type check instead of widening the stub.
  * - P-6: every expectation is derived from the inline payload or from a structural count.
- * - P-7: the workspace is the FileMap canvas, and every place and party name arrives from the payload.
+ * - P-7: the workspace is the Map canvas, and every place and party name arrives from the payload.
  * - P-8: the disabled `Open part` control is asserted to explain itself on focus, and every control in
  *   the canvas that reports itself unavailable is asserted to carry a reason.
  *
@@ -132,11 +132,11 @@ import type {
 } from '../../types';
 import {
   DOCK_EVENT_ORDER,
-  FILEMAP_CANVAS_TEXT,
-  FilemapCanvasScreen,
+  MAP_CANVAS_SCREEN_TEXT,
+  MapCanvasScreen,
   resetCanvasViewState,
-} from './filemap-canvas-screen';
-import type { FilemapCanvasScreenProps } from './filemap-canvas-screen';
+} from './map-canvas-screen';
+import type { MapCanvasScreenProps } from './map-canvas-screen';
 import { MAP_LENS_TEXT } from './map-lens';
 
 /* ---------------------------------------------------------------------------------------------
@@ -555,12 +555,12 @@ const RIBBON_TILES: readonly RibbonTile[] = [
  * same words a reader sees.
  */
 const TILE_CAPTIONS: Readonly<Record<string, string>> = {
-  'open-exceptions': FILEMAP_CANVAS_TEXT.tileOpenExceptions,
-  'critical-exceptions': FILEMAP_CANVAS_TEXT.tileCriticalExceptions,
-  'revenue-at-risk': FILEMAP_CANVAS_TEXT.tileRevenueAtRisk,
-  'customer-orders-at-risk': FILEMAP_CANVAS_TEXT.tileCustomerOrdersAtRisk,
-  'median-hours-to-approved-plan': FILEMAP_CANVAS_TEXT.tileMedianHours,
-  'plants-in-scope': FILEMAP_CANVAS_TEXT.tilePlantsInScope,
+  'open-exceptions': MAP_CANVAS_SCREEN_TEXT.tileOpenExceptions,
+  'critical-exceptions': MAP_CANVAS_SCREEN_TEXT.tileCriticalExceptions,
+  'revenue-at-risk': MAP_CANVAS_SCREEN_TEXT.tileRevenueAtRisk,
+  'customer-orders-at-risk': MAP_CANVAS_SCREEN_TEXT.tileCustomerOrdersAtRisk,
+  'median-hours-to-approved-plan': MAP_CANVAS_SCREEN_TEXT.tileMedianHours,
+  'plants-in-scope': MAP_CANVAS_SCREEN_TEXT.tilePlantsInScope,
 };
 
 /**
@@ -945,7 +945,7 @@ function ExceptionProbe() {
  * @returns The render result, so a case can unmount before rendering again.
  */
 function renderScreen(
-  props: Partial<FilemapCanvasScreenProps> = {},
+  props: Partial<MapCanvasScreenProps> = {},
   seedCache?: (client: QueryClient) => void,
 ): RenderResult {
   const client = new QueryClient({
@@ -958,7 +958,7 @@ function renderScreen(
     <MemoryRouter initialEntries={[CANVAS_ROUTE]}>
       <QueryClientProvider client={client}>
         <Routes>
-          <Route path={CANVAS_ROUTE} element={<FilemapCanvasScreen {...props} />} />
+          <Route path={CANVAS_ROUTE} element={<MapCanvasScreen {...props} />} />
           <Route path={EXCEPTION_ROUTE} element={<ExceptionProbe />} />
         </Routes>
       </QueryClientProvider>
@@ -976,7 +976,7 @@ function renderScreen(
  * @returns The element, once it exists.
  */
 function canvasRegion(): HTMLElement {
-  return screen.getByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+  return screen.getByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 }
 
 /**
@@ -985,7 +985,7 @@ function canvasRegion(): HTMLElement {
  * @returns The element, or `null` when wall mode has stood it down.
  */
 function stackRegion(): HTMLElement | null {
-  return screen.queryByRole('complementary', { name: FILEMAP_CANVAS_TEXT.stackRegionLabel });
+  return screen.queryByRole('complementary', { name: MAP_CANVAS_SCREEN_TEXT.stackRegionLabel });
 }
 
 /**
@@ -1086,7 +1086,7 @@ async function selectNode(user: User, label: string): Promise<void> {
  * @returns The sentence the screen renders.
  */
 function lensCaption(lensLabel: string): string {
-  return `${FILEMAP_CANVAS_TEXT.lensCaptionPrefix} ${lensLabel}`;
+  return `${MAP_CANVAS_SCREEN_TEXT.lensCaptionPrefix} ${lensLabel}`;
 }
 
 /**
@@ -1168,11 +1168,11 @@ afterEach(() => {
 });
 
 
-describe('FilemapCanvasScreen', () => {
+describe('MapCanvasScreen', () => {
   it('reads the canvas through the port with the shell’s selection and reaches nothing else', async () => {
     renderScreen();
 
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
     /* The empty plant and product arrays are `Scope`'s "all plants and all products", which is what a
        shell that has not filtered yet holds and what this suite supplies by omitting the prop
@@ -1198,15 +1198,15 @@ describe('FilemapCanvasScreen', () => {
 
     renderScreen();
 
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
     /* The atlas is the screen's one optional read, so its refusal degrades the overlay and never the
        surface: the canvas is still drawn, and the lens's caption carries the reason so a reader does not
        mistake a refused read for a scope that holds no pack. */
     expect(
-      screen.getByText(`${MAP_LENS_TEXT.description} ${FILEMAP_CANVAS_TEXT.atlasRefused}`),
+      screen.getByText(`${MAP_LENS_TEXT.description} ${MAP_CANVAS_SCREEN_TEXT.atlasRefused}`),
     ).toBeInTheDocument();
-    expect(screen.queryByText(FILEMAP_CANVAS_TEXT.atlasUnavailable)).not.toBeInTheDocument();
+    expect(screen.queryByText(MAP_CANVAS_SCREEN_TEXT.atlasUnavailable)).not.toBeInTheDocument();
   });
 
   it('says a source did not answer, never that the role may not read it, when the atlas read fails', async () => {
@@ -1214,33 +1214,33 @@ describe('FilemapCanvasScreen', () => {
 
     renderScreen();
 
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
     /* A failure is not a permission, so the second sentence describes the cause the screen observed
        rather than the one it did not (rule P-4 applied to a cause). */
     expect(
-      screen.getByText(`${MAP_LENS_TEXT.description} ${FILEMAP_CANVAS_TEXT.atlasUnavailable}`),
+      screen.getByText(`${MAP_LENS_TEXT.description} ${MAP_CANVAS_SCREEN_TEXT.atlasUnavailable}`),
     ).toBeInTheDocument();
-    expect(screen.queryByText(FILEMAP_CANVAS_TEXT.atlasRefused)).not.toBeInTheDocument();
+    expect(screen.queryByText(MAP_CANVAS_SCREEN_TEXT.atlasRefused)).not.toBeInTheDocument();
   });
 
   it('states nothing about the overlay when the atlas read answers', async () => {
     renderScreen();
 
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
     /* An answered read is not a degradation, so the caption stays the lens's own line of words and a
        reader sees the overlay's own legend rather than an explanation for its absence. */
     expect(screen.getByText(MAP_LENS_TEXT.description)).toBeInTheDocument();
-    expect(screen.queryByText(FILEMAP_CANVAS_TEXT.atlasRefused)).not.toBeInTheDocument();
-    expect(screen.queryByText(FILEMAP_CANVAS_TEXT.atlasUnavailable)).not.toBeInTheDocument();
+    expect(screen.queryByText(MAP_CANVAS_SCREEN_TEXT.atlasRefused)).not.toBeInTheDocument();
+    expect(screen.queryByText(MAP_CANVAS_SCREEN_TEXT.atlasUnavailable)).not.toBeInTheDocument();
   });
 
   it('draws the lens in a 65% canvas region beside the stack, stacked below the wide breakpoint', async () => {
     renderScreen();
 
     const canvas = await screen.findByRole('region', {
-      name: FILEMAP_CANVAS_TEXT.canvasRegionLabel,
+      name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel,
     });
     const stack = stackRegion();
 
@@ -1303,7 +1303,7 @@ describe('FilemapCanvasScreen', () => {
 
     const ribbon = await screen.findByRole('group', { name: UI.ribbon });
     const tile = within(ribbon).getByRole('region', {
-      name: FILEMAP_CANVAS_TEXT.tileOpenExceptions,
+      name: MAP_CANVAS_SCREEN_TEXT.tileOpenExceptions,
     });
 
     await user.click(within(tile).getByRole('button'));
@@ -1321,7 +1321,7 @@ describe('FilemapCanvasScreen', () => {
     renderScreen();
 
     const stack = await screen.findByRole('complementary', {
-      name: FILEMAP_CANVAS_TEXT.stackRegionLabel,
+      name: MAP_CANVAS_SCREEN_TEXT.stackRegionLabel,
     });
 
     /* `product-one` is reached by two urgent rows — the first and the third — while a card shows one
@@ -1338,7 +1338,7 @@ describe('FilemapCanvasScreen', () => {
     }
 
     const caption = within(stack).getByText(
-      FILEMAP_CANVAS_TEXT.productRevenueAtRiskOn(firstRow.id),
+      MAP_CANVAS_SCREEN_TEXT.productRevenueAtRiskOn(firstRow.id),
     );
     const card = caption.closest('article');
 
@@ -1356,7 +1356,7 @@ describe('FilemapCanvasScreen', () => {
       ),
     ).toBeInTheDocument();
     expect(
-      within(card).queryByText(FILEMAP_CANVAS_TEXT.productRevenueAtRiskOn(alsoReaching.id)),
+      within(card).queryByText(MAP_CANVAS_SCREEN_TEXT.productRevenueAtRiskOn(alsoReaching.id)),
     ).not.toBeInTheDocument();
     expect(
       within(card).queryByText((content) =>
@@ -1379,12 +1379,12 @@ describe('FilemapCanvasScreen', () => {
     const user = userEvent.setup();
 
     renderScreen();
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
     /* The canvas opens on the plant of the most urgent exception, so the primary action is offered
        before anything is touched. */
     expect(
-      screen.getByRole('button', { name: FILEMAP_CANVAS_TEXT.primaryAction }),
+      screen.getByRole('button', { name: MAP_CANVAS_SCREEN_TEXT.primaryAction }),
     ).not.toHaveAttribute('aria-disabled');
 
     const supplier = nodeControl('Halvard Components');
@@ -1395,14 +1395,14 @@ describe('FilemapCanvasScreen', () => {
     /* A supplier node answers no exception, so the action that investigates one cannot act: the screen
        derives that from the record rather than from a flag, and rule P-8 keeps the control on screen
        reporting itself unavailable with the sentence that names the node to select instead. */
-    const blocked = screen.getByRole('button', { name: FILEMAP_CANVAS_TEXT.primaryAction });
+    const blocked = screen.getByRole('button', { name: MAP_CANVAS_SCREEN_TEXT.primaryAction });
 
     expect(blocked).toHaveAttribute('aria-disabled', 'true');
-    expect(blocked).toHaveAccessibleDescription(FILEMAP_CANVAS_TEXT.primaryActionUnavailable);
+    expect(blocked).toHaveAccessibleDescription(MAP_CANVAS_SCREEN_TEXT.primaryActionUnavailable);
 
-    await activate(user, FILEMAP_CANVAS_TEXT.graphLens);
+    await activate(user, MAP_CANVAS_SCREEN_TEXT.graphLens);
 
-    expect(screen.getByText(lensCaption(FILEMAP_CANVAS_TEXT.graphLens))).toBeInTheDocument();
+    expect(screen.getByText(lensCaption(MAP_CANVAS_SCREEN_TEXT.graphLens))).toBeInTheDocument();
 
     /* The graph lens marks the very node the map lens reported: one selection, two lenses, and the
        strip states it in words rather than by colour (rule B-3). */
@@ -1416,7 +1416,7 @@ describe('FilemapCanvasScreen', () => {
     const user = userEvent.setup();
 
     renderScreen();
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
     const plant = nodeControl('Northgate plant');
 
@@ -1475,12 +1475,12 @@ describe('FilemapCanvasScreen', () => {
     port.getScenarioSet.mockResolvedValue(envelope(OPTION_SET));
 
     renderScreen();
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
     /* The set belongs to the exception the selection reaches, which is the record the read is keyed by. */
     expect(port.getScenarioSet).toHaveBeenCalledWith(PRIMARY_EXCEPTION_ID);
 
-    await activate(user, FILEMAP_CANVAS_TEXT.graphLens);
+    await activate(user, MAP_CANVAS_SCREEN_TEXT.graphLens);
 
     /* The switch's own label carries the identifier of the option the set recommends, which is how the
        case knows the screen offered the record's option rather than inventing one (rule P-6). */
@@ -1501,7 +1501,7 @@ describe('FilemapCanvasScreen', () => {
        is a status region that announces the option now in preview (rule B-3). */
     expect(
       await screen.findByText(
-        `${FILEMAP_CANVAS_TEXT.previewCaptionPrefix} ${RECOMMENDED_OPTION.name}`,
+        `${MAP_CANVAS_SCREEN_TEXT.previewCaptionPrefix} ${RECOMMENDED_OPTION.name}`,
       ),
     ).toBeInTheDocument();
   });
@@ -1510,9 +1510,9 @@ describe('FilemapCanvasScreen', () => {
     const user = userEvent.setup();
 
     renderScreen();
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
-    await activate(user, FILEMAP_CANVAS_TEXT.graphLens);
+    await activate(user, MAP_CANVAS_SCREEN_TEXT.graphLens);
 
     /* The set this suite arms by default holds no option, so nothing is offered to preview and the switch
        says why in the drawing's own words instead of acting on nothing (rule P-8). */
@@ -1530,21 +1530,21 @@ describe('FilemapCanvasScreen', () => {
     const user = userEvent.setup();
 
     renderScreen();
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
     /* The caption changes when a lens is switched and no page loads, so it is a status region and the
        text it then states is what a screen reader announces (rule B-3, WCAG 2.2 SC 4.1.3). */
-    const lensGroup = screen.getByRole('group', { name: FILEMAP_CANVAS_TEXT.lensGroupLabel });
+    const lensGroup = screen.getByRole('group', { name: MAP_CANVAS_SCREEN_TEXT.lensGroupLabel });
     const caption = within(lensGroup).getByRole('status');
 
-    expect(caption.textContent).toBe(lensCaption(FILEMAP_CANVAS_TEXT.mapLens));
+    expect(caption.textContent).toBe(lensCaption(MAP_CANVAS_SCREEN_TEXT.mapLens));
 
-    await activate(user, FILEMAP_CANVAS_TEXT.graphLens);
+    await activate(user, MAP_CANVAS_SCREEN_TEXT.graphLens);
 
     /* The same region, now naming the lens the reader chose, rather than a second status region
        appearing beside the first. */
     expect(within(lensGroup).getByRole('status')).toBe(caption);
-    expect(caption.textContent).toBe(lensCaption(FILEMAP_CANVAS_TEXT.graphLens));
+    expect(caption.textContent).toBe(lensCaption(MAP_CANVAS_SCREEN_TEXT.graphLens));
   });
 
   it('keeps the lens the reader chose when the screen is unmounted and shown again', async () => {
@@ -1552,10 +1552,10 @@ describe('FilemapCanvasScreen', () => {
 
     const first = renderScreen();
 
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
-    await activate(user, FILEMAP_CANVAS_TEXT.graphLens);
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
+    await activate(user, MAP_CANVAS_SCREEN_TEXT.graphLens);
 
-    expect(screen.getByText(lensCaption(FILEMAP_CANVAS_TEXT.graphLens))).toBeInTheDocument();
+    expect(screen.getByText(lensCaption(MAP_CANVAS_SCREEN_TEXT.graphLens))).toBeInTheDocument();
 
     /* The shell unmounts this screen on a client-side route change, so a lens the component held would be
        lost with it; the module store is what carries the reader's choice across that unmount. */
@@ -1563,9 +1563,9 @@ describe('FilemapCanvasScreen', () => {
 
     renderScreen();
 
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
-    expect(screen.getByText(lensCaption(FILEMAP_CANVAS_TEXT.graphLens))).toBeInTheDocument();
+    expect(screen.getByText(lensCaption(MAP_CANVAS_SCREEN_TEXT.graphLens))).toBeInTheDocument();
   });
 
   it('reads a first visit’s lens once the demonstration has been reset since the lens was chosen', async () => {
@@ -1573,10 +1573,10 @@ describe('FilemapCanvasScreen', () => {
 
     const first = renderScreen();
 
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
-    await activate(user, FILEMAP_CANVAS_TEXT.graphLens);
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
+    await activate(user, MAP_CANVAS_SCREEN_TEXT.graphLens);
 
-    expect(screen.getByText(lensCaption(FILEMAP_CANVAS_TEXT.graphLens))).toBeInTheDocument();
+    expect(screen.getByText(lensCaption(MAP_CANVAS_SCREEN_TEXT.graphLens))).toBeInTheDocument();
 
     first.unmount();
 
@@ -1585,11 +1585,11 @@ describe('FilemapCanvasScreen', () => {
        first visit starts on rather than the one that session left behind. */
     const second = renderScreen({ demonstrationEpoch: 1 });
 
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
-    expect(screen.getByText(lensCaption(FILEMAP_CANVAS_TEXT.mapLens))).toBeInTheDocument();
+    expect(screen.getByText(lensCaption(MAP_CANVAS_SCREEN_TEXT.mapLens))).toBeInTheDocument();
 
-    await activate(user, FILEMAP_CANVAS_TEXT.graphLens);
+    await activate(user, MAP_CANVAS_SCREEN_TEXT.graphLens);
 
     second.unmount();
 
@@ -1597,9 +1597,9 @@ describe('FilemapCanvasScreen', () => {
        comes back on rather than a choice the next mount discards. */
     renderScreen({ demonstrationEpoch: 1 });
 
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
-    expect(screen.getByText(lensCaption(FILEMAP_CANVAS_TEXT.graphLens))).toBeInTheDocument();
+    expect(screen.getByText(lensCaption(MAP_CANVAS_SCREEN_TEXT.graphLens))).toBeInTheDocument();
   });
 
   it('reports each wall-mode request to the shell that owns the navigation', async () => {
@@ -1611,15 +1611,15 @@ describe('FilemapCanvasScreen', () => {
         requests.push(wallMode);
       },
     });
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
-    await activate(user, FILEMAP_CANVAS_TEXT.wallModeEnter);
+    await activate(user, MAP_CANVAS_SCREEN_TEXT.wallModeEnter);
 
     expect(requests).toStrictEqual([true]);
 
     /* The control relabels itself while the mode is on, so leaving it is the same control's second
        act rather than a second, unannounced one. */
-    await activate(user, FILEMAP_CANVAS_TEXT.wallModeExit);
+    await activate(user, MAP_CANVAS_SCREEN_TEXT.wallModeExit);
 
     expect(requests).toStrictEqual([true, false]);
   });
@@ -1633,19 +1633,19 @@ describe('FilemapCanvasScreen', () => {
     renderScreen();
 
     const canvas = await screen.findByRole('region', {
-      name: FILEMAP_CANVAS_TEXT.canvasRegionLabel,
+      name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel,
     });
 
     expect(canvas.className).toContain('xl:basis-[65%]');
     expect(stackRegion()).not.toBeNull();
 
-    await activate(user, FILEMAP_CANVAS_TEXT.wallModeEnter);
+    await activate(user, MAP_CANVAS_SCREEN_TEXT.wallModeEnter);
 
     expect(canvas.className).toContain('xl:basis-full');
     expect(canvas.className).not.toContain('xl:basis-[65%]');
     expect(stackRegion()).toBeNull();
 
-    await activate(user, FILEMAP_CANVAS_TEXT.wallModeExit);
+    await activate(user, MAP_CANVAS_SCREEN_TEXT.wallModeExit);
 
     expect(canvas.className).toContain('xl:basis-[65%]');
     expect(stackRegion()).not.toBeNull();
@@ -1774,7 +1774,7 @@ describe('FilemapCanvasScreen', () => {
       void cache.invalidateQueries({ queryKey: AUDIT_CACHE_KEY, refetchType: 'none' });
     });
 
-    expect(await screen.findByText(FILEMAP_CANVAS_TEXT.auditUnavailable)).toBeInTheDocument();
+    expect(await screen.findByText(MAP_CANVAS_SCREEN_TEXT.auditUnavailable)).toBeInTheDocument();
 
     const trail = auditTrail();
 
@@ -1806,7 +1806,7 @@ describe('FilemapCanvasScreen', () => {
 
     renderScreen();
 
-    expect(await screen.findByText(FILEMAP_CANVAS_TEXT.empty)).toBeInTheDocument();
+    expect(await screen.findByText(MAP_CANVAS_SCREEN_TEXT.empty)).toBeInTheDocument();
     /* An empty selection is a real answer: it replaces the content rather than warning above it. */
     expect(screen.queryByRole('group', { name: UI.ribbon })).not.toBeInTheDocument();
   });
@@ -1817,7 +1817,7 @@ describe('FilemapCanvasScreen', () => {
     renderScreen();
 
     const canvas = await screen.findByRole('region', {
-      name: FILEMAP_CANVAS_TEXT.canvasRegionLabel,
+      name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel,
     });
 
     /* A scope that draws a node has something to draw, so the surface renders and the sentence saying
@@ -1827,7 +1827,7 @@ describe('FilemapCanvasScreen', () => {
       within(canvas).getByRole('button', { name: /^Northgate plant,/u }),
     ).toBeInTheDocument();
     expect(ribbonGroup()).toBeInTheDocument();
-    expect(screen.queryByText(FILEMAP_CANVAS_TEXT.empty)).not.toBeInTheDocument();
+    expect(screen.queryByText(MAP_CANVAS_SCREEN_TEXT.empty)).not.toBeInTheDocument();
   });
 
   it('projects the exception a selected plant answers when the urgent window does not reach it', async () => {
@@ -1877,7 +1877,7 @@ describe('FilemapCanvasScreen', () => {
     );
 
     renderScreen();
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
     await selectNode(user, SECOND_PLANT_LABEL);
 
@@ -1895,7 +1895,7 @@ describe('FilemapCanvasScreen', () => {
     expect(port.listExceptions).toHaveBeenCalledWith({ plantId: belowWindow.plantId }, NO_SCOPE);
 
     /* The action investigates that exception rather than reporting that the plant answers none. */
-    const action = screen.getByRole('button', { name: FILEMAP_CANVAS_TEXT.primaryAction });
+    const action = screen.getByRole('button', { name: MAP_CANVAS_SCREEN_TEXT.primaryAction });
 
     expect(action).not.toHaveAttribute('aria-disabled');
 
@@ -1922,11 +1922,11 @@ describe('FilemapCanvasScreen', () => {
     );
 
     renderScreen();
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
     await selectNode(user, SECOND_PLANT_LABEL);
 
-    expect(await screen.findByText(FILEMAP_CANVAS_TEXT.dockEmpty)).toBeInTheDocument();
+    expect(await screen.findByText(MAP_CANVAS_SCREEN_TEXT.dockEmpty)).toBeInTheDocument();
 
     /* The four-row window is still the first source and still asked for as a list parameter, and the
        read narrowed to the plant was the only other question the queue was asked. */
@@ -1952,7 +1952,7 @@ describe('FilemapCanvasScreen', () => {
     );
 
     renderScreen();
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
     await selectNode(user, SECOND_PLANT_LABEL);
 
@@ -1961,17 +1961,17 @@ describe('FilemapCanvasScreen', () => {
     expect(
       screen.getByText(`${MAP_CANVAS_TEXT.selectedCaption} ${SECOND_PLANT_LABEL}`),
     ).toBeInTheDocument();
-    expect(await screen.findByText(FILEMAP_CANVAS_TEXT.dockEmpty)).toBeInTheDocument();
+    expect(await screen.findByText(MAP_CANVAS_SCREEN_TEXT.dockEmpty)).toBeInTheDocument();
 
-    const action = screen.getByRole('button', { name: FILEMAP_CANVAS_TEXT.primaryAction });
+    const action = screen.getByRole('button', { name: MAP_CANVAS_SCREEN_TEXT.primaryAction });
 
     action.focus();
 
     /* The action is still disabled, and its reason states the absence the covering read established
        rather than repeating the advice to select a plant node the reader has already followed. */
     expect(action).toHaveAttribute('aria-disabled', 'true');
-    expect(action).toHaveAccessibleDescription(FILEMAP_CANVAS_TEXT.primaryActionNoOpenException);
-    expect(action).not.toHaveAccessibleDescription(FILEMAP_CANVAS_TEXT.primaryActionUnavailable);
+    expect(action).toHaveAccessibleDescription(MAP_CANVAS_SCREEN_TEXT.primaryActionNoOpenException);
+    expect(action).not.toHaveAccessibleDescription(MAP_CANVAS_SCREEN_TEXT.primaryActionUnavailable);
   });
 
   it('states that the selected plant’s read did not answer, with a retry and the action’s own reason', async () => {
@@ -1986,26 +1986,26 @@ describe('FilemapCanvasScreen', () => {
     );
 
     renderScreen();
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
     await selectNode(user, SECOND_PLANT_LABEL);
 
-    const stated = await screen.findByText(FILEMAP_CANVAS_TEXT.selectionUnread);
+    const stated = await screen.findByText(MAP_CANVAS_SCREEN_TEXT.selectionUnread);
 
     /* The sentence stands in a status region, so the change is announced rather than only painted,
        and the retry beside it repeats that one read (rules B-3, P-8). */
     expect(stated.closest('[role="status"]')).not.toBeNull();
     expect(screen.getByRole('button', { name: STATE_BOUNDARY_TEXT.retryLabel })).toBeInTheDocument();
     /* The absence the window could not establish is not asserted on the failed read's behalf. */
-    expect(screen.queryByText(FILEMAP_CANVAS_TEXT.dockEmpty)).not.toBeInTheDocument();
+    expect(screen.queryByText(MAP_CANVAS_SCREEN_TEXT.dockEmpty)).not.toBeInTheDocument();
 
     /* The action's reason names the read that failed, not the node advice this selection has already
        followed. */
-    const action = screen.getByRole('button', { name: FILEMAP_CANVAS_TEXT.primaryAction });
+    const action = screen.getByRole('button', { name: MAP_CANVAS_SCREEN_TEXT.primaryAction });
 
     action.focus();
 
-    expect(action).toHaveAccessibleDescription(FILEMAP_CANVAS_TEXT.primaryActionUnread);
+    expect(action).toHaveAccessibleDescription(MAP_CANVAS_SCREEN_TEXT.primaryActionUnread);
   });
 
   it('keeps the dock’s projection when the covering read it had waited on no longer answers for it', async () => {
@@ -2048,8 +2048,8 @@ describe('FilemapCanvasScreen', () => {
     const dock = await screen.findByRole('region', { name: TIMELINE_DOCK_TEXT.title });
 
     expect(within(dock).getByText(answered.id)).toBeInTheDocument();
-    expect(screen.queryByText(FILEMAP_CANVAS_TEXT.selectionUnread)).not.toBeInTheDocument();
-    expect(screen.queryByText(FILEMAP_CANVAS_TEXT.dockEmpty)).not.toBeInTheDocument();
+    expect(screen.queryByText(MAP_CANVAS_SCREEN_TEXT.selectionUnread)).not.toBeInTheDocument();
+    expect(screen.queryByText(MAP_CANVAS_SCREEN_TEXT.dockEmpty)).not.toBeInTheDocument();
 
     /* Both sources still asked their own question, and the covering read was asked once: the window's
        own answer is what the dock is projecting. */
@@ -2068,10 +2068,10 @@ describe('FilemapCanvasScreen', () => {
     renderScreen();
 
     const canvas = await screen.findByRole('region', {
-      name: FILEMAP_CANVAS_TEXT.canvasRegionLabel,
+      name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel,
     });
 
-    expect(await screen.findByText(FILEMAP_CANVAS_TEXT.dockDetailUnavailable)).toBeInTheDocument();
+    expect(await screen.findByText(MAP_CANVAS_SCREEN_TEXT.dockDetailUnavailable)).toBeInTheDocument();
 
     /* The failure is the dock's alone: the ribbon, the lenses and the stack the reader came for are
        still drawn, and the dock's own region is the only thing the sentence stands in for. */
@@ -2102,7 +2102,7 @@ describe('FilemapCanvasScreen', () => {
     );
 
     renderScreen();
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
     await selectNode(user, SECOND_PLANT_LABEL);
 
@@ -2112,11 +2112,11 @@ describe('FilemapCanvasScreen', () => {
     expect(screen.queryByRole('region', { name: TIMELINE_DOCK_TEXT.title })).not.toBeInTheDocument();
 
     /* The action says which read it is waiting for rather than that the plant answers nothing. */
-    const action = screen.getByRole('button', { name: FILEMAP_CANVAS_TEXT.primaryAction });
+    const action = screen.getByRole('button', { name: MAP_CANVAS_SCREEN_TEXT.primaryAction });
 
     action.focus();
 
-    expect(action).toHaveAccessibleDescription(FILEMAP_CANVAS_TEXT.primaryActionReading);
+    expect(action).toHaveAccessibleDescription(MAP_CANVAS_SCREEN_TEXT.primaryActionReading);
   });
 
   it('names the stale source and its as-of time above the figures that are still drawn', async () => {
@@ -2153,7 +2153,7 @@ describe('FilemapCanvasScreen', () => {
     renderScreen();
 
     expect(await screen.findByText(STATE_BOUNDARY_TEXT.partialHeadline)).toBeInTheDocument();
-    expect(screen.getByText(FILEMAP_CANVAS_TEXT.partial)).toBeInTheDocument();
+    expect(screen.getByText(MAP_CANVAS_SCREEN_TEXT.partial)).toBeInTheDocument();
     expect(ribbonGroup()).toBeInTheDocument();
   });
 
@@ -2203,7 +2203,7 @@ describe('FilemapCanvasScreen', () => {
 
     renderScreen();
 
-    expect(await screen.findByText(FILEMAP_CANVAS_TEXT.conflict)).toBeInTheDocument();
+    expect(await screen.findByText(MAP_CANVAS_SCREEN_TEXT.conflict)).toBeInTheDocument();
 
     await activate(user, STATE_BOUNDARY_TEXT.reloadLabel);
 
@@ -2214,11 +2214,11 @@ describe('FilemapCanvasScreen', () => {
     const user = userEvent.setup();
 
     renderScreen();
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
     /* By the time the canvas has drawn, the selection has resolved to the most urgent exception's
        plant, so the action the screen exists to take can act. */
-    const action = screen.getByRole('button', { name: FILEMAP_CANVAS_TEXT.primaryAction });
+    const action = screen.getByRole('button', { name: MAP_CANVAS_SCREEN_TEXT.primaryAction });
 
     expect(action).not.toHaveAttribute('aria-disabled');
 
@@ -2235,10 +2235,10 @@ describe('FilemapCanvasScreen', () => {
     const user = userEvent.setup();
 
     renderScreen();
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
     expect(
-      screen.getByRole('button', { name: FILEMAP_CANVAS_TEXT.primaryAction }),
+      screen.getByRole('button', { name: MAP_CANVAS_SCREEN_TEXT.primaryAction }),
     ).not.toHaveAttribute('aria-disabled');
 
     const origin = nodeControl('Ordival Metals');
@@ -2251,21 +2251,21 @@ describe('FilemapCanvasScreen', () => {
        the node that would let it act. It stays focusable, so the reason reaches a keyboard reader too
        (rule B-3), it refuses the activation rather than performing it, and the dock explains the gap in
        the projection instead of drawing empty axes. */
-    const blocked = screen.getByRole('button', { name: FILEMAP_CANVAS_TEXT.primaryAction });
+    const blocked = screen.getByRole('button', { name: MAP_CANVAS_SCREEN_TEXT.primaryAction });
 
     expect(blocked).toHaveAttribute('aria-disabled', 'true');
 
     blocked.focus();
 
     expect(document.activeElement).toBe(blocked);
-    expect(blocked).toHaveAccessibleDescription(FILEMAP_CANVAS_TEXT.primaryActionUnavailable);
+    expect(blocked).toHaveAccessibleDescription(MAP_CANVAS_SCREEN_TEXT.primaryActionUnavailable);
 
     await user.keyboard('{Enter}');
 
     expect(
-      screen.getByRole('heading', { level: 1, name: FILEMAP_CANVAS_TEXT.title }),
+      screen.getByRole('heading', { level: 1, name: MAP_CANVAS_SCREEN_TEXT.title }),
     ).toBeInTheDocument();
-    expect(screen.getByText(FILEMAP_CANVAS_TEXT.dockEmpty)).toBeInTheDocument();
+    expect(screen.getByText(MAP_CANVAS_SCREEN_TEXT.dockEmpty)).toBeInTheDocument();
   });
 
   it('holds under both themes', async () => {
@@ -2277,7 +2277,7 @@ describe('FilemapCanvasScreen', () => {
       const rendered = renderScreen();
 
       const canvas = await screen.findByRole('region', {
-        name: FILEMAP_CANVAS_TEXT.canvasRegionLabel,
+        name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel,
       });
 
       /* The proportion, the ribbon's labels, both lenses, the action and the dock are the surface's
@@ -2301,12 +2301,12 @@ describe('FilemapCanvasScreen', () => {
       }
 
       expect(
-        screen.getByRole('button', { name: FILEMAP_CANVAS_TEXT.primaryAction }),
+        screen.getByRole('button', { name: MAP_CANVAS_SCREEN_TEXT.primaryAction }),
       ).toBeInTheDocument();
 
-      await activate(user, FILEMAP_CANVAS_TEXT.graphLens);
+      await activate(user, MAP_CANVAS_SCREEN_TEXT.graphLens);
 
-      expect(screen.getByText(lensCaption(FILEMAP_CANVAS_TEXT.graphLens))).toBeInTheDocument();
+      expect(screen.getByText(lensCaption(MAP_CANVAS_SCREEN_TEXT.graphLens))).toBeInTheDocument();
 
       expect(within(auditTrail()).getAllByRole('listitem')).toHaveLength(AUDIT_WINDOW);
 
@@ -2320,12 +2320,12 @@ describe('FilemapCanvasScreen', () => {
     const user = userEvent.setup();
 
     renderScreen();
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
     /* The action this screen exists to take is the first stop the tab order reaches. */
     const primary = await tabTo(
       user,
-      (element) => element.textContent?.trim() === FILEMAP_CANVAS_TEXT.primaryAction,
+      (element) => element.textContent?.trim() === MAP_CANVAS_SCREEN_TEXT.primaryAction,
       TAB_WALK_LIMIT,
     );
 
@@ -2335,23 +2335,23 @@ describe('FilemapCanvasScreen', () => {
        it now draws in words. */
     await tabTo(
       user,
-      (element) => element.textContent?.trim() === FILEMAP_CANVAS_TEXT.graphLens,
+      (element) => element.textContent?.trim() === MAP_CANVAS_SCREEN_TEXT.graphLens,
       TAB_WALK_LIMIT,
     );
     await user.keyboard('{Enter}');
 
-    expect(screen.getByText(lensCaption(FILEMAP_CANVAS_TEXT.graphLens))).toBeInTheDocument();
+    expect(screen.getByText(lensCaption(MAP_CANVAS_SCREEN_TEXT.graphLens))).toBeInTheDocument();
 
     /* So is the wall-mode toggle, whose label states the mode it will leave. */
     await tabTo(
       user,
-      (element) => element.textContent?.trim() === FILEMAP_CANVAS_TEXT.wallModeEnter,
+      (element) => element.textContent?.trim() === MAP_CANVAS_SCREEN_TEXT.wallModeEnter,
       TAB_WALK_LIMIT,
     );
     await user.keyboard('{Enter}');
 
     expect(
-      screen.getByRole('button', { name: FILEMAP_CANVAS_TEXT.wallModeExit }),
+      screen.getByRole('button', { name: MAP_CANVAS_SCREEN_TEXT.wallModeExit }),
     ).toBeInTheDocument();
 
     /* And a node, whose activation moves the selection the dock follows. */
@@ -2376,17 +2376,17 @@ describe('FilemapCanvasScreen', () => {
 
     const { container } = renderScreen();
 
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
     /* The surface is operated the way a reader would before the claim is made. */
-    await activate(user, FILEMAP_CANVAS_TEXT.graphLens);
+    await activate(user, MAP_CANVAS_SCREEN_TEXT.graphLens);
 
     const node = nodeControl('Northgate plant');
 
     node.focus();
     await user.keyboard('{Enter}');
 
-    await activate(user, FILEMAP_CANVAS_TEXT.mapLens);
+    await activate(user, MAP_CANVAS_SCREEN_TEXT.mapLens);
 
     expect(fetched).not.toHaveBeenCalled();
     expect(opened).not.toHaveBeenCalled();
@@ -2417,11 +2417,11 @@ describe('FilemapCanvasScreen', () => {
     const user = userEvent.setup();
 
     renderScreen();
-    await screen.findByRole('region', { name: FILEMAP_CANVAS_TEXT.canvasRegionLabel });
+    await screen.findByRole('region', { name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel });
 
     /* The graph lens is where the staged control lives, and the opening selection is a plant that
        carries a product, which is the condition the drawing renders it under. */
-    await activate(user, FILEMAP_CANVAS_TEXT.graphLens);
+    await activate(user, MAP_CANVAS_SCREEN_TEXT.graphLens);
 
     const openPart = screen.getByRole('button', { name: DEPENDENCY_GRAPH_TEXT.openPartLabel });
 
@@ -2439,7 +2439,7 @@ describe('FilemapCanvasScreen', () => {
     await user.keyboard('{Enter}');
 
     expect(
-      screen.getByRole('heading', { level: 1, name: FILEMAP_CANVAS_TEXT.title }),
+      screen.getByRole('heading', { level: 1, name: MAP_CANVAS_SCREEN_TEXT.title }),
     ).toBeInTheDocument();
 
     /* Every control in the canvas that reports itself unavailable carries a reason, so none of them

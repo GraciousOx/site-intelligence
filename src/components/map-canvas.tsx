@@ -1,5 +1,5 @@
 /**
- * The map lens of the FileMap canvas: the client's own network and, when stage S3's atlas payload is
+ * The map lens of the Map canvas: the client's own network and, when stage S3's atlas payload is
  * supplied, the competitors' networks and the shared crossings, drawn over one world map.
  *
  * It implements AAP 0.5.2's `MapCanvas` row — a typed topology prop with the selection callbacks,

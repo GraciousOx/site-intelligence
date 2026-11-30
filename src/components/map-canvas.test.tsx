@@ -1,5 +1,5 @@
 /**
- * Component suite for `map-canvas.tsx`, the map lens of the FileMap canvas.
+ * Component suite for `map-canvas.tsx`, the map lens of the Map canvas.
  *
  * Each case asserts one clause of the lens's own contract, taken from the specification and the rules
  * rather than from the implementation's shape: the bundled boundary file is the only geographic source
@@ -842,7 +842,7 @@ const NO_NODE_EVIDENCE: (node: TopologyNode) => string | undefined = () => undef
 /** The props every case starts from, so a case states only what it changes. */
 const BASE_PROPS: MapCanvasProps = {
   topology: TOPOLOGY,
-  title: 'FileMap canvas network map',
+  title: 'Map canvas network map',
   zoomLevel: 1,
   onZoomLevelChange: () => undefined,
   viewPreset: 'world',

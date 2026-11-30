@@ -33,7 +33,7 @@
  * persona: the roles whose home route needs a read hold it, only a role able to decide a plant's plans
  * holds `approval.decide`, `approval.request` is withheld from `plant-manager` so a request always has
  * a distinct decider, and `evidence.read` reaches all eight because every figure opens its evidence.
- * `audit.read` reaches the two governance roles and the four personas the shell lands on the FileMap
+ * `audit.read` reaches the two governance roles and the four personas the shell lands on the Map
  * canvas, because SCR-12's bottom dock carries the five latest audit events beside the selected
  * exception's projected stock with no caveat about the role reading them (AAP 0.12.4), and a supplied
  * §7.1 that withholds the cell from any of the six narrows that dock's events half to the roles left.
