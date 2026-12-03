@@ -84,24 +84,11 @@
   --text-20: 20px;
   --text-28: 28px;
 
-  /* Radii, specification §4.3. It fixes three steps and no others — 2, 4 and
-     8 px — which AAP §0.5.3 maps to the three names below with an exact match.
-     Clearing the namespace first closes the scale at those three, as the colour,
-     shadow and type namespaces above are closed for their own scales, so the
-     theme scale then offers no fourth step to select as a radius utility. What
-     closing it does not do is remove every radius utility: `rounded-full` and
-     `rounded-none` are static utilities, an arbitrary value is general purpose,
-     and all three sit outside `--radius-*`, so they keep working whatever this
-     block declares. These three are the only radii the product uses, and a
-     circle therefore needs no step here: every circle it draws today is SVG
-     geometry, an SVG `<circle>` or a bundled Phosphor icon, never a CSS radius,
-     so nothing was lost by closing the scale. A surface that ever needs a fourth
-     step of the scale records that decision here first, as a named step in this
-     block. */
+  /* Shared corners keep controls precise and panels softly framed. */
   --radius-*: initial;
-  --radius-control: 2px;
-  --radius-card: 4px;
-  --radius-panel: 8px;
+  --radius-control: 6px;
+  --radius-card: 12px;
+  --radius-panel: 18px;
 }
 
 /* Row density, specification §4.3: plain custom properties, so both the

@@ -44,7 +44,7 @@ export interface PageHeaderProps {
  */
 export function PageHeader({ title, description, eyebrow, actions }: PageHeaderProps) {
   return (
-    <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pb-6">
+    <header className="workspace-page-header flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pb-6">
       <div className="flex min-w-0 flex-col gap-2">
         {eyebrow ? (
           <div className="flex flex-wrap items-center gap-2 text-13 text-text-caption">{eyebrow}</div>

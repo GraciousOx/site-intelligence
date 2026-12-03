@@ -37,7 +37,7 @@
  * §0.7, T-16), and this suite proves the group's naming, its ordering and its three read outcomes.
  */
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -275,5 +275,28 @@ describe('FreshnessStrip — the unanswered read', () => {
     for (const record of RECORDS) {
       expect(screen.queryByText(record.asOf)).toBeNull();
     }
+  });
+});
+
+
+describe('FreshnessStrip — compact shell presentation', () => {
+  it('reveals the service timestamps and status words from its keyboard-accessible disclosure', async () => {
+    render(
+      <QueryClientProvider client={createTestClient()}>
+        <FreshnessStrip compact />
+      </QueryClientProvider>,
+    );
+    const trigger = await screen.findByRole('button', { name: FRESHNESS_STRIP_TEXT.group });
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText(RECORDS[0]?.asOf ?? '')).not.toBeInTheDocument();
+    fireEvent.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    for (const record of RECORDS) {
+      expect(screen.getByText(record.asOf)).toBeInTheDocument();
+      expect(screen.getByText(record.state)).toBeInTheDocument();
+    }
+    fireEvent.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText(RECORDS[0]?.asOf ?? '')).not.toBeInTheDocument();
   });
 });

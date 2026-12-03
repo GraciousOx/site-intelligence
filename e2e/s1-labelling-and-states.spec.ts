@@ -1221,6 +1221,8 @@ test('the role switcher states what it is and that its checks are not production
   page,
 }) => {
   await enterDemonstration(page);
+  const disclosure = page.getByRole('button', { name: ROLE_SWITCHER_LABEL, exact: true });
+  if (await disclosure.count() && await disclosure.getAttribute('aria-expanded') === 'false') await disclosure.click();
 
   for (const theme of ['command', 'paper'] as const) {
     await setTheme(page, theme);

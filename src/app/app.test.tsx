@@ -517,7 +517,7 @@ describe('AppShell — the top bar (AAP §0.12.1, rule P-3)', () => {
     const wordmark = within(bar).getByText(/^site intelligence$/i);
     const themeSwitch = within(bar).getByRole('button', { name: /switch colour theme/i });
     const densitySwitch = within(bar).getByRole('button', { name: /switch row density/i });
-    const roleSwitcher = within(bar).getByText(/demo role switcher/i);
+    const roleSwitcher = within(bar).getByRole('button', { name: /demo role switcher/i });
 
     /* DOM order is tab order, so asserting it once is what stops the bar's sequence drifting
        silently while every control still renders. */
@@ -527,10 +527,14 @@ describe('AppShell — the top bar (AAP §0.12.1, rule P-3)', () => {
     expect(precedes(densitySwitch, roleSwitcher)).toBe(true);
   });
 
-  it('states that the role switcher is a demonstration and not production authorisation', () => {
+  it('states the demonstration boundary when persona controls are opened', async () => {
     renderShell('/evidence');
 
-    /* Visible body text, not a hint or a title: rule P-3 wants the reader to meet it unasked. */
+    const user = userEvent.setup();
+    const trigger = within(banner()).getByRole('button', { name: /demo role switcher/i });
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await user.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
     expect(within(banner()).getByText(/not production authorisation/i)).toBeVisible();
   });
 });
@@ -539,33 +543,16 @@ describe('AppShell — the top bar (AAP §0.12.1, rule P-3)', () => {
  * The bar's stable boxes
  * ------------------------------------------------------------------------------------------- */
 
-describe('AppShell — the top bar reserves the box each reading group settles into', () => {
-  it('gives the freshness group its own line and a height floor, and wraps the scope notice inside its cap', () => {
+describe('AppShell — compact shell reading states', () => {
+  it('keeps source and scope loading notices available before their records arrive', () => {
     renderShell('/exceptions');
-
     const freshness = within(banner()).getByRole('group', { name: FRESHNESS_STRIP_TEXT.group });
     const scope = within(banner()).getByRole('group', { name: SCOPE_FILTERS_TEXT.group });
-
-    /* The freshness group takes a line of the bar's wrapping row and holds the height its six pills
-       settle into — 64 px from `lg` up, the three-row block's 100 px between `md` and `lg`, and 64 px
-       below `md` where the pills sit behind the disclosure. A group that instead grew from one notice
-       line to the pills' block re-broke every sibling's line and moved the navigation and the route's
-       content down the page, which is the shift the desktop audit measured. */
-    expect(freshness).toHaveClass('basis-full', 'min-h-16', 'md:min-h-25', 'lg:min-h-16');
-
-    /* The scope group is a column whose height is the fields row plus the sentence's line, reserved
-       before the read says whether there is a sentence to paint. */
-    expect(scope).toHaveClass('min-h-20');
-
-    /* The sentence is capped at a step of the spacing scale and wraps within that cap, so the whole
-       explanation rule P-8 requires is painted rather than cut off at the bar's right edge; it sits on
-       the group's reserved line rather than sharing the fields' line, and that reserved line is a floor
-       the bar grows past only in the state whose sentence needs the lines. */
+    expect(freshness).toHaveAttribute('aria-busy', 'true');
+    expect(within(freshness).getByRole('status')).toHaveTextContent(FRESHNESS_STRIP_TEXT.reading);
     const notice = within(scope).getByText(SCOPE_FILTERS_TEXT.reading);
-
-    expect(notice).toHaveClass('max-w-80', 'break-words', 'xl:max-w-xl');
+    expect(notice).toBeVisible();
     expect(notice).not.toHaveClass('truncate');
-    expect(notice).not.toHaveClass('basis-full');
   });
 });
 

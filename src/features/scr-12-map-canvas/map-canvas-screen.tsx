@@ -139,6 +139,7 @@ import { useNavigate } from 'react-router';
 import { create } from 'zustand';
 import type { StoreApi, UseBoundStore } from 'zustand';
 
+import { SourceOntologyMap } from '../../components/source-ontology-map';
 import { PageHeader } from '../../components/page-header';
 import {
   deriveScreenState,
@@ -205,7 +206,7 @@ export const MAP_CANVAS_SCREEN_TEXT = {
 
   /** The one-line account of what the two lenses and the dock below have in common. */
   description:
-    'The client network on one surface: both lenses share one selection, the stack holds what needs a response, and the dock reads the exception that selection reaches.',
+    'Explore your source systems, trace dependencies and investigate the decisions that matter.',
 
   /** The one action this screen exists to take, once a selection resolves to an exception. */
   primaryAction: 'Investigate selected exception',
@@ -1467,6 +1468,7 @@ export function MapCanvasScreen(props: MapCanvasScreenProps): ReactElement {
         actions={headerActions}
       />
 
+      <SourceOntologyMap />
       <StateBoundary
         state={state}
         stale={staleRecord}

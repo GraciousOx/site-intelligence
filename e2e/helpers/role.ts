@@ -417,6 +417,10 @@ async function describeSwitcherCandidates(page: Page): Promise<string> {
  *   one does.
  */
 async function resolveSwitcher(page: Page, caller: string): Promise<Locator> {
+  const disclosure = page.getByRole('button', { name: 'Demo role switcher (simulation only)', exact: true });
+  if (await disclosure.count() && await disclosure.getAttribute('aria-expanded') === 'false') {
+    await disclosure.click();
+  }
   await waitForFirstCombobox(page, caller);
 
   const inBanner = await switcherIn({

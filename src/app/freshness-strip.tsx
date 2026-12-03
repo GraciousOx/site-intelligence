@@ -285,7 +285,7 @@ function useNarrowPresentation(): boolean {
  *
  * @returns The group holding the pills, the trigger that reveals them, or the notice standing in.
  */
-export function FreshnessStrip(): ReactElement {
+export function FreshnessStrip({ compact = false }: { readonly compact?: boolean }): ReactElement {
   const service = useService();
   const isNarrow = useNarrowPresentation();
 
@@ -315,26 +315,29 @@ export function FreshnessStrip(): ReactElement {
       role="group"
       aria-label={FRESHNESS_STRIP_TEXT.group}
       aria-busy={isReading}
-      className={STRIP_CLASSES}
+      className={compact ? "shell-source-disclosure" : STRIP_CLASSES}
+      data-expanded={isRevealed}
     >
-      {isNarrow && reading.kind === 'pills' ? (
+      {(isNarrow || compact) && reading.kind === 'pills' ? (
         <>
           <button
             type="button"
             aria-expanded={isRevealed}
             aria-controls={pillsId}
-            className={TRIGGER_CLASSES}
+            className={compact ? "shell-disclosure-trigger" : TRIGGER_CLASSES}
             onClick={() => {
               setIsRevealed(!isRevealed);
             }}
           >
+            {compact ? <span className="shell-source-dot" data-state={reading.records.every((record) => record.state === 'fresh') ? 'fresh' : 'attention'} aria-hidden="true" /> : null}
             {FRESHNESS_STRIP_TEXT.group}
+            {compact ? <span className="shell-disclosure-chevron" aria-hidden="true">⌄</span> : null}
           </button>
           {/*
             * The revealed region reuses the group's own row, so an opened disclosure lays the six
             * pills out exactly as the wide presentation does.
             */}
-          <div id={pillsId} className={isRevealed ? STRIP_CLASSES : CLOSED_REGION_CLASSES}>
+          <div id={pillsId} className={isRevealed ? (compact ? 'shell-source-panel' : STRIP_CLASSES) : CLOSED_REGION_CLASSES}>
             {isRevealed ? contentOf(reading) : null}
           </div>
         </>

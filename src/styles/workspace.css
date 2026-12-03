@@ -1,0 +1,106 @@
+/* Shared workspace surfaces. The ontology scene owns its local luminous treatment. */
+.workspace-main {
+  width: min(100%, 1800px);
+  margin-inline: auto;
+  padding: 28px 32px 48px;
+}
+.workspace-page-header {
+  padding-bottom: 0;
+  gap: 16px;
+}
+.workspace-page-header h1 {
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+.workspace-page-header > div:first-child > div:first-child {
+  color: var(--palette-accent);
+  letter-spacing: .12em;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+#main-content .workspace-page-header p {
+  max-width: 65ch;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.workspace-nav {
+  padding: 4px 24px;
+  background: var(--palette-surface-1);
+}
+.workspace-nav > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.workspace-nav > div > div {
+  padding: 4px 8px;
+  gap: 10px;
+}
+.workspace-nav > div > div > p {
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.workspace-nav a,
+.workspace-nav button {
+  padding: 6px 10px;
+  border-color: transparent;
+  background: transparent;
+  font-size: 12px;
+}
+.workspace-nav a[aria-current="page"] {
+  color: var(--palette-accent);
+  background: var(--palette-surface-2);
+  border-color: var(--palette-hairline);
+}
+.workspace-nav a:hover,
+.workspace-nav button:hover {
+  background: var(--palette-surface-2);
+}
+.workspace-card {
+  border-color: var(--palette-hairline);
+}
+.workspace-ribbon .workspace-card {
+  position: relative;
+  overflow: hidden;
+  padding: 18px;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--palette-surface-2), var(--palette-surface-1) 65%);
+}
+.workspace-ribbon .workspace-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  width: 24px;
+  height: 2px;
+  background: var(--palette-accent);
+}
+.workspace-ribbon h2 {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--palette-text-secondary);
+}
+.workspace-ribbon h2 > span {
+  min-height: 32px;
+}
+.workspace-ribbon .workspace-card > div:last-child > span:first-child {
+  font-size: clamp(18px, 1.45vw, 24px);
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+.workspace-ribbon .workspace-card > div:last-child > span:last-child {
+  font-size: 11px;
+  color: var(--palette-text-caption);
+}
+@media (max-width: 767px) {
+  .workspace-main { padding: 20px 16px 32px; }
+  .workspace-page-header { align-items: start; }
+  .workspace-page-header > div:last-child { margin-inline-start: 0; }
+  .workspace-nav { padding: 0 8px; }
+  .workspace-nav > div.hidden { display: none; }
+  .workspace-nav > div > div { align-items: start; flex-direction: column; }
+  .workspace-ribbon .workspace-card { padding: 14px; }
+}
