@@ -177,7 +177,7 @@ const SKIP_LINK_CLASSES = [
  * window and at 200 % zoom: no pixel width is fixed anywhere in the strip, so the rows reflow onto
  * further lines while keeping their DOM order (rule B-3).
  */
-const NAV_CLASSES = 'w-full min-w-0 border-b border-hairline bg-ground';
+const NAV_CLASSES = 'workspace-nav w-full min-w-0 border-b border-hairline bg-ground';
 
 /**
  * The disclosure trigger that reveals the navigation below the `md` breakpoint, built from the shared
@@ -261,7 +261,7 @@ const NAV_ENTRY_CLASSES = [
  * The landmark carries `tabIndex={-1}` so the skip link moves focus into it in browsers that require a
  * focusable target, and `-1` keeps it out of the tab order, so it adds no stop of its own (rule B-3).
  */
-const MAIN_CLASSES = 'flex min-w-0 flex-col gap-6 px-4 py-4';
+const MAIN_CLASSES = 'workspace-main flex min-w-0 flex-col gap-6 px-4 py-4';
 
 /* ---------------------------------------------------------------------------------------------
  * The navigation

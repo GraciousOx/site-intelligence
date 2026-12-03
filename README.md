@@ -80,6 +80,14 @@ The bundle is static: any static host serves it, and there is no server-side com
 
 A clean install needs the committed lockfile — `npm ci` installs exactly `package-lock.json`, and `npm ls` reports no missing, invalid or unsatisfied peer dependency.
 
+## Animated source ontology
+
+The Map canvas opens with an interactive ontology view of the source catalogue: ERP, MES, Scheduling, PLM and QMS, Transport, and the Market pack. Select a source node to inspect its freshness, recorded timestamp, and illustrative relationships to operational concepts. The map reads `getSourceCatalogue` through the same query cache as the header, so persona changes and simulation controls update both surfaces together.
+
+Glowing nodes, orbital motion, and flowing particles illustrate the connections continuously. The animation is decorative: it does not represent live integrations or measured data traffic. The view labels these as simulated data and illustrative relationships. Its pause control stops motion, and the operating system's reduced-motion preference disables animation. A table view offers the same source information without navigating the graph.
+
+The Command theme uses a navy and cyan palette, while Paper uses light surfaces and teal accents. The compact header keeps scope, search, source status, and demo controls available without pushing the workspace below the fold.
+
 ## The role switcher
 
 The role switcher is the last control in the top bar, in `src/app/role-switcher.tsx`. It selects one of the eight synthetic personas, and the session then acts as that persona: permissions, plant scope and entry route follow it, and the query cache is invalidated so no screen keeps the previous persona's rows.

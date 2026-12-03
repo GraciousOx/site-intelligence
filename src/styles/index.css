@@ -3,6 +3,7 @@
 @import "../theme/command.css";
 @import "../theme/paper.css";
 @import "../theme/tokens.css";
+@import "./workspace.css";
 
 /* specification §4.3 typefaces — bundled in the repository, never fetched (rule B-1) */
 @font-face {

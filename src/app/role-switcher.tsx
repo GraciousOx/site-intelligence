@@ -84,7 +84,7 @@
  * feature, and a browser test drives it exactly as a reader does.
  */
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import { useNavigate } from 'react-router';
 
@@ -403,7 +403,48 @@ async function readPersonas(
  *   sentence explaining any state in which it cannot act, and the non-authorisation note — with the
  *   label and the select behind one disclosure below the `md` breakpoint.
  */
-export function RoleSwitcher(): ReactElement {
+/** The shell opens persona details on demand without changing the standalone control. */
+export function RoleSwitcher({ compact = false }: { readonly compact?: boolean }): ReactElement {
+  return compact ? <CompactRoleSwitcher /> : <FullRoleSwitcher />;
+}
+
+function CompactRoleSwitcher(): ReactElement {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const trigger = useRef<HTMLButtonElement>(null);
+
+  return (
+    <div className="shell-role-disclosure" onKeyDown={(event) => {
+      if (event.key === 'Escape' && open) {
+        event.stopPropagation();
+        setOpen(false);
+        trigger.current?.focus();
+      }
+    }}>
+      <button
+        ref={trigger}
+        type="button"
+        className="shell-disclosure-trigger"
+        aria-label={ROLE_SWITCHER_LABEL}
+        aria-controls={panelId}
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="6" r="3" />
+          <path d="M4 17v-2a6 6 0 0 1 12 0v2" />
+        </svg>
+        Demo role
+        <span className="shell-disclosure-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div id={panelId} className={open ? 'shell-role-panel' : 'hidden'}>
+        {open ? <FullRoleSwitcher forceExpanded /> : null}
+      </div>
+    </div>
+  );
+}
+
+function FullRoleSwitcher({ forceExpanded = false }: { readonly forceExpanded?: boolean }): ReactElement {
   const demonstration = useDemonstration();
   const activeUser = useActiveUser();
   const activeRole = useActiveRole();
@@ -604,7 +645,7 @@ export function RoleSwitcher(): ReactElement {
 
   return (
     <div className={GROUP_CLASSES}>
-      {isNarrow ? (
+      {isNarrow && !forceExpanded ? (
         <>
           <button
             type="button"

@@ -137,7 +137,7 @@ const RIBBON_LABEL = 'Canvas ribbon';
  * three lines. A container query reads the width the tiles are actually given, so the row drops to
  * three columns the moment its own column narrows, whichever of the two narrowed it.
  */
-const RIBBON_FRAME_CLASSES = '@container';
+const RIBBON_FRAME_CLASSES = 'workspace-ribbon @container';
 
 /**
  * The row itself: the tiles side by side above the canvas, on one equal-share grid whose column count

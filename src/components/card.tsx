@@ -72,7 +72,7 @@ export function Card({ children, title, actions, as = 'section' }: CardProps) {
   return (
     <Element
       aria-labelledby={hasTitle ? headingId : undefined}
-      className="flex min-w-0 flex-col gap-3 rounded-card border border-hairline bg-surface-1 p-4 text-text-primary"
+      className="workspace-card flex min-w-0 flex-col gap-3 rounded-card border border-hairline bg-surface-1 p-4 text-text-primary"
     >
       {hasTitle || hasActions ? (
         <div className="flex flex-wrap items-start justify-between gap-4">
