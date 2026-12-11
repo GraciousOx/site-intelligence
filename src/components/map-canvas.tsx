@@ -2138,6 +2138,73 @@ const HOME_CAMERA: MapCamera = { x: 0, y: 0, scale: 1 };
 const MIN_CAMERA_SCALE = 0.125;
 const MAX_CAMERA_SCALE = 16;
 
+interface SiteCardPlacement {
+  readonly mark: PlacedNode;
+  readonly x: number;
+  readonly y: number;
+}
+
+const SITE_CARD_WIDTH = 166;
+const SITE_CARD_GAP = 8;
+
+function placeSiteCards(
+  placed: readonly PlacedNode[],
+  camera: MapCamera,
+  selectedId: string | undefined,
+  tier: number,
+  cardHeight: number,
+): SiteCardPlacement[] {
+  const visible = placed
+    .map((mark) => ({
+      mark,
+      x: (mark.x - camera.x) * camera.scale,
+      y: (mark.y - camera.y) * camera.scale,
+    }))
+    .filter(({ x, y }) => x >= 0 && x <= MAP_WIDTH && y >= 0 && y <= MAP_HEIGHT);
+
+  const ranked = visible.filter(({ mark: { node } }) =>
+    node.id === selectedId || tier === 2 || node.kind !== 'material',
+  );
+  const rank = ({ mark: { node } }: SiteCardPlacement): number =>
+    node.id === selectedId ? 0 : node.kind === 'plant' ? 1 : 2;
+  ranked.sort((a, b) => rank(a) - rank(b));
+
+  const cards: SiteCardPlacement[] = [];
+  const limit = [7, 11, 16][tier] ?? 7;
+  for (const { mark, x, y } of ranked) {
+    if (cards.length >= limit) break;
+
+    const gap = 14;
+    const left = x - SITE_CARD_WIDTH - gap;
+    const right = x + gap;
+    const above = y - cardHeight - gap;
+    const below = y + gap;
+    const options = [
+      [right, above], [left, above], [right, below], [left, below],
+      [x - SITE_CARD_WIDTH / 2, above], [x - SITE_CARD_WIDTH / 2, below],
+      [right, y - cardHeight / 2], [left, y - cardHeight / 2],
+    ] as const;
+    const position = options.find(([cardX, cardY]) =>
+      cardX >= SITE_CARD_GAP && cardY >= SITE_CARD_GAP &&
+      cardX + SITE_CARD_WIDTH <= MAP_WIDTH - SITE_CARD_GAP &&
+      cardY + cardHeight <= MAP_HEIGHT - SITE_CARD_GAP &&
+      cards.every((card) =>
+        cardX + SITE_CARD_WIDTH + SITE_CARD_GAP <= card.x ||
+        card.x + SITE_CARD_WIDTH + SITE_CARD_GAP <= cardX ||
+        cardY + cardHeight + SITE_CARD_GAP <= card.y ||
+        card.y + cardHeight + SITE_CARD_GAP <= cardY,
+      ) &&
+      visible.every((point) =>
+        point.x < cardX - gap / 2 || point.x > cardX + SITE_CARD_WIDTH + gap / 2 ||
+        point.y < cardY - gap / 2 || point.y > cardY + cardHeight + gap / 2,
+      ),
+    );
+    if (position) cards.push({ mark, x: position[0], y: position[1] });
+  }
+
+  return cards;
+}
+
 function zoomCamera(camera: MapCamera, anchor: DrawingPoint, factor: number): MapCamera {
   const scale = Math.max(MIN_CAMERA_SCALE, Math.min(MAX_CAMERA_SCALE, camera.scale * factor));
   const ratio = camera.scale / scale;
@@ -2281,7 +2348,7 @@ export function drawingPointOf(surface: SVGSVGElement, client: DrawingPoint): Dr
 
 /** Whether a pointer event landed inside a node's control, which is a press of that node rather than a pan. */
 function isNodeControl(target: EventTarget | null): boolean {
-  return target instanceof Element && target.closest('[role="button"]') !== null;
+  return target instanceof Element && target.closest('button, [role="button"]') !== null;
 }
 
 /**
@@ -2526,9 +2593,21 @@ export function MapCanvas({
     return () => surface.removeEventListener('wheel', handleWheel);
   }, []);
 
-  const selectedMark = placed.find(({ node }) => node.id === selectedNodeId);
-  const cardOnLeft = selectedMark !== undefined && selectedMark.x > camera.x + visibleWidth * 0.7;
-  const cardDirection = cardOnLeft ? -1 : 1;
+  const detailScale = camera.scale * ZOOM_FACTORS[zoomLevel];
+  const cardTier = detailScale >= 2.5 ? 2 : detailScale >= 1.45 ? 1 : 0;
+  const cardHeight = cardTier === 2 ? 98 : cardTier === 1 ? 76 : 53;
+  const siteCards = useMemo(
+    () => placeSiteCards(placed, camera, selectedNodeId, cardTier, cardHeight),
+    [placed, camera, selectedNodeId, cardTier, cardHeight],
+  );
+  const laneCount = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const { fromId, toId } of topology.lanes) {
+      counts.set(fromId, (counts.get(fromId) ?? 0) + 1);
+      counts.set(toId, (counts.get(toId) ?? 0) + 1);
+    }
+    return counts;
+  }, [topology.lanes]);
 
   const selectedLabel = useMemo(
     () => nodeLabelOf(topology, selectedNodeId),
@@ -2991,24 +3070,51 @@ export function MapCanvas({
             ),
           )}
         </g>
-        {selectedMark === undefined || camera.scale < 0.85 ? null : (
-          <g
-            aria-hidden="true"
-            pointerEvents="none"
-            transform={`translate(${selectedMark.x} ${selectedMark.y}) scale(${1 / camera.scale})`}
-          >
-            <path
-              d={`M ${11 * cardDirection},0 L ${29 * cardDirection},-18 L ${39 * cardDirection},-18`}
-              className="network-canvas-card-link"
-            />
-            <foreignObject x={cardOnLeft ? -229 : 39} y={-66} width={190} height={60}>
-              <div className="network-canvas-site-card">
-                <div>{NODE_FAMILY_WORDS[selectedMark.node.kind]}</div>
-                <strong title={selectedMark.node.label}>{selectedMark.node.label}</strong>
-              </div>
-            </foreignObject>
-          </g>
-        )}
+        <g
+          role="group"
+          aria-label="Site cards"
+          transform={`translate(${camera.x} ${camera.y}) scale(${1 / camera.scale})`}
+        >
+          {siteCards.map(({ mark: { node, x: markX, y: markY }, x, y }) => {
+            const anchorX = (markX - camera.x) * camera.scale;
+            const anchorY = (markY - camera.y) * camera.scale;
+            const edgeX = Math.min(x + SITE_CARD_WIDTH, Math.max(x, anchorX));
+            const edgeY = Math.min(y + cardHeight, Math.max(y, anchorY));
+            const evidence = pinSummaryOf(topology.pinsByNode[node.id]);
+            const lanes = laneCount.get(node.id) ?? 0;
+            const selected = node.id === selectedNodeId;
+
+            return (
+              <g key={node.id} className="network-canvas-card" data-selected={selected}>
+                <path
+                  d={`M ${anchorX},${anchorY} L ${edgeX},${edgeY}`}
+                  className="network-canvas-card-link"
+                  aria-hidden="true"
+                  pointerEvents="none"
+                />
+                <foreignObject x={x} y={y} width={SITE_CARD_WIDTH} height={cardHeight}>
+                  <button
+                    type="button"
+                    aria-pressed={selected}
+                    className="network-canvas-site-card"
+                    onClick={() => {
+                      if (!dragMovedRef.current) activateNode(node);
+                    }}
+                  >
+                    <span className="network-canvas-card-kind">{NODE_FAMILY_WORDS[node.kind]}</span>
+                    <strong title={node.label}>{node.label}</strong>
+                    {cardTier >= 1 && (
+                      <span className="network-canvas-card-detail">{lanes} connected {lanes === 1 ? 'lane' : 'lanes'}</span>
+                    )}
+                    {cardTier === 2 && (
+                      <span className="network-canvas-card-detail" title={evidence}>{evidence}</span>
+                    )}
+                  </button>
+                </foreignObject>
+              </g>
+            );
+          })}
+        </g>
       </svg>
 
       <p id={panHintId} className={PAN_HINT_CLASSES}>
