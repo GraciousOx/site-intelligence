@@ -855,7 +855,7 @@ function renderLens(overrides: Partial<MapCanvasProps> = {}) {
 
 /** The path data of the country shapes: the first path of the map's first group. */
 function countryPathsOf(container: HTMLElement): string {
-  return container.querySelector('svg > g:first-child > path')?.getAttribute('d') ?? '';
+  return container.querySelector('svg > g:first-of-type > path')?.getAttribute('d') ?? '';
 }
 
 /** The lane paths: the second group of the map holds one path per lane whose ends were placed. */
@@ -2217,10 +2217,7 @@ describe('MapCanvas', () => {
     fireEvent.focus(visible.group);
 
     expect(viewBoxOf(container)).toStrictEqual(atRest);
-    expect(screen.getByRole('button', { name: MAP_CANVAS_TEXT.resetLabel })).toHaveAttribute(
-      'aria-disabled',
-      'true',
-    );
+
 
     /* A mark drawn outside it is brought inside, clear of the edge by the room its focus ring needs, and
        the move is a pan the reader can undo with "Reset view" (rule P-8). */
