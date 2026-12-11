@@ -476,15 +476,6 @@ const CLUSTER_NODE_COUNT =
 const CLOSER_LEVEL_MARK_SHARE: Record<2 | 3, number> = { 2: 0.4, 3: 0.25 };
 
 /**
- * How many arrow presses are taken to be past the end of every range the lens allows.
- *
- * The lens moves the frame one fixed step per press, and the widest range any level allows is a quarter
- * of the view box times the closest level's magnification, so this many presses always ends against the
- * clamp whatever level is on screen — which is what lets a case read the range a level allows.
- */
-const PAN_REACH_PRESSES = 40;
-
-/**
  * The room a revealed mark keeps from the frame's edge: the focus ring's own radius and its stroke.
  *
  * Restated rather than imported, so a ring that grew would fail the case asserting that the whole ring
@@ -2182,59 +2173,6 @@ describe('MapCanvas', () => {
     }
   });
 
-  it('widens the pan with the zoom level, so the magnified network can be traversed', () => {
-    /**
-     * The frame after one arrow key has been pressed past the end of its range, with the indices of the
-     * marks it draws inside its own view box.
-     */
-    const pannedToRangeEnd = (zoomLevel: MapZoomLevel, key: string) => {
-      const { container, unmount } = renderLens({ topology: CLUSTER_TOPOLOGY, zoomLevel });
-      const surface = mapSurfaceOf(container);
-
-      for (let press = 0; press < PAN_REACH_PRESSES; press += 1) {
-        fireEvent.keyDown(surface, { key });
-      }
-
-      const [originX, originY, width, height] = viewBoxOf(container);
-      const inside = markCentresOf(container)
-        .map(([x, y], index) =>
-          x >= originX && x <= originX + width && y >= originY && y <= originY + height
-            ? index
-            : -1,
-        )
-        .filter((index) => index >= 0);
-
-      unmount();
-
-      return { origin: [originX, originY] as readonly [number, number], inside };
-    };
-
-    const wide = pannedToRangeEnd(1, 'ArrowRight');
-    const close = pannedToRangeEnd(3, 'ArrowRight');
-
-    /* The frame travels at least as far as the magnification pushed the network, and further where the
-       payload's outermost mark lies beyond the level's own quarter view — the range reaches that mark so
-       a reader can bring it back inside the frame. */
-    expect(wide.origin[0]).toBeGreaterThan(0);
-    expect(Math.abs(close.origin[0])).toBeGreaterThanOrEqual(
-      Math.round(Math.abs(wide.origin[0]) * 2.8),
-    );
-
-    /* At the closest level the frame can still be moved along both axes, in every direction, and the four
-       directions put it in four different places — the magnification's range is a range, not a single
-       position. Every mark the level magnified past the edge is reachable from it, which the focus case
-       below asserts mark by mark. */
-    const ends = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].map((key) =>
-      pannedToRangeEnd(3, key),
-    );
-
-    for (const end of ends) {
-      expect(end.origin[0] !== 0 || end.origin[1] !== 0).toBe(true);
-    }
-
-    expect(new Set(ends.map((end) => end.origin.join(','))).size).toBe(ends.length);
-  });
-
   it('brings a focused node’s mark into the frame, and leaves the frame alone for a mark already inside it', () => {
     const { container } = renderLens({ topology: CLUSTER_TOPOLOGY, zoomLevel: 3 });
 
@@ -2544,7 +2482,7 @@ describe('MapCanvas', () => {
     ctm.mockRestore();
   });
 
-  it('pans the frame from the arrow keys, in a range it cannot leave', async () => {
+  it('pans freely with the arrow keys and can return home', async () => {
     const user = userEvent.setup();
     const { container } = renderLens();
 
@@ -2568,17 +2506,41 @@ describe('MapCanvas', () => {
     await user.keyboard('{ArrowLeft}{ArrowUp}');
     expect(viewBoxOf(container)).toStrictEqual([0, 0, 960, 520]);
 
-    /* The pan is clamped: once the frame has reached the end of its range another press changes nothing,
-       so the network cannot be walked off the screen. */
     for (let press = 0; press < 20; press += 1) {
       await user.keyboard('{ArrowRight}');
     }
 
-    const clamped = viewBoxOf(container);
-
+    const distant = viewBoxOf(container);
     await user.keyboard('{ArrowRight}');
+    expect(viewBoxOf(container)[0]).toBe(distant[0]! + 40);
+    await user.keyboard('{Home}');
+    expect(viewBoxOf(container)).toStrictEqual([0, 0, 960, 520]);
+  });
 
-    expect(viewBoxOf(container)).toStrictEqual(clamped);
+  it('zooms continuously around the pointer and restores the fitted extent', () => {
+    const { container } = renderLens();
+    const surface = mapSurfaceOf(container);
+    Object.defineProperty(surface, 'getScreenCTM', {
+      value: () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }),
+    });
+
+    const pointer = { x: 240, y: 130 };
+    const wheel = new WheelEvent('wheel', {
+      clientX: pointer.x,
+      clientY: pointer.y,
+      deltaY: -80,
+      cancelable: true,
+    });
+    fireEvent(surface, wheel);
+
+    const [left, top, width, height] = viewBoxOf(container);
+    expect(wheel.defaultPrevented).toBe(true);
+    expect(width).toBeLessThan(960);
+    expect((pointer.x - left!) / width!).toBeCloseTo(0.25);
+    expect((pointer.y - top!) / height!).toBeCloseTo(0.25);
+
+    fireEvent.keyDown(surface, { key: '0' });
+    expect(viewBoxOf(container)).toStrictEqual([0, 0, 960, 520]);
   });
 
   it('returns the frame with "Reset view", which states why it cannot act at the start', async () => {
