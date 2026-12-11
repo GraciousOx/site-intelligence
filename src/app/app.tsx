@@ -62,7 +62,7 @@
 import { useId, useState } from 'react';
 import type { ReactElement } from 'react';
 
-import { NavLink, Outlet, RouterProvider, createBrowserRouter } from 'react-router';
+import { NavLink, Outlet, RouterProvider, createBrowserRouter, useLocation } from 'react-router';
 
 import { SimulatedDataBadge } from '../components/simulated-data-badge';
 import {
@@ -397,6 +397,7 @@ function PrimaryNavigation(): ReactElement {
  */
 export function AppShell(): ReactElement {
   useGlobalShortcuts();
+  const isLanding = useLocation().pathname === '/';
 
   const wallMode = useShellStore((state) => state.wallMode);
   const setSimulationOpen = useShellStore((state) => state.setSimulationOpen);
@@ -419,7 +420,7 @@ export function AppShell(): ReactElement {
         {APP_SHELL_TEXT.skipLink}
       </a>
 
-      <TopBar badge={badge} />
+      <TopBar badge={badge} showFreshness={!isLanding} />
 
       {/*
         The shell's one live region. An action that closes the panel it was pressed in — the simulation
