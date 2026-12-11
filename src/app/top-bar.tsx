@@ -215,6 +215,7 @@ export interface TopBarProps {
    * `SimulatedDataBadge` nor renders a badge of its own.
    */
   readonly badge: ReactNode;
+  readonly showFreshness?: boolean;
 }
 
 /**
@@ -233,7 +234,7 @@ export interface TopBarProps {
  * @param props - The badge the shell built for position six.
  * @returns The banner landmark with the bar's nine positions inside it.
  */
-export function TopBar({ badge }: TopBarProps): ReactElement {
+export function TopBar({ badge, showFreshness = true }: TopBarProps): ReactElement {
   return (
     <header className={HEADER_CLASSES}>
       <div className={ROW_CLASSES}>
@@ -247,7 +248,7 @@ export function TopBar({ badge }: TopBarProps): ReactElement {
         <SearchField />
 
         {/* 4 — the six source pills, each with its own state and age. */}
-        <FreshnessStrip />
+        {showFreshness && <FreshnessStrip />}
 
         {/* 5 — the declared posture pill, which its own component tags as a simulated control. */}
         <SovereigntyPill />
