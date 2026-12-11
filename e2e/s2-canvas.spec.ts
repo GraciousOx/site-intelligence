@@ -482,6 +482,32 @@ async function mapGeometry(page: Page): Promise<string> {
  * T-19 — one selection, two lenses
  * ------------------------------------------------------------------------------------------- */
 
+test('the landing ontology moves together and supports theme and motion controls', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+
+  const network = page.getByRole('figure', { name: 'System ontology map' });
+  await expect(network.getByRole('button', { name: 'ERP', exact: true })).toBeVisible();
+  await expect(network.locator('.source-landing-node')).toHaveCount(6);
+  const firstEdge = network.locator('line').first();
+  const startingPoint = await firstEdge.getAttribute('x1');
+  await expect.poll(() => firstEdge.getAttribute('x1')).not.toBe(startingPoint);
+
+  await network.getByRole('button', { name: 'Pause motion' }).click();
+  const pausedPoint = await firstEdge.getAttribute('x1');
+  await expect.poll(() => firstEdge.getAttribute('x1')).toBe(pausedPoint);
+  await network.getByRole('button', { name: 'Transport', exact: true }).click();
+  await expect(network.getByRole('button', { name: 'Transport', exact: true })).toHaveAttribute('aria-pressed', 'true');
+
+  const root = page.locator('html');
+  const current = await root.getAttribute('data-theme');
+  await page.getByRole('button', { name: current === 'paper' ? 'Dark mode' : 'Light mode', exact: true }).click();
+  await expect(root).toHaveAttribute('data-theme', current === 'paper' ? 'command' : 'paper');
+  await page.reload();
+  await expect(root).toHaveAttribute('data-theme', current === 'paper' ? 'command' : 'paper');
+  await expect(page.getByRole('link', { name: 'Open workspace', exact: true })).toBeVisible();
+});
+
 test('T-19 a node selected in one lens is the selection the other lens carries', async ({ page }) => {
   test.setTimeout(120_000);
 
