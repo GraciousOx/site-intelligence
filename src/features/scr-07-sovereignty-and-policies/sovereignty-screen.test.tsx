@@ -1063,7 +1063,6 @@ describe('SovereigntyScreen', () => {
     renderScreen();
 
     expect(await screen.findByRole('heading', { level: 1, name: TEXT.title })).toBeVisible();
-    expect(screen.getByText(TEXT.eyebrow)).toBeVisible();
     expect(screen.getByText(TEXT.description)).toBeVisible();
 
     await settledSummary();

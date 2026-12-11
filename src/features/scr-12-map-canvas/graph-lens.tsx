@@ -157,8 +157,7 @@ export const GRAPH_LENS_TEXT = {
    * What the lens shows while no node is selected, and what selecting one does. It names the two ends
    * of the six lanes so a reader knows what the columns run between without reading six headings.
    */
-  description:
-    'Six lanes from tier-2 origins to customers. Choose a node to trace its upstream and downstream path.',
+  description: 'Select a node to trace its dependencies.',
 
   /**
    * What the lens shows once a node is selected: the emphasis it applied, stated in words.

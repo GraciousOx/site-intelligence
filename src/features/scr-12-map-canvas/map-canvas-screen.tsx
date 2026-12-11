@@ -199,15 +199,11 @@ import { MapLens } from './map-lens';
  * `SIM_LABELS`.
  */
 export const MAP_CANVAS_SCREEN_TEXT = {
-  /** The eyebrow above the title: the product name rule P-7 fixes. */
-  eyebrow: 'Site Intelligence',
-
   /** The screen's title, in the one level-one heading it renders (conflict K1 names the workspace). */
   title: 'Map canvas',
 
   /** The one-line account of what the two lenses and the dock below have in common. */
-  description:
-    'The client network on one surface: both lenses share one selection, the stack holds what needs a response, and the dock reads the exception that selection reaches.',
+  description: 'Explore sites, routes and disruptions.',
 
   /** The one action this screen exists to take, once a selection resolves to an exception. */
   primaryAction: 'Investigate selected exception',
@@ -1464,7 +1460,6 @@ export function MapCanvasScreen(props: MapCanvasScreenProps): ReactElement {
     <div className={SCREEN_CLASSES}>
       <PageHeader
         title={MAP_CANVAS_SCREEN_TEXT.title}
-        eyebrow={MAP_CANVAS_SCREEN_TEXT.eyebrow}
         description={MAP_CANVAS_SCREEN_TEXT.description}
         actions={headerActions}
       />

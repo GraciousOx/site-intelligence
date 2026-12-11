@@ -128,7 +128,7 @@ export const SEARCH_FIELD_TEXT = {
    * second label, so a reader who arrives by keyboard or by screen reader is told what the arrow keys
    * and `Enter` do without the hints being painted over the top bar.
    */
-  hint: 'Type part of an identifier. Results are grouped by the kind of record. Use the up and down arrow keys to move through them, press Enter to open the highlighted one, or press Escape to close the list.',
+  hint: 'Type an identifier. Use the arrow keys to browse, Enter to open, and Escape to close.',
 
   /** The accessible name of the results list, which the input's `aria-controls` points at. */
   results: 'Identifier search results',

@@ -163,7 +163,7 @@ export function SourceLanding() {
       <div className="source-landing-layout">
         <div className="source-landing-intro">
           <h1 id="source-landing-title">Your operations,<br /> connected.</h1>
-          <p>See how six digital systems connect the records behind your site decisions.</p>
+          <p>Six systems behind every site decision.</p>
           <div className="source-landing-actions">
             <Link to={entryRouteFor(activeRole)}>Open workspace</Link>
             {entryRouteFor(activeRole) !== '/canvas' && <Link to="/canvas">Explore canvas</Link>}

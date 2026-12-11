@@ -147,15 +147,11 @@ import { CompetitorNetwork } from './competitor-network';
  * held (rules P-3, P-4).
  */
 export const COMPETITIVE_ATLAS_TEXT = {
-  /** The eyebrow above the title: the product name rule P-7 fixes. */
-  eyebrow: 'Site Intelligence',
-
   /** The screen's title, in the one level-one heading it renders (specification SCR-13). */
   title: 'Competitive atlas',
 
   /** The one-line account of what the surface compares. */
-  description:
-    'The simulated market-intelligence pack beside the client\u2019s own self-assessment: the resilience scores, the networks and the shared crossings, each family drawn and labelled on its own.',
+  description: 'Compare resilience, networks and shared crossings in the simulated market pack.',
 
   /** The one action this screen exists to take, in the header's action slot. */
   exportAction: 'Export the chokepoint brief as JSON',
@@ -1818,7 +1814,6 @@ export function CompetitiveAtlasScreen(props: CompetitiveAtlasScreenProps): Reac
     <div className={SCREEN_CLASSES}>
       <PageHeader
         title={COMPETITIVE_ATLAS_TEXT.title}
-        eyebrow={COMPETITIVE_ATLAS_TEXT.eyebrow}
         description={COMPETITIVE_ATLAS_TEXT.description}
         actions={exportAction}
       />

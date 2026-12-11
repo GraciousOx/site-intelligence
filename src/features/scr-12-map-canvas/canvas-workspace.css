@@ -1,29 +1,3 @@
-:root:has(.canvas-workspace) {
-  color-scheme: light;
-  --palette-ground: #f4f1ea;
-  --palette-surface-1: #faf8f3;
-  --palette-surface-2: #eae6dc;
-  --palette-text-primary: #162b23;
-  --palette-text-secondary: #45433d;
-  --palette-text-caption: #59574f;
-  --palette-control-boundary: #767268;
-  --palette-hairline: #d4cfc3;
-  --palette-accent: #218359;
-  --palette-action-primary-bg: #162b23;
-  --palette-action-primary-fg: #faf8f3;
-  --palette-focus-ring: #1e4d3b;
-  --palette-map-land: #e2ddd1;
-  --palette-status-pass: #1e6549;
-  --palette-status-fail: #a63a32;
-  --palette-status-warning: #8a5b09;
-  --palette-status-review: #3f48a0;
-  --palette-status-simulated: #68518c;
-  --palette-status-empty: #59574f;
-  --palette-competitor-1: #77508c;
-  --palette-competitor-2: #8b5526;
-  --palette-competitor-3: #186b6b;
-}
-
 .canvas-workspace {
   color: var(--palette-text-primary);
   background: var(--palette-ground);
@@ -45,13 +19,13 @@
 }
 
 .network-canvas-land-dot {
-  fill: #1e4d3b;
+  fill: var(--palette-accent);
   opacity: 0.32;
 }
 
 .network-canvas-card-link {
   fill: none;
-  stroke: #658778;
+  stroke: var(--palette-control-boundary);
   stroke-width: 1;
 }
 
@@ -67,24 +41,24 @@
   height: 100%;
   gap: 1px;
   padding: 5px 9px;
-  border: 1px solid #9da89c;
+  border: 1px solid var(--palette-control-boundary);
   border-radius: 7px;
-  background: #faf8f3;
-  color: #162b23;
+  background: var(--palette-surface-2);
+  color: var(--palette-text-primary);
   cursor: pointer;
   text-align: left;
 }
 
 .network-canvas-site-card:hover,
 .network-canvas-site-card:focus-visible {
-  border-color: #1e4d3b;
-  box-shadow: inset 0 0 0 1px #1e4d3b;
+  border-color: var(--palette-accent);
+  box-shadow: inset 0 0 0 1px var(--palette-accent);
 }
 
 .network-canvas-site-card[aria-pressed='true'] {
-  color: #f4f1ea;
-  background: #162b23;
-  border-color: #162b23;
+  color: var(--palette-action-primary-fg);
+  background: var(--palette-action-primary-bg);
+  border-color: var(--palette-action-primary-bg);
 }
 
 .network-canvas-site-card strong,
@@ -110,12 +84,7 @@
   line-height: 1.3;
 }
 
-.canvas-workspace h1 {
-  font-family: Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.025em;
-}
 
 .network-canvas-site-card[aria-pressed='true']:focus-visible {
-  box-shadow: inset 0 0 0 2px #f4f1ea;
+  box-shadow: inset 0 0 0 2px var(--palette-action-primary-fg);
 }
