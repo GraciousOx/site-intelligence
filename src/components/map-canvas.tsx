@@ -10,9 +10,7 @@
  *
  * WHAT THE SCREEN OWNS AND WHAT THIS COMPONENT OWNS. The zoom level, the view preset and the selection
  * are controlled props with their change handlers, so the screen holds them and the graph lens beside
- * this map is told the same level and rings the same node. Where the frame sits is the drawing's own: a
- * reader pans it with the pointer or the arrow keys and "Reset view" returns it, because nothing outside
- * this surface reads that position. Node and lane geometry is a pure function of the props, so two
+ * this map rings the same node. The drawing owns its continuous camera and reset. Node and lane geometry is a pure function of the props, so two
  * renders of the same props draw the same map.
  *
  * THE FRAME IS FITTED TO THE MARKS, NOT FIXED IN ADVANCE, so no drawn node is left outside it.
@@ -26,7 +24,7 @@
 import { geoEqualEarth, geoPath } from 'd3-geo';
 import type { GeoProjection } from 'd3-geo';
 import { feature } from 'topojson-client';
-import { useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type {
   KeyboardEvent as ReactKeyboardEvent,
   MouseEvent as ReactMouseEvent,
@@ -148,9 +146,9 @@ export const MAP_CANVAS_TEXT = {
   /** The control that steps the map back out. */
   zoomOutLabel: 'Zoom out',
   /** Why the closer control cannot act: the last of the three levels is already shown. */
-  zoomAtClosestReason: 'The map is already at its closest zoom level.',
+  zoomAtClosestReason: 'The closest zoom preset is selected. Scroll or pinch for finer zoom.',
   /** Why the wider control cannot act: the first of the three levels is already shown. */
-  zoomAtWidestReason: 'The map is already at its widest zoom level.',
+  zoomAtWidestReason: 'The widest zoom preset is selected. Scroll or pinch for finer zoom.',
   /** The view presets' group name, read before the five preset controls. */
   presetGroupLabel: 'Map view',
   /** The nodes' group name, read before the first node of the network. */
@@ -169,7 +167,7 @@ export const MAP_CANVAS_TEXT = {
   /** The pan group's name, read before the control that returns the frame to its starting position. */
   panGroupLabel: 'Map position',
   /** The stated way to pan the map, printed under the drawing and read as the region's description. */
-  panInstruction: 'Drag the map, or use the arrow keys while the map has focus, to pan it.',
+  panInstruction: 'Drag or use the arrow keys to pan. Scroll, pinch, or use + and − to zoom.',
   /** The control that puts the frame back where it started. */
   resetLabel: 'Reset view',
   /** Why the reset control cannot act: the frame is already where it started. */
@@ -270,8 +268,7 @@ const PRESET_FRAMINGS: Record<MapViewPreset, ProjectionFraming> = {
  *
  * A factor multiplies the fitted frame's scale and moves its translation about the point that frame's
  * marks project to (see {@link drawnMarkCentreOf}), so the three levels are visibly distinct at every
- * preset, and the same factor widens the distance the frame may be panned by (see {@link panLimitsOf}),
- * so the marks a closer level carries past the frame's edge stay reachable.
+ * preset. The camera can pan to marks carried beyond the frame.
  */
 const ZOOM_FACTORS = { 1: 1, 2: 1.7, 3: 2.8 } as const satisfies Record<MapZoomLevel, number>;
 
@@ -2131,86 +2128,25 @@ const PAN_DRAG_THRESHOLD = 4;
  */
 const PAN_KEY_STEP = 40;
 
-/**
- * How far the frame may be moved from its starting position, horizontally, at the widest zoom level, in
- * view-box units: a quarter of the view box, so at least three quarters of the fitted network stays inside
- * the frame however far a reader drags. A closer level multiplies it by the level's own factor — see
- * {@link panLimitsOf}, the only place a limit is read.
- */
-const PAN_LIMIT_X = MAP_WIDTH / 4;
-
-/**
- * How far the frame may be moved from its starting position, vertically, at the widest zoom level, in
- * view-box units.
- */
-const PAN_LIMIT_Y = MAP_HEIGHT / 4;
-
-/** How far the frame has been moved from its starting position, in view-box units. */
-interface PanOffset {
-  /** The horizontal offset: positive moves the drawing to the right. */
+interface MapCamera {
   readonly x: number;
-  /** The vertical offset: positive moves the drawing down. */
   readonly y: number;
+  readonly scale: number;
 }
 
-/** The frame's starting position, which "Reset view" returns to. */
-const NO_PAN: PanOffset = { x: 0, y: 0 };
+const HOME_CAMERA: MapCamera = { x: 0, y: 0, scale: 1 };
+const MIN_CAMERA_SCALE = 0.125;
+const MAX_CAMERA_SCALE = 16;
 
-/**
- * How far the frame may be moved from its starting position at one zoom level, in view-box units.
- *
- * THE RANGE FOLLOWS THE MAGNIFICATION, BECAUSE THE CONTENT DOES. A closer level spaces the network's marks
- * further apart and carries many of them past the frame's own edge, so a range held at the widest level's
- * quarter view would leave a reader unable to reach or select them. The limit is the wider of two answers:
- * the widest level's quarter view multiplied by the level's own factor, and the travel that reaches the
- * furthest drawn mark, which rule B-3 needs for a keyboard reader whose focus ring is clipped away while the
- * mark sits outside. Both terms are the drawing's own geometry — a fraction of the view box, the level's
- * factor and the payload's projected coordinates — so no figure is typed in (rule P-6), and the product is
- * rounded to whole view-box units, so a drag reaches the same limit wherever it started.
- *
- * @param zoomLevel The zoom level on screen.
- * @param placed Every node the projection places at that level.
- * @returns The furthest the frame may be moved in each direction at that level.
- */
-function panLimitsOf(zoomLevel: MapZoomLevel, placed: readonly PlacedNode[]): PanOffset {
-  const factor = ZOOM_FACTORS[zoomLevel];
-  let reachX = 0;
-  let reachY = 0;
-
-  for (const { x, y } of placed) {
-    reachX = Math.max(reachX, FOCUS_REVEAL_INSET - x, x - (MAP_WIDTH - FOCUS_REVEAL_INSET));
-    reachY = Math.max(reachY, FOCUS_REVEAL_INSET - y, y - (MAP_HEIGHT - FOCUS_REVEAL_INSET));
-  }
+function zoomCamera(camera: MapCamera, anchor: DrawingPoint, factor: number): MapCamera {
+  const scale = Math.max(MIN_CAMERA_SCALE, Math.min(MAX_CAMERA_SCALE, camera.scale * factor));
+  const ratio = camera.scale / scale;
 
   return {
-    x: Math.round(Math.max(PAN_LIMIT_X * factor, reachX)),
-    y: Math.round(Math.max(PAN_LIMIT_Y * factor, reachY)),
+    x: anchor.x + (camera.x - anchor.x) * ratio,
+    y: anchor.y + (camera.y - anchor.y) * ratio,
+    scale,
   };
-}
-
-/**
- * Clamps a pan into the range the frame may be moved through at one zoom level.
- *
- * The result is rounded to whole view-box units so a drag draws the same view box string at rest as it does
- * mid-move, and a value the arithmetic could not compute falls back to no movement rather than a `NaN`.
- *
- * @param x The horizontal offset the drag asked for.
- * @param y The vertical offset the drag asked for.
- * @param zoomLevel The zoom level on screen, whose magnification the range follows.
- * @param placed Every node the projection places at that level, whose furthest mark the range reaches.
- * @returns The offset the frame is allowed to take.
- */
-function clampPan(
-  x: number,
-  y: number,
-  zoomLevel: MapZoomLevel,
-  placed: readonly PlacedNode[],
-): PanOffset {
-  const limits = panLimitsOf(zoomLevel, placed);
-  const bounded = (value: number, limit: number): number =>
-    Math.min(limit, Math.max(-limit, Math.round(Number.isFinite(value) ? value : 0)));
-
-  return { x: bounded(x, limits.x), y: bounded(y, limits.y) };
 }
 
 /**
@@ -2235,18 +2171,9 @@ const FOCUS_REVEAL_INSET = NODE_RING_RADIUS + NODE_RING_STROKE;
  * @param extent The view box's own size along this axis.
  * @returns The pan this axis needs, which is the one it had when the mark was already visible.
  */
-function revealedPan(offset: number, coordinate: number, extent: number): number {
-  const drawn = coordinate + offset;
-
-  if (drawn < FOCUS_REVEAL_INSET) {
-    return FOCUS_REVEAL_INSET - coordinate;
-  }
-
-  if (drawn > extent - FOCUS_REVEAL_INSET) {
-    return extent - FOCUS_REVEAL_INSET - coordinate;
-  }
-
-  return offset;
+function revealedOrigin(origin: number, coordinate: number, extent: number, scale: number): number {
+  const inset = FOCUS_REVEAL_INSET / Math.min(scale, 1);
+  return Math.min(coordinate - inset, Math.max(coordinate - extent + inset, origin));
 }
 
 /**
@@ -2265,7 +2192,7 @@ interface PanGesture {
   /** The client y the press started at. */
   readonly startY: number;
   /** The pan in force when the press started, which every move of it is measured from. */
-  readonly origin: PanOffset;
+  readonly origin: MapCamera;
   /** Whether this press pans the map, which a press that started on a node's control does not. */
   readonly pans: boolean;
 }
@@ -2537,9 +2464,20 @@ export function MapCanvas({
   evidenceRefForNode,
 }: MapCanvasProps): ReactElement {
   const [openEvidenceRef, setOpenEvidenceRef] = useState<string | null>(null);
-  const [pan, setPan] = useState<PanOffset>(NO_PAN);
+  const [camera, setCamera] = useState<MapCamera>(HOME_CAMERA);
+  const cameraRef = useRef(HOME_CAMERA);
+  const touches = useRef(new Map<number, DrawingPoint>());
+  const pinching = useRef(false);
+  const visibleWidth = MAP_WIDTH / camera.scale;
+  const visibleHeight = MAP_HEIGHT / camera.scale;
+
+  function moveCamera(next: MapCamera): void {
+    cameraRef.current = next;
+    setCamera(next);
+  }
   const drawerId = useId();
   const panHintId = useId();
+  const landPatternId = useId();
 
   /** The pointer press in progress, if any, and whether it has moved far enough to be a drag. */
   const gestureRef = useRef<PanGesture | null>(null);
@@ -2569,15 +2507,29 @@ export function MapCanvas({
   );
   const countryPaths = useMemo(() => countryPathsFor(projection), [projection]);
   const placed = useMemo(() => placedNodesOf(topology, projection), [topology, projection]);
-  /**
-   * The pan the frame is drawn with: the reader's own position, bounded by the range the zoom level on
-   * screen allows. It is derived here rather than stored, so stepping back out to a wider level — whose
-   * range is narrower — cannot leave the frame parked outside the drawing that level shows.
-   */
-  const viewPan = useMemo(
-    () => clampPan(pan.x, pan.y, zoomLevel, placed),
-    [pan, zoomLevel, placed],
-  );
+  useEffect(() => {
+    const surface = surfaceRef.current;
+    if (surface === null) return;
+
+    function handleWheel(event: WheelEvent): void {
+      if (surface === null) return;
+      const anchor = drawingPointOf(surface, { x: event.clientX, y: event.clientY });
+      if (anchor === null) return;
+      event.preventDefault();
+
+      const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 120 : 1;
+      const delta = Math.max(-160, Math.min(160, event.deltaY * multiplier));
+      moveCamera(zoomCamera(cameraRef.current, anchor, Math.exp(-delta * 0.004)));
+    }
+
+    surface.addEventListener('wheel', handleWheel, { passive: false });
+    return () => surface.removeEventListener('wheel', handleWheel);
+  }, []);
+
+  const selectedMark = placed.find(({ node }) => node.id === selectedNodeId);
+  const cardOnLeft = selectedMark !== undefined && selectedMark.x > camera.x + visibleWidth * 0.7;
+  const cardDirection = cardOnLeft ? -1 : 1;
+
   const selectedLabel = useMemo(
     () => nodeLabelOf(topology, selectedNodeId),
     [topology, selectedNodeId],
@@ -2731,29 +2683,12 @@ export function MapCanvas({
     activateNode(resolved.node);
   }
 
-  /**
-   * Brings a node's mark into the frame when that node takes focus.
-   *
-   * A node whose mark lies past the frame's edge still takes focus, because it is a stop in the drawing's
-   * own tab order, but the ring it draws is clipped away by the surface's box and a keyboard reader is
-   * left with no indicator at all (rule B-3). The pan is moved along each axis by exactly the distance the
-   * mark lies outside by ({@link revealedPan}) and bounded by the range that reaches every placed mark
-   * ({@link panLimitsOf}), so the ring of any node a reader can focus is drawn whole; a mark already inside
-   * leaves the offset it found, so the frame stays still between marks that are all in view.
-   *
-   * @param mark The node and its projected point, as the frame placed it.
-   */
   function revealNode(mark: PlacedNode): void {
-    setPan((current) => {
-      const bounded = clampPan(current.x, current.y, zoomLevel, placed);
-      const revealed = clampPan(
-        revealedPan(bounded.x, mark.x, MAP_WIDTH),
-        revealedPan(bounded.y, mark.y, MAP_HEIGHT),
-        zoomLevel,
-        placed,
-      );
-
-      return revealed.x === bounded.x && revealed.y === bounded.y ? current : revealed;
+    const current = cameraRef.current;
+    moveCamera({
+      ...current,
+      x: revealedOrigin(current.x, mark.x, MAP_WIDTH / current.scale, current.scale),
+      y: revealedOrigin(current.y, mark.y, MAP_HEIGHT / current.scale, current.scale),
     });
   }
 
@@ -2769,6 +2704,16 @@ export function MapCanvas({
       return;
     }
 
+    if (event.pointerType === 'touch') {
+      touches.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (touches.current.size > 1) {
+        pinching.current = true;
+        dragMovedRef.current = true;
+        event.currentTarget.setPointerCapture(event.pointerId);
+        return;
+      }
+    }
+
     dragMovedRef.current = false;
 
     const pans = !isNodeControl(event.target);
@@ -2778,7 +2723,7 @@ export function MapCanvas({
       pointerId: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
-      origin: viewPan,
+      origin: cameraRef.current,
       pans,
     };
 
@@ -2794,6 +2739,37 @@ export function MapCanvas({
    * the pointer under it; a press that started on a node's control only records whether it moved.
    */
   function handlePointerMove(event: ReactPointerEvent<SVGSVGElement>): void {
+    const tracked = touches.current;
+    if (pinching.current && tracked.has(event.pointerId)) {
+      const before = Array.from(tracked.values());
+      tracked.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      const after = Array.from(tracked.values());
+      const oldA = before[0];
+      const oldB = before[1];
+      const newA = after[0];
+      const newB = after[1];
+      if (!oldA || !oldB || !newA || !newB) return;
+
+      const distance = Math.hypot(oldA.x - oldB.x, oldA.y - oldB.y);
+      const anchor = drawingPointOf(event.currentTarget, {
+        x: (oldA.x + oldB.x) / 2,
+        y: (oldA.y + oldB.y) / 2,
+      });
+      if (anchor === null || distance === 0) return;
+      const factor = Math.hypot(newA.x - newB.x, newA.y - newB.y) / distance;
+      const next = zoomCamera(cameraRef.current, anchor, factor);
+      const units = viewBoxUnitsPerPixel(event.currentTarget) / next.scale;
+      moveCamera({
+        ...next,
+        x: next.x + (oldA.x + oldB.x - newA.x - newB.x) * units / 2,
+        y: next.y + (oldA.y + oldB.y - newA.y - newB.y) * units / 2,
+      });
+      return;
+    }
+
+    if (tracked.has(event.pointerId)) {
+      tracked.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    }
     const gesture = gestureRef.current;
 
     if (gesture === null || !followsPointer(gesture, event.pointerId)) {
@@ -2811,15 +2787,12 @@ export function MapCanvas({
       return;
     }
 
-    const unitsPerPixel = viewBoxUnitsPerPixel(event.currentTarget);
-    setPan(
-      clampPan(
-        gesture.origin.x + travelledX * unitsPerPixel,
-        gesture.origin.y + travelledY * unitsPerPixel,
-        zoomLevel,
-        placed,
-      ),
-    );
+    const unitsPerPixel = viewBoxUnitsPerPixel(event.currentTarget) / gesture.origin.scale;
+    moveCamera({
+      ...gesture.origin,
+      x: gesture.origin.x - travelledX * unitsPerPixel,
+      y: gesture.origin.y - travelledY * unitsPerPixel,
+    });
   }
 
   /**
@@ -2847,35 +2820,41 @@ export function MapCanvas({
    * narrowed continues from what the reader sees rather than from a stale offset.
    */
   function handleMapKeyDown(event: ReactKeyboardEvent<SVGSVGElement>): void {
-    const step = (across: number, down: number): void => {
-      event.preventDefault();
-      setPan(clampPan(viewPan.x + across, viewPan.y + down, zoomLevel, placed));
+    const current = cameraRef.current;
+    const step = PAN_KEY_STEP / current.scale;
+    const center = {
+      x: current.x + MAP_WIDTH / current.scale / 2,
+      y: current.y + MAP_HEIGHT / current.scale / 2,
     };
-
-    switch (event.key) {
-      case 'ArrowLeft':
-        step(PAN_KEY_STEP, 0);
-        return;
-      case 'ArrowRight':
-        step(-PAN_KEY_STEP, 0);
-        return;
-      case 'ArrowUp':
-        step(0, PAN_KEY_STEP);
-        return;
-      case 'ArrowDown':
-        step(0, -PAN_KEY_STEP);
-        return;
-      default:
-        return;
+    const offsets: Partial<Record<string, readonly [number, number]>> = {
+      ArrowLeft: [-step, 0],
+      ArrowRight: [step, 0],
+      ArrowUp: [0, -step],
+      ArrowDown: [0, step],
+    };
+    const offset = offsets[event.key];
+    if (offset) {
+      event.preventDefault();
+      moveCamera({ ...current, x: current.x + offset[0], y: current.y + offset[1] });
+    } else if (['+', '=', '-', '0', 'Home'].includes(event.key)) {
+      event.preventDefault();
+      if (event.key === '0' || event.key === 'Home') {
+        resetView();
+      } else {
+        moveCamera(zoomCamera(current, center, event.key === '-' ? 1 / 1.25 : 1.25));
+      }
     }
   }
 
-  /* "Reset view" acts on the position the frame is drawn at: disabled with its reason only while the
-     frame is where it started (rule P-8). */
-  const isAtStart = viewPan.x === 0 && viewPan.y === 0;
+  function resetView(): void {
+    moveCamera(HOME_CAMERA);
+    if (zoomLevel !== 1) onZoomLevelChange(1);
+  }
+
+  const isAtStart = camera.x === 0 && camera.y === 0 && camera.scale === 1 && zoomLevel === 1;
 
   return (
-    <div className={ROOT_CLASSES}>
+    <div className={`network-canvas ${ROOT_CLASSES}`}>
       <div className={CONTROLS_CLASSES}>
         <div className={CONTROL_GROUP_CLASSES} role="group" aria-label={MAP_CANVAS_TEXT.zoomGroupLabel}>
           {widerLevel === undefined ? (
@@ -2888,6 +2867,7 @@ export function MapCanvas({
           ) : (
             <ActionButton
               onClick={() => {
+                moveCamera(HOME_CAMERA);
                 onZoomLevelChange(widerLevel);
               }}
             >
@@ -2895,7 +2875,9 @@ export function MapCanvas({
             </ActionButton>
           )}
           <span className={CAPTION_CLASSES}>
-            {MAP_CANVAS_TEXT.zoomCaption} {zoomLevel} / {MAP_ZOOM_LEVELS.length}
+            {camera.scale === 1
+              ? `${MAP_CANVAS_TEXT.zoomCaption} ${zoomLevel} / ${MAP_ZOOM_LEVELS.length}`
+              : `${Math.round(camera.scale * ZOOM_FACTORS[zoomLevel] * 100)}%`}
           </span>
           {closerLevel === undefined ? (
             <ActionButton
@@ -2907,6 +2889,7 @@ export function MapCanvas({
           ) : (
             <ActionButton
               onClick={() => {
+                moveCamera(HOME_CAMERA);
                 onZoomLevelChange(closerLevel);
               }}
             >
@@ -2922,6 +2905,7 @@ export function MapCanvas({
               aria-pressed={viewPreset === preset}
               className={PRESET_CLASSES}
               onClick={() => {
+                moveCamera(HOME_CAMERA);
                 onViewPresetChange(preset);
               }}
             >
@@ -2936,9 +2920,7 @@ export function MapCanvas({
             </ActionButton>
           ) : (
             <ActionButton
-              onClick={() => {
-                setPan(NO_PAN);
-              }}
+              onClick={resetView}
             >
               {MAP_CANVAS_TEXT.resetLabel}
             </ActionButton>
@@ -2948,8 +2930,10 @@ export function MapCanvas({
 
       <svg
         ref={surfaceRef}
-        className={CANVAS_CLASSES}
-        viewBox={`${-viewPan.x} ${-viewPan.y} ${MAP_WIDTH} ${MAP_HEIGHT}`}
+        className={`network-canvas-surface ${CANVAS_CLASSES}`}
+        viewBox={`${camera.x} ${camera.y} ${visibleWidth} ${visibleHeight}`}
+        width={MAP_WIDTH}
+        height={MAP_HEIGHT}
         preserveAspectRatio="xMidYMid meet"
         role="group"
         aria-label={title}
@@ -2959,14 +2943,22 @@ export function MapCanvas({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
+        onLostPointerCapture={handlePointerEnd}
         onKeyDown={handleMapKeyDown}
       >
+        <defs>
+          <pattern id={landPatternId} width="7" height="7" patternUnits="userSpaceOnUse">
+            <circle cx="3.5" cy="3.5" r="1.25" className="network-canvas-land-dot" />
+          </pattern>
+        </defs>
         <g aria-hidden="true">
           <path
+            vectorEffect="non-scaling-stroke"
             d={countryPaths}
             strokeWidth={COUNTRY_STROKE}
             className={COUNTRY_CLASSES}
           />
+          <path d={countryPaths} fill={`url(#${landPatternId})`} />
         </g>
         <g aria-hidden="true">
           {lanePaths.map((lane) => (
@@ -2999,6 +2991,24 @@ export function MapCanvas({
             ),
           )}
         </g>
+        {selectedMark === undefined || camera.scale < 0.85 ? null : (
+          <g
+            aria-hidden="true"
+            pointerEvents="none"
+            transform={`translate(${selectedMark.x} ${selectedMark.y}) scale(${1 / camera.scale})`}
+          >
+            <path
+              d={`M ${11 * cardDirection},0 L ${29 * cardDirection},-18 L ${39 * cardDirection},-18`}
+              className="network-canvas-card-link"
+            />
+            <foreignObject x={cardOnLeft ? -229 : 39} y={-66} width={190} height={60}>
+              <div className="network-canvas-site-card">
+                <div>{NODE_FAMILY_WORDS[selectedMark.node.kind]}</div>
+                <strong title={selectedMark.node.label}>{selectedMark.node.label}</strong>
+              </div>
+            </foreignObject>
+          </g>
+        )}
       </svg>
 
       <p id={panHintId} className={PAN_HINT_CLASSES}>
