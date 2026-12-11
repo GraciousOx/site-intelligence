@@ -720,6 +720,10 @@ export async function switchRole(page: Page, persona: UserId): Promise<void> {
 
   const held = await select.inputValue();
   if (held === target.id) {
+    if (pathOf(page) === '/') {
+      await page.getByRole('link', { name: 'Open workspace', exact: true }).click();
+      await waitForEntryRoute(page, select, target);
+    }
     return;
   }
 
