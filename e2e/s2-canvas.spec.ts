@@ -482,6 +482,26 @@ async function mapGeometry(page: Page): Promise<string> {
  * T-19 — one selection, two lenses
  * ------------------------------------------------------------------------------------------- */
 
+test('the workspace panel leaves the canvas open by default and the wordmark returns home', async ({ page }) => {
+  await page.goto('/canvas');
+  const disclosure = page.getByRole('button', { name: 'Filters & status', exact: true });
+  const panel = page.getByRole('region', { name: 'Filters & status', exact: true });
+
+  await expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+  await expect(panel).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Map canvas' })).toBeVisible();
+
+  await disclosure.press('Enter');
+  await expect(disclosure).toHaveAttribute('aria-expanded', 'true');
+  await expect(panel.getByRole('group', { name: 'Scope filters' })).toBeVisible();
+  await expect(panel.getByRole('group', { name: 'Source freshness' })).toBeVisible();
+
+  await page.getByRole('link', { name: 'Site Intelligence', exact: true }).click();
+  await expect(page).toHaveURL((url) => url.pathname === '/');
+  await expect(page.getByRole('figure', { name: 'System ontology map' })).toBeVisible();
+  await expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+});
+
 test('the landing ontology moves together and supports theme and motion controls', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');

@@ -62,7 +62,7 @@
 import { useId, useState } from 'react';
 import type { ReactElement } from 'react';
 
-import { NavLink, Outlet, RouterProvider, createBrowserRouter, useLocation } from 'react-router';
+import { NavLink, Outlet, RouterProvider, createBrowserRouter } from 'react-router';
 
 import { SimulatedDataBadge } from '../components/simulated-data-badge';
 import {
@@ -206,14 +206,14 @@ const NAV_TOGGLE_CLASSES = [
  * reasserts it from the `md` breakpoint up, where the trigger is not rendered at all: from `md` up the
  * entries are on screen whichever state the disclosure was left in.
  */
-const NAV_GROUPS_CLOSED_CLASSES = 'hidden md:block';
+const NAV_GROUPS_CLOSED_CLASSES = 'hidden md:block md:px-4 md:py-1';
 
 /**
  * The same region while the disclosure is open: one block box below `md`, holding the three groups
  * exactly as the wide presentation lays them out. Above `md` the closed state's `md:block` already
  * shows it, so the open state states no breakpoint of its own.
  */
-const NAV_GROUPS_OPEN_CLASSES = 'block';
+const NAV_GROUPS_OPEN_CLASSES = 'block md:px-4 md:py-1';
 
 /**
  * One group of entries: a wrapping row with its label first, so the three groups read as three lines
@@ -223,13 +223,14 @@ const NAV_GROUPS_OPEN_CLASSES = 'block';
  * for the shell's navigation: at a narrow window a group takes the lines it needs, and the group order
  * — the order `NAV_GROUPS` declares — never changes.
  */
-const NAV_GROUP_CLASSES = 'flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2';
+const NAV_GROUP_CLASSES =
+  'flex min-w-0 flex-wrap items-center gap-2 px-4 py-2 md:me-3 md:inline-flex md:p-0';
 
 /** A group's label: the 12 px step of the specification §4.3 scale in the caption role. */
-const NAV_GROUP_LABEL_CLASSES = 'text-12 text-text-caption';
+const NAV_GROUP_LABEL_CLASSES = 'text-12 text-text-caption md:sr-only';
 
 /** The group's entries, in the table's order, wrapping as one flex line. */
-const NAV_LIST_CLASSES = 'flex min-w-0 flex-wrap items-center gap-2';
+const NAV_LIST_CLASSES = 'flex min-w-0 flex-wrap items-center gap-1';
 
 /**
  * One entry, whether it navigates or cannot: the secondary-control shape and states that
@@ -245,7 +246,7 @@ const NAV_LIST_CLASSES = 'flex min-w-0 flex-wrap items-center gap-2';
  */
 const NAV_ENTRY_CLASSES = [
   CONTROL_STRUCTURE_CLASSES,
-  SECONDARY_CONTROL_CLASSES,
+  'border-transparent bg-transparent text-text-secondary hover:border-hairline hover:bg-surface-1 hover:text-text-primary',
   'aria-[current=page]:border-accent aria-[current=page]:bg-surface-1',
   'aria-[current=page]:text-text-primary aria-[current=page]:font-semibold',
 ].join(' ');
@@ -282,10 +283,10 @@ const MAIN_CLASSES = 'flex min-w-0 flex-col gap-6 px-4 py-4';
  * @param props The table entry to render.
  * @returns The link, or the disabled action control, for that entry.
  */
-function NavEntry({ item }: { readonly item: NavItem }): ReactElement {
+function NavEntry({ item, onNavigate }: { readonly item: NavItem; readonly onNavigate: () => void }): ReactElement {
   if (item.disabledReason === null) {
     return (
-      <NavLink to={item.to} className={NAV_ENTRY_CLASSES}>
+      <NavLink to={item.to} className={NAV_ENTRY_CLASSES} onClick={onNavigate}>
         {item.label}
       </NavLink>
     );
@@ -297,7 +298,12 @@ function NavEntry({ item }: { readonly item: NavItem }): ReactElement {
        it and hides entries a reader is comparing — "Arrives in stage S4" covered Approvals and Audit
        trail before this. Opening away from the strip keeps every entry legible (rule P-8). It is a
        preference: the tooltip still moves the hint to the other side when this one cannot fit it. */
-    <ActionButton disabled disabledReason={item.disabledReason} hintPlacement="bottom">
+    <ActionButton
+      disabled
+      disabledReason={item.disabledReason}
+      hintPlacement="bottom"
+      className="aria-disabled:border-transparent aria-disabled:bg-transparent"
+    >
       {item.label}
     </ActionButton>
   );
@@ -361,7 +367,7 @@ function PrimaryNavigation(): ReactElement {
               <ul className={NAV_LIST_CLASSES}>
                 {group.items.map((item) => (
                   <li key={item.id}>
-                    <NavEntry item={item} />
+                    <NavEntry item={item} onNavigate={() => setIsRevealed(false)} />
                   </li>
                 ))}
               </ul>
@@ -397,7 +403,6 @@ function PrimaryNavigation(): ReactElement {
  */
 export function AppShell(): ReactElement {
   useGlobalShortcuts();
-  const isLanding = useLocation().pathname === '/';
 
   const wallMode = useShellStore((state) => state.wallMode);
   const setSimulationOpen = useShellStore((state) => state.setSimulationOpen);
@@ -420,7 +425,7 @@ export function AppShell(): ReactElement {
         {APP_SHELL_TEXT.skipLink}
       </a>
 
-      <TopBar badge={badge} showFreshness={!isLanding} />
+      <TopBar badge={badge} />
 
       {/*
         The shell's one live region. An action that closes the panel it was pressed in — the simulation

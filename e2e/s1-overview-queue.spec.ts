@@ -49,6 +49,7 @@ import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 
 import { switchRole } from './helpers/role';
+import { openWorkspacePanel } from './helpers/workspace-panel';
 
 /* ---------------------------------------------------------------------------------------------
  * The fixed strings and the vocabularies this spec compares against
@@ -1124,6 +1125,7 @@ test('the overview shows its tiles, changed-since list, risk-by-plant table and 
    * the six sources' states and as-of instants are reported by the shell's freshness strip, which is
    * asserted beside the list.
    */
+  await openWorkspacePanel(page);
   await expect(
     page.getByRole('group', { name: 'Source freshness', exact: true }),
     'the six sources’ freshness is visible beside the overview’s figures',
@@ -1391,6 +1393,7 @@ test('the overview shows its tiles, changed-since list, risk-by-plant table and 
   await expect(bar, 'the revenue bar of the first plant is a control').toBeVisible();
 
   const barDialog = page.getByRole('dialog', { name: 'Evidence', exact: true });
+  await openWorkspacePanel(page);
   const plantControl = page
     .getByRole('group', { name: 'Scope filters', exact: true })
     .getByRole('combobox', { name: 'Plant' });

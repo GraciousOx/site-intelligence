@@ -68,7 +68,7 @@
  * hashes, and the shell renders only what a DOM provides.
  */
 
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Fragment, createElement } from 'react';
 import type { ReactNode } from 'react';
@@ -89,6 +89,7 @@ import type { NavItem } from './nav-items';
 import { AppProviders, useShellStore } from './providers';
 import { SCOPE_FILTERS_TEXT } from './scope-filters';
 import { SIMULATION_CONTROLS_TEXT } from './simulation-controls';
+import { TOP_BAR_TEXT } from './top-bar';
 
 /* ---------------------------------------------------------------------------------------------
  * The service boundary, replaced — rule P-2
@@ -510,10 +511,11 @@ describe('AppShell — the navigation disclosure below md (rule B-3)', () => {
  * ------------------------------------------------------------------------------------------- */
 
 describe('AppShell — the top bar (AAP §0.12.1, rule P-3)', () => {
-  it('keeps the specification order: wordmark, badge, theme switch, density switch, role switcher', () => {
+  it('keeps the wordmark, theme switch and badge ahead of the expanded workspace controls', () => {
     renderShell('/evidence');
 
     const bar = banner();
+    fireEvent.click(within(bar).getByRole('button', { name: TOP_BAR_TEXT.panel }));
     const wordmark = within(bar).getByText(/^site intelligence$/i);
     const themeSwitch = within(bar).getByRole('button', { name: /switch colour theme/i });
     const densitySwitch = within(bar).getByRole('button', { name: /switch row density/i });
@@ -522,7 +524,7 @@ describe('AppShell — the top bar (AAP §0.12.1, rule P-3)', () => {
     /* DOM order is tab order, so asserting it once is what stops the bar's sequence drifting
        silently while every control still renders. */
     expect(precedes(wordmark, theBadgeLabel())).toBe(true);
-    expect(precedes(theBadgeLabel(), themeSwitch)).toBe(true);
+    expect(precedes(themeSwitch, theBadgeLabel())).toBe(true);
     expect(precedes(themeSwitch, densitySwitch)).toBe(true);
     expect(precedes(densitySwitch, roleSwitcher)).toBe(true);
   });
@@ -530,7 +532,8 @@ describe('AppShell — the top bar (AAP §0.12.1, rule P-3)', () => {
   it('states that the role switcher is a demonstration and not production authorisation', () => {
     renderShell('/evidence');
 
-    /* Visible body text, not a hint or a title: rule P-3 wants the reader to meet it unasked. */
+    fireEvent.click(within(banner()).getByRole('button', { name: TOP_BAR_TEXT.panel }));
+    /* The role explanation is visible with the control. */
     expect(within(banner()).getByText(/not production authorisation/i)).toBeVisible();
   });
 });
@@ -539,19 +542,17 @@ describe('AppShell — the top bar (AAP §0.12.1, rule P-3)', () => {
  * The bar's stable boxes
  * ------------------------------------------------------------------------------------------- */
 
-describe('AppShell — the top bar reserves the box each reading group settles into', () => {
-  it('gives the freshness group its own line and a height floor, and wraps the scope notice inside its cap', () => {
+describe('AppShell — the workspace panel', () => {
+  it('keeps the source and scope groups together with the scope notice inside its cap', () => {
     renderShell('/exceptions');
 
-    const freshness = within(banner()).getByRole('group', { name: FRESHNESS_STRIP_TEXT.group });
-    const scope = within(banner()).getByRole('group', { name: SCOPE_FILTERS_TEXT.group });
+    const trigger = within(banner()).getByRole('button', { name: TOP_BAR_TEXT.panel });
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(trigger);
 
-    /* The freshness group takes a line of the bar's wrapping row and holds the height its six pills
-       settle into — 64 px from `lg` up, the three-row block's 100 px between `md` and `lg`, and 64 px
-       below `md` where the pills sit behind the disclosure. A group that instead grew from one notice
-       line to the pills' block re-broke every sibling's line and moved the navigation and the route's
-       content down the page, which is the shift the desktop audit measured. */
-    expect(freshness).toHaveClass('basis-full', 'min-h-16', 'md:min-h-25', 'lg:min-h-16');
+    const panel = within(banner()).getByRole('region', { name: TOP_BAR_TEXT.panel });
+    expect(within(panel).getByRole('group', { name: FRESHNESS_STRIP_TEXT.group })).toBeVisible();
+    const scope = within(panel).getByRole('group', { name: SCOPE_FILTERS_TEXT.group });
 
     /* The scope group is a column whose height is the fields row plus the sentence's line, reserved
        before the read says whether there is a sentence to paint. */

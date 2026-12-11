@@ -55,6 +55,7 @@
  * `network-origin` and `planner-journey` (§9 of `platform-specification.md`).
  */
 import type { Locator, Page } from '@playwright/test';
+import { openWorkspacePanel } from './workspace-panel';
 
 import type { Role, UserId } from '../../src/types';
 
@@ -417,6 +418,7 @@ async function describeSwitcherCandidates(page: Page): Promise<string> {
  *   one does.
  */
 async function resolveSwitcher(page: Page, caller: string): Promise<Locator> {
+  await openWorkspacePanel(page);
   await waitForFirstCombobox(page, caller);
 
   const inBanner = await switcherIn({

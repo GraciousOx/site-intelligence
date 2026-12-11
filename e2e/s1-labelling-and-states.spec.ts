@@ -58,6 +58,7 @@ import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 
 import { setDensity } from './helpers/density';
+import { openWorkspacePanel } from './helpers/workspace-panel';
 import { switchRole } from './helpers/role';
 import { setTheme } from './helpers/theme';
 import { resetDemoData, triggerSimulationState } from './helpers/simulation-controls';
@@ -1205,6 +1206,8 @@ test('the role switcher states what it is and that its checks are not production
   page,
 }) => {
   await enterDemonstration(page);
+
+  await openWorkspacePanel(page);
 
   for (const theme of ['command', 'paper'] as const) {
     await setTheme(page, theme);
