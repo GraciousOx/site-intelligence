@@ -44,12 +44,12 @@ export interface PageHeaderProps {
  */
 export function PageHeader({ title, description, eyebrow, actions }: PageHeaderProps) {
   return (
-    <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pb-6">
-      <div className="flex min-w-0 flex-col gap-2">
+    <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 pb-4">
+      <div className="flex min-w-0 flex-col gap-1">
         {eyebrow ? (
           <div className="flex flex-wrap items-center gap-2 text-13 text-text-caption">{eyebrow}</div>
         ) : null}
-        <h1 className="text-28 font-medium break-words text-text-primary">{title}</h1>
+        <h1 className="font-[Georgia,serif] text-28 font-normal tracking-tight break-words text-text-primary">{title}</h1>
         {description ? (
           <p className="text-14 break-words text-text-secondary">{description}</p>
         ) : null}

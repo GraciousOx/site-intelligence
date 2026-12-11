@@ -482,6 +482,56 @@ async function mapGeometry(page: Page): Promise<string> {
  * T-19 — one selection, two lenses
  * ------------------------------------------------------------------------------------------- */
 
+test('the workspace panel leaves the canvas open by default and the wordmark returns home', async ({ page }) => {
+  await page.goto('/canvas');
+  const disclosure = page.getByRole('button', { name: 'Filters & status', exact: true });
+  const panel = page.getByRole('region', { name: 'Filters & status', exact: true });
+
+  await expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+  await expect(panel).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Map canvas' })).toBeVisible();
+
+  await disclosure.press('Enter');
+  await expect(disclosure).toHaveAttribute('aria-expanded', 'true');
+  await expect(panel.getByRole('group', { name: 'Scope filters' })).toBeVisible();
+  await expect(panel.getByRole('group', { name: 'Source freshness' })).toBeVisible();
+
+  await page.getByRole('link', { name: 'Site Intelligence', exact: true }).click();
+  await expect(page).toHaveURL((url) => url.pathname === '/');
+  await expect(page.getByRole('figure', { name: 'System ontology map' })).toBeVisible();
+  await expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('the landing ontology moves together and supports theme and motion controls', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+
+  const network = page.getByRole('figure', { name: 'System ontology map' });
+  await expect(network.getByRole('button', { name: 'ERP', exact: true })).toBeVisible();
+  await expect(network.locator('.source-landing-node')).toHaveCount(6);
+  const firstEdge = network.locator('line').first();
+  const startingPoint = await firstEdge.getAttribute('x1');
+  await expect.poll(() => firstEdge.getAttribute('x1')).not.toBe(startingPoint);
+
+  await network.getByRole('button', { name: 'Pause motion' }).click();
+  const pausedPoint = await firstEdge.getAttribute('x1');
+  await expect.poll(() => firstEdge.getAttribute('x1')).toBe(pausedPoint);
+  await network.getByRole('button', { name: 'Transport', exact: true }).click();
+  await expect(network.getByRole('button', { name: 'Transport', exact: true })).toHaveAttribute('aria-pressed', 'true');
+
+  const root = page.locator('html');
+  const current = await root.getAttribute('data-theme');
+  await page.getByRole('button', { name: current === 'paper' ? 'Dark mode' : 'Light mode', exact: true }).click();
+  await expect(root).toHaveAttribute('data-theme', current === 'paper' ? 'command' : 'paper');
+  await page.reload();
+  await expect(root).toHaveAttribute('data-theme', current === 'paper' ? 'command' : 'paper');
+  const workspace = page.getByRole('link', { name: 'Open workspace', exact: true });
+  await expect(workspace).toBeVisible();
+  const workspacePath = await workspace.getAttribute('href');
+  await workspace.click();
+  await expect(page).toHaveURL((url) => url.pathname === workspacePath);
+});
+
 test('T-19 a node selected in one lens is the selection the other lens carries', async ({ page }) => {
   test.setTimeout(120_000);
 
@@ -865,6 +915,27 @@ test('the dock projects the exception every selected plant answers, wherever it 
  * The map lens's view: three zoom levels, five presets, and the table view of both lenses
  * ------------------------------------------------------------------------------------------- */
 
+test('site cards show more of the network as the map zooms in', async ({ page }) => {
+  test.setTimeout(120_000);
+
+  await landAs(page, CANVAS_PERSONA, /\/canvas$/);
+  const cards = page.getByRole('group', { name: 'Site cards' });
+  const zoom = page.getByRole('group', { name: ZOOM_GROUP });
+  await expect(cards.getByRole('button').nth(1)).toBeVisible({ timeout: 30_000 });
+  await expect(cards.getByText(/connected lanes?/)).toHaveCount(0);
+
+  await zoom.getByRole('button', { name: ZOOM_IN, exact: true }).click();
+  await expect(cards.getByText(/connected lanes?/).first()).toBeVisible();
+  await expect(cards.getByText(/evidence pins/i)).toHaveCount(0);
+
+  await zoom.getByRole('button', { name: ZOOM_IN, exact: true }).click();
+  await expect(cards.getByText(/evidence pins/i).first()).toBeVisible();
+
+  await page.getByRole('button', { name: 'Reset view', exact: true }).click();
+  await expect(cards.getByRole('button').nth(1)).toBeVisible();
+  await expect(cards.getByText(/connected lanes?/)).toHaveCount(0);
+});
+
 test('the map lens offers three zoom levels and five view presets over one drawing', async ({
   page,
 }) => {
@@ -960,7 +1031,10 @@ test('the map lens offers three zoom levels and five view presets over one drawi
      client's own network first, then the marks the atlas paints over them, every row labelled with the
      family its figures belong to (success criterion 9, rule P-5). */
   const mapFrame = frameOf(page, MAP_REGION);
-  const drawnOnMap = await mapDrawing(page).getByRole('button').count();
+  const drawnOnMap = await mapDrawing(page)
+    .getByRole('group', { name: 'Network nodes' })
+    .getByRole('button')
+    .count();
 
   await mapFrame.getByRole('button', { name: VIEW_AS_TABLE }).click();
   const mapTable = mapFrame.getByRole('table');

@@ -155,12 +155,6 @@ const SCREEN_TEXT = {
   /** The screen's title, in the one `<h1>` it renders. */
   title: 'Approvals',
 
-  /** What the inbox holds, under the title. */
-  description: 'Every plan put to an approver, with the cost it adds and the revenue it protects.',
-
-  /** Introduces the scope the inbox is filtered to, so a filtered list says what it is filtered to. */
-  scopeLabel: 'Scope',
-
   /** The plant selection that means "all plants" — the empty selection of AAP 0.12.2. */
   allPlants: 'All plants',
 
@@ -290,7 +284,7 @@ function describeScope(scope: Scope): string {
   const products =
     scope.products.length === 0 ? SCREEN_TEXT.allProducts : scope.products.join(', ');
 
-  return `${SCREEN_TEXT.description} ${SCREEN_TEXT.scopeLabel}: ${plants}${SCREEN_TEXT.scopeSeparator}${products}.`;
+  return `${plants}${SCREEN_TEXT.scopeSeparator}${products}`;
 }
 
 /**

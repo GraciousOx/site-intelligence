@@ -58,6 +58,7 @@ import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 
 import { setDensity } from './helpers/density';
+import { openWorkspacePanel } from './helpers/workspace-panel';
 import { switchRole } from './helpers/role';
 import { setTheme } from './helpers/theme';
 import { resetDemoData, triggerSimulationState } from './helpers/simulation-controls';
@@ -343,7 +344,7 @@ const STAGE_NOTICE_PATHS: readonly string[] = [
  * was on every route this build declares" — a route added without the badge changes the count and
  * fails.
  */
-const EXPECTED_ROUTE_COUNT = 20;
+const EXPECTED_ROUTE_COUNT = 21;
 
 /* ---------------------------------------------------------------------------------------------
  * Locators and assertions shared by the tests — role and accessible name only (rule B-3)
@@ -454,29 +455,13 @@ async function recordRoute(page: Page, visited: Set<string>): Promise<string> {
   return pathname;
 }
 
-/**
- * Opens the application at its root, which the shell resolves to the acting persona's entry route, and
- * waits until the shell has rendered and that entry route has been reached.
- *
- * The wait is for the badge rather than for the `main` landmark, because the service provider's startup
- * skeleton renders a `main` of its own while the in-browser adapter hashes the seeded audit trail: the
- * landmark is therefore already there before the shell, and every control this suite drives — the badge,
- * the navigation, the role switcher — arrives with the shell.
- *
- * @param page The Playwright page showing the application.
- */
-async function enterDemonstration(page: Page): Promise<void> {
+/** Enters the active persona’s workspace through the ontology landing page. */
+async function enterDemonstration(page: Page, visited?: Set<string>): Promise<void> {
   await page.goto('/');
-  await expect(
-    simulatorBadge(page),
-    'The shell never rendered the badge that opens the simulation popover.',
-  ).toBeVisible();
-  /* The root address is answered by the shell's own redirect, and the screen it redirects to arrives as
-     its own module, so the shell paints while the address is still `/`. Waiting for the entry route is
-     what makes the screen a reader lands on the first route this suite reads: without it a sweep that
-     recorded the address right here would count the redirect itself as a route of the application. The
-     predicate is the whole wait — any path but the root is the redirect having committed. */
+  if (visited) await recordRoute(page, visited);
+  await page.getByRole('link', { name: 'Open workspace', exact: true }).press('Enter');
   await page.waitForURL((url) => url.pathname !== '/');
+  await expect(simulatorBadge(page)).toBeVisible();
 }
 
 /**
@@ -735,7 +720,7 @@ async function expectRowFollowsDensity(
 test('T-15 the Simulated data badge labels every route the shell renders', async ({ page }) => {
   const visited = new Set<string>();
 
-  await enterDemonstration(page);
+  await enterDemonstration(page, visited);
   await recordRoute(page, visited);
 
   /* The badge is the popover's only opener, so activating it is what proves the badge is the control
@@ -853,7 +838,7 @@ test('T-15 the Simulated data badge labels every route the shell renders', async
 
   expect(
     visited.size,
-    `The sweep covered ${visited.size} distinct routes and this build declares ${EXPECTED_ROUTE_COUNT}: eight navigation entries, four parameterised screens, seven stage-notice paths and the not-found route. A route added without the badge, or one that stopped being reachable, changes this count.`,
+    `The sweep covered ${visited.size} distinct routes and this build declares ${EXPECTED_ROUTE_COUNT}: the landing page, eight navigation entries, four parameterised screens, seven stage-notice paths and the not-found route. A route added without the badge, or one that stopped being reachable, changes this count.`,
   ).toBe(EXPECTED_ROUTE_COUNT);
 });
 
@@ -1221,6 +1206,8 @@ test('the role switcher states what it is and that its checks are not production
   page,
 }) => {
   await enterDemonstration(page);
+
+  await openWorkspacePanel(page);
 
   for (const theme of ['command', 'paper'] as const) {
     await setTheme(page, theme);

@@ -211,9 +211,7 @@ export const POLICY_DETAIL_SCREEN_TEXT = {
    * the screen holds, and nothing about where configuration is held or what has been verified
    * (rules P-4 and P-6).
    */
-  description:
-    'One policy as the workspace holds it: whether the policy engine evaluates it, the decisions the ' +
-    'engine recorded against it, and the time-boxed exception requests recorded against it.',
+  description: 'Review policy status, decisions and exceptions.',
 
   /** The grant action's label, which AAP 0.12.4 fixes for SCR-07. */
   grantAction: 'Grant time-boxed exception',

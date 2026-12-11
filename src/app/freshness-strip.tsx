@@ -272,8 +272,7 @@ function useNarrowPresentation(): boolean {
 /**
  * Renders the six sources' freshness for the shell's top bar.
  *
- * Takes no props: the strip reads the catalogue itself through the port, so a caller cannot hand it
- * records from a second source and cannot narrow it to a subset of the six.
+ * The strip reads the six sources through the service. In a panel it shows them directly at every width.
  *
  * The root is a `<div>` carrying `role="group"` and an accessible name, so the six pills are
  * announced as one named region rather than as six floating labels. `aria-busy` follows the read, so
@@ -285,7 +284,7 @@ function useNarrowPresentation(): boolean {
  *
  * @returns The group holding the pills, the trigger that reveals them, or the notice standing in.
  */
-export function FreshnessStrip(): ReactElement {
+export function FreshnessStrip({ inline = false }: { readonly inline?: boolean } = {}): ReactElement {
   const service = useService();
   const isNarrow = useNarrowPresentation();
 
@@ -315,9 +314,9 @@ export function FreshnessStrip(): ReactElement {
       role="group"
       aria-label={FRESHNESS_STRIP_TEXT.group}
       aria-busy={isReading}
-      className={STRIP_CLASSES}
+      className={inline ? 'flex min-w-0 flex-wrap items-center gap-2' : STRIP_CLASSES}
     >
-      {isNarrow && reading.kind === 'pills' ? (
+      {!inline && isNarrow && reading.kind === 'pills' ? (
         <>
           <button
             type="button"

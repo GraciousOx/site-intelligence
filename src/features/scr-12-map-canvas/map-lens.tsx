@@ -136,8 +136,7 @@ export const MAP_LENS_TEXT = {
    * screen that supplied the atlas payload: the client's own network and the marks the atlas draws
    * over it.
    */
-  description:
-    'The client network on the bundled world boundaries, with each node’s evidence pins, the lanes joining the nodes, and every mark the atlas draws over it.',
+  description: 'Explore sites, lanes and evidence.',
   /** The table view's accessible name: its `<caption>`, and the name no table may go without. */
   tableCaption:
     'Map canvas marks, with family, network, connected nodes, evidence pins and provenance',

@@ -203,16 +203,11 @@ const EXPORT_PERMISSIONS: readonly Permission[] = ['sovereignty.read', 'audit.re
  * says what a region holds rather than what a deployment would do.
  */
 export const SOVEREIGNTY_SCREEN_TEXT = {
-  /** The eyebrow above the title: the product name rule P-7 fixes. */
-  eyebrow: 'Site Intelligence',
-
   /** The screen's title, in the one level-one heading it renders. */
   title: 'Sovereignty and policies',
 
   /** What the page holds, in the reader's terms. */
-  description:
-    'The configuration this deployment declares, the outbound endpoints it declares blocked, and the ' +
-    'policies the engine evaluates beside the ones the deployment only declares.',
+  description: 'Review declared settings, outbound endpoints and policy decisions.',
 
   /** The grant action's label, which AAP 0.12.4 fixes for SCR-07. */
   grantAction: 'Grant time-boxed exception',
@@ -1232,7 +1227,6 @@ export function SovereigntyScreen(_props: SovereigntyScreenProps): ReactElement 
         so a disabled control cannot be constructed without the sentence that explains why (rule P-8).
       */}
       <PageHeader
-        eyebrow={SOVEREIGNTY_SCREEN_TEXT.eyebrow}
         title={SOVEREIGNTY_SCREEN_TEXT.title}
         description={SOVEREIGNTY_SCREEN_TEXT.description}
         actions={

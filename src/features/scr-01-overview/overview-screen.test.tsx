@@ -122,7 +122,6 @@ const UI = {
   title: 'Overview',
 
   /** The eyebrow above the title. */
-  eyebrow: 'Site Intelligence',
 
   /** The one action this screen exists to take. */
   primaryAction: 'Review critical exceptions',
@@ -652,7 +651,6 @@ describe('OverviewScreen', () => {
     renderScreen();
 
     expect(await screen.findByRole('heading', { level: 1, name: UI.title })).toBeVisible();
-    expect(screen.getByText(UI.eyebrow)).toBeVisible();
 
     for (const tile of TILE_CASES) {
       expect(await settledTile(tile.caption)).toBeVisible();

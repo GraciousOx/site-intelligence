@@ -1,0 +1,90 @@
+.canvas-workspace {
+  color: var(--palette-text-primary);
+  background: var(--palette-ground);
+  border: 1px solid var(--palette-hairline);
+  border-radius: 12px;
+  padding: clamp(12px, 2vw, 26px);
+}
+
+.canvas-workspace .network-canvas-surface {
+  aspect-ratio: 960 / 520;
+  background-image: radial-gradient(var(--palette-hairline) 0.75px, transparent 0.75px);
+  background-size: 10px 10px;
+}
+
+.canvas-workspace .network-canvas [role='group'] > button[aria-pressed='true'] {
+  background: var(--palette-action-primary-bg);
+  color: var(--palette-action-primary-fg);
+  border-color: var(--palette-action-primary-bg);
+}
+
+.network-canvas-land-dot {
+  fill: var(--palette-accent);
+  opacity: 0.32;
+}
+
+.network-canvas-card-link {
+  fill: none;
+  stroke: var(--palette-control-boundary);
+  stroke-width: 1;
+}
+
+.network-canvas-card[data-selected='true'] .network-canvas-card-link {
+  stroke: var(--palette-accent);
+  stroke-width: 2;
+}
+
+.network-canvas-site-card {
+  display: grid;
+  align-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 1px;
+  padding: 5px 9px;
+  border: 1px solid var(--palette-control-boundary);
+  border-radius: 7px;
+  background: var(--palette-surface-2);
+  color: var(--palette-text-primary);
+  cursor: pointer;
+  text-align: left;
+}
+
+.network-canvas-site-card:hover,
+.network-canvas-site-card:focus-visible {
+  border-color: var(--palette-accent);
+  box-shadow: inset 0 0 0 1px var(--palette-accent);
+}
+
+.network-canvas-site-card[aria-pressed='true'] {
+  color: var(--palette-action-primary-fg);
+  background: var(--palette-action-primary-bg);
+  border-color: var(--palette-action-primary-bg);
+}
+
+.network-canvas-site-card strong,
+.network-canvas-card-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.network-canvas-site-card strong {
+  font: 500 16px/1.2 Georgia, serif;
+}
+
+.network-canvas-card-kind {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.network-canvas-card-detail {
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+
+.network-canvas-site-card[aria-pressed='true']:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--palette-action-primary-fg);
+}

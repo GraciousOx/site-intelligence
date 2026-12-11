@@ -170,14 +170,14 @@ function dayOfLocationState(state: unknown): IsoDate | undefined {
  * ------------------------------------------------------------------------------------------- */
 
 /**
- * Where the root path sends the session, and the only route that reads the persona rather than a screen.
+ * Where the workspace entry sends the session.
  *
  * The persona comes from `useActiveRole()` — the shell's own selection once a role switch made one, the
  * persona the adapter reported otherwise — and not from the store's selection alone, because that
  * selection is seeded in an effect and is therefore still `null` while this element first renders, which
- * would send every persona to the defensive default for the application's root address. `useActiveRole()`
+ * would send every persona to the defensive default for the workspace entry address. `useActiveRole()`
  * answers the persona in force in the same render and re-evaluates when the role switcher changes it, so
- * `/` resolves again after a switch (AAP 0.12.4); the switcher also navigates to the new entry route
+ * `/workspace` resolves again after a switch (AAP 0.12.4); the switcher also navigates to the new entry route
  * itself, so a switch does not depend on this element being on screen.
  */
 function EntryRedirect(): ReactElement {
@@ -503,7 +503,15 @@ function stageNoticeRoutes(): RouteObject[] {
  * stage notices where the navigation table introduces them.
  */
 export const appRoutes: RouteObject[] = [
-  { index: true, element: <EntryRedirect /> },
+  {
+    index: true,
+    hydrateFallbackElement: CHUNK_LOADING_REGION,
+    lazy: async () => {
+      const { SourceLanding } = await import('./source-landing');
+      return { Component: SourceLanding };
+    },
+  },
+  { path: 'workspace', element: <EntryRedirect /> },
   lazyRoute('overview', async () => {
     const { OverviewScreen } = await import('../features/scr-01-overview/overview-screen');
 

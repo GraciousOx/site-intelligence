@@ -136,8 +136,7 @@ export const EXCEPTION_QUEUE_TEXT = {
   title: 'Exception queue',
 
   /** The supporting line under the heading: what the queue holds and how it is ordered. */
-  description:
-    'Every exception your role can see, ordered by severity and then by days to impact until you sort a column.',
+  description: 'Sorted by severity, then by days to impact.',
 
   /** The caption of the group holding the filter sets kept for this session. */
   savedViewsGroup: 'Saved views',

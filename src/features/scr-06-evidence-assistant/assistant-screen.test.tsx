@@ -24,7 +24,7 @@
  * field keeps the focus the reader is typing with, and the block card hands its own focus to that
  * region again when its switch re-asks; the model selector carries an `id` and a `name`
  * beside the legend that names it; all seven screen states render; the route mounts the product
- * eyebrow, one level-one heading and the screen's single primary action; and both themes render the
+ * one level-one heading and the screen's single primary action; and both themes render the
  * same content from role tokens.
  * The browser halves of `T-10` and `T-11` are `e2e/s1-assistant.spec.ts`, and axe is `T-16` in
  * `e2e/s1-keyboard-and-axe.spec.ts`: `@axe-core/playwright` is browser-only and the project declares
@@ -234,15 +234,6 @@ const CALC_LABEL: SimLabel = SIM_LABELS[1];
  */
 const SCREEN_TITLE = 'Evidence assistant';
 
-/**
- * The product eyebrow above the title, the string every sibling route renders in the same slot.
- *
- * Typed rather than imported for the same reason as `SCREEN_TITLE`: `./assistant-screen` exports the
- * component and its props and keeps its text object private, and this work does not widen that
- * surface. Rule P-7 fixes the product's name, so the string is the specification's own vocabulary and
- * no record value, figure, amount or contracts §1 identifier is stated by typing it.
- */
-const SCREEN_EYEBROW = 'Site Intelligence';
 
 /** Both themes of specification §4.1, as the `data-theme` values the token layer keys on. */
 const THEMES: readonly ThemeName[] = ['command', 'paper'];
@@ -1214,13 +1205,6 @@ describe('AssistantScreen', () => {
     if (header === null) {
       throw new Error('The page heading is not inside the screen header');
     }
-
-    /* The header carries the product eyebrow as every sibling route's header does (rule P-7), and it
-       comes before the title so the slot reads in that same order. */
-    const eyebrow = within(header).getByText(SCREEN_EYEBROW);
-
-    expect(eyebrow).toBeVisible();
-    expect(eyebrow.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(0);
 
     /* The screen's one action is the composer's submit, which belongs to the panel because it acts on
        the question in the field. A header action would be a second focus stop whose effect is not

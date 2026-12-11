@@ -131,6 +131,8 @@
  * identifier, arithmetic or format), P-7 (the `Map canvas` name, and every place and party name
  * from the payload), and P-8 (every control acts or does not render).
  */
+import './canvas-workspace.css';
+
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { useCallback, useMemo, useState } from 'react';
 import type { ReactElement, ReactNode } from 'react';
@@ -197,15 +199,11 @@ import { MapLens } from './map-lens';
  * `SIM_LABELS`.
  */
 export const MAP_CANVAS_SCREEN_TEXT = {
-  /** The eyebrow above the title: the product name rule P-7 fixes. */
-  eyebrow: 'Site Intelligence',
-
   /** The screen's title, in the one level-one heading it renders (conflict K1 names the workspace). */
   title: 'Map canvas',
 
   /** The one-line account of what the two lenses and the dock below have in common. */
-  description:
-    'The client network on one surface: both lenses share one selection, the stack holds what needs a response, and the dock reads the exception that selection reaches.',
+  description: 'Explore sites, routes and disruptions.',
 
   /** The one action this screen exists to take, once a selection resolves to an exception. */
   primaryAction: 'Investigate selected exception',
@@ -612,7 +610,7 @@ function ribbonPresentation(scope: Scope): CanvasRibbonProps['presentation'] {
  * ------------------------------------------------------------------------------------------- */
 
 /** The page frame: one column, separated by the 6-step of the spacing scale. */
-const SCREEN_CLASSES = 'flex min-w-0 flex-col gap-6';
+const SCREEN_CLASSES = 'canvas-workspace flex min-w-0 flex-col gap-6';
 
 /** The toolbar: the lens switch on one side, the wall-mode control on the other. */
 const TOOLBAR_CLASSES = 'flex min-w-0 flex-wrap items-center justify-between gap-3';
@@ -639,13 +637,13 @@ const CANVAS_ROW_CLASSES = 'flex min-w-0 flex-col items-stretch gap-4 xl:flex-ro
  * pixel width so the lens keeps it at every viewport above the breakpoint. In wall mode the region
  * takes the whole row, because the mode exists to give the drawing the display.
  */
-const CANVAS_REGION_CLASSES = 'min-w-0 xl:basis-[65%]';
+const CANVAS_REGION_CLASSES = 'min-w-0 flex-1';
 
 /** The canvas region in wall mode: the whole row. */
 const CANVAS_REGION_WALL_CLASSES = 'min-w-0 xl:basis-full';
 
 /** The stack beside the canvas: the rest of the row. */
-const STACK_REGION_CLASSES = 'min-w-0 xl:basis-[35%]';
+const STACK_REGION_CLASSES = 'min-w-0 xl:w-[25%] xl:min-w-64';
 
 /** The dock's slot: full width under the row, whatever the row did. */
 const DOCK_CLASSES = 'flex min-w-0 flex-col';
@@ -1462,7 +1460,6 @@ export function MapCanvasScreen(props: MapCanvasScreenProps): ReactElement {
     <div className={SCREEN_CLASSES}>
       <PageHeader
         title={MAP_CANVAS_SCREEN_TEXT.title}
-        eyebrow={MAP_CANVAS_SCREEN_TEXT.eyebrow}
         description={MAP_CANVAS_SCREEN_TEXT.description}
         actions={headerActions}
       />
@@ -1519,6 +1516,18 @@ export function MapCanvasScreen(props: MapCanvasScreenProps): ReactElement {
             </div>
 
             <div className={CANVAS_ROW_CLASSES}>
+              {wallMode ? null : (
+                <aside
+                  aria-label={MAP_CANVAS_SCREEN_TEXT.stackRegionLabel}
+                  className={STACK_REGION_CLASSES}
+                >
+                  <CanvasRightStack
+                    urgentExceptions={urgentRows}
+                    productHealth={productHealth}
+                    onSelectException={investigate}
+                  />
+                </aside>
+              )}
               <section
                 aria-label={MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel}
                 className={wallMode ? CANVAS_REGION_WALL_CLASSES : CANVAS_REGION_CLASSES}
@@ -1555,18 +1564,7 @@ export function MapCanvasScreen(props: MapCanvasScreenProps): ReactElement {
                 )}
               </section>
 
-              {wallMode ? null : (
-                <aside
-                  aria-label={MAP_CANVAS_SCREEN_TEXT.stackRegionLabel}
-                  className={STACK_REGION_CLASSES}
-                >
-                  <CanvasRightStack
-                    urgentExceptions={urgentRows}
-                    productHealth={productHealth}
-                    onSelectException={investigate}
-                  />
-                </aside>
-              )}
+
             </div>
 
             {plantReadPending ? (

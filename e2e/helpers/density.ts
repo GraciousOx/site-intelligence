@@ -25,6 +25,7 @@
  * prove the height follows the attribute. Nothing else imports this module.
  */
 import type { Locator, Page } from '@playwright/test';
+import { openWorkspacePanel } from './workspace-panel';
 
 import type { Density } from '../../src/types';
 
@@ -172,6 +173,8 @@ export async function setDensity(page: Page, density: Density): Promise<void> {
   if ((await currentDensity(page)) === density) {
     return;
   }
+
+  await openWorkspacePanel(page);
 
   /*
    * The shell waits for the mock backend's bootstrap before it renders, so the switch can be absent

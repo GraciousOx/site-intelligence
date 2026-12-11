@@ -149,8 +149,7 @@ export const APPROVAL_DETAIL_TEXT = {
   title: 'Approval',
 
   /** What the detail holds, under the title. */
-  description:
-    'The plan put to an approver, the cost it adds against the revenue it protects, and the decision taken on it.',
+  description: 'Review the plan, its cost and the decision.',
 
   /** The way back to the inbox, which is the route this screen is opened from. */
   backToInbox: 'Back to approvals',

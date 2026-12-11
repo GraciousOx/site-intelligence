@@ -74,9 +74,6 @@ import { AssistantPanel } from './assistant-panel';
  * and rule P-6 leaves every such claim to the records.
  */
 const SCREEN_TEXT = {
-  /** The eyebrow above the title: the product name rule P-7 fixes. */
-  eyebrow: 'Site Intelligence',
-
   /** The screen's title, in the one level-one heading it renders through `PageHeader`. */
   title: 'Evidence assistant',
 } as const;
@@ -150,7 +147,7 @@ export function AssistantScreen({
     <div className={SCREEN_CLASSES}>
       {/* The product eyebrow and the title, and no `actions` slot: the composer's submit is the
           screen's one action and belongs to the panel (rule P-8). */}
-      <PageHeader title={SCREEN_TEXT.title} eyebrow={SCREEN_TEXT.eyebrow} />
+      <PageHeader title={SCREEN_TEXT.title} />
 
       <AssistantPanel variant="page" scope={scope} initialQuestionId={initialQuestionId} />
     </div>

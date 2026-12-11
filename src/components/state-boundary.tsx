@@ -165,7 +165,7 @@ export const STATE_BOUNDARY_TEXT = {
   staleHeadline: 'This view is not current',
 
   /** The detail of that notice, saying only which facts went unnamed (rules P-6, P-4). */
-  staleDetail: 'The source behind it was not named, so its as-of time is not shown.',
+  staleDetail: 'Source and update time unavailable.',
 
   /** The partial notice's headline; the caller's `partialMessage` says which inputs are missing. */
   partialHeadline: 'Some inputs are missing',
@@ -177,8 +177,7 @@ export const STATE_BOUNDARY_TEXT = {
    * The offline notice's detail. It says what the state means for the reader and nothing about why
    * the sources are unreachable, because the demonstration models no connector and knows no reason.
    */
-  offlineDetail:
-    'The sources behind this view did not answer, so nothing is shown rather than a figure the records cannot support.',
+  offlineDetail: 'Refresh to try again.',
 
   /** The headline of the denial shown when no permission record was supplied. */
   forbiddenHeadline: 'Not permitted',
@@ -190,7 +189,7 @@ export const STATE_BOUNDARY_TEXT = {
   conflictHeadline: 'This record changed while you were reading it',
 
   /** The conflict notice's detail when the caller supplied no message of its own. */
-  conflictDetail: 'Reload to read the record as it now stands.',
+  conflictDetail: 'Reload for the latest record.',
 
   /** The accessible name of the control that asks for the read again after a failure. */
   retryLabel: 'Try again',

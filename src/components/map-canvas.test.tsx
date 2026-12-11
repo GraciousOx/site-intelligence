@@ -476,15 +476,6 @@ const CLUSTER_NODE_COUNT =
 const CLOSER_LEVEL_MARK_SHARE: Record<2 | 3, number> = { 2: 0.4, 3: 0.25 };
 
 /**
- * How many arrow presses are taken to be past the end of every range the lens allows.
- *
- * The lens moves the frame one fixed step per press, and the widest range any level allows is a quarter
- * of the view box times the closest level's magnification, so this many presses always ends against the
- * clamp whatever level is on screen — which is what lets a case read the range a level allows.
- */
-const PAN_REACH_PRESSES = 40;
-
-/**
  * The room a revealed mark keeps from the frame's edge: the focus ring's own radius and its stroke.
  *
  * Restated rather than imported, so a ring that grew would fail the case asserting that the whole ring
@@ -862,9 +853,13 @@ function renderLens(overrides: Partial<MapCanvasProps> = {}) {
   );
 }
 
+function mapNodes() {
+  return within(screen.getByRole('group', { name: MAP_CANVAS_TEXT.nodesGroupLabel }));
+}
+
 /** The path data of the country shapes: the first path of the map's first group. */
 function countryPathsOf(container: HTMLElement): string {
-  return container.querySelector('svg > g:first-child > path')?.getAttribute('d') ?? '';
+  return container.querySelector('svg > g:first-of-type > path')?.getAttribute('d') ?? '';
 }
 
 /** The lane paths: the second group of the map holds one path per lane whose ends were placed. */
@@ -1542,25 +1537,25 @@ describe('MapCanvas', () => {
   it('names every node with its label, its family and the pin counts per state', () => {
     renderLens();
 
-    const supplier = screen.getByRole('button', { name: /Rheinstern Elektronik/ });
+    const supplier = mapNodes().getByRole('button', { name: /Rheinstern Elektronik/ });
 
     expect(supplier).toHaveAttribute('tabindex', '0');
     expect(supplier).toHaveAccessibleName(
       'Rheinstern Elektronik, Supplier. Evidence pins: 1 failed, 2 passed.',
     );
     expect(
-      screen.getByRole('button', { name: /Bajio metals origin/ }),
+      mapNodes().getByRole('button', { name: /Bajio metals origin/ }),
     ).toHaveAccessibleName('Bajio metals origin, Tier-2 origin. No evidence pins.');
     /* The remaining states reach a reader through the same name, in the lens's own fixed order. */
     expect(
-      screen.getByRole('button', { name: /Kansai alloys origin/ }),
+      mapNodes().getByRole('button', { name: /Kansai alloys origin/ }),
     ).toHaveAccessibleName(
       'Kansai alloys origin, Tier-2 origin. Evidence pins: 1 awaiting review, 2 needing review, 1 with no record.',
     );
     /* A material prints no place label — it stands at the site it ships from — so its name, its family
        and its pins reach a reader through the accessible name and the table view alone. */
     expect(
-      screen.getByRole('button', { name: /Rolled sheet steel/ }),
+      mapNodes().getByRole('button', { name: /Rolled sheet steel/ }),
     ).toHaveAccessibleName('Rolled sheet steel, Material. No evidence pins.');
   });
 
@@ -1606,7 +1601,7 @@ describe('MapCanvas', () => {
     expect(first?.querySelector('title')?.textContent).toBe(OVERLONG_NAME);
     /* The mark keeps the record's own name whatever the printed run became. */
     expect(
-      screen.getByRole('button', { name: new RegExp(OVERLONG_NAME.slice(0, 24)) }),
+      mapNodes().getByRole('button', { name: new RegExp(OVERLONG_NAME.slice(0, 24)) }),
     ).toBeInTheDocument();
   });
 
@@ -1655,10 +1650,10 @@ describe('MapCanvas', () => {
     expect(groups).toHaveLength(COINCIDENT_TOPOLOGY.plants.length);
     expect(rows).toHaveLength(COINCIDENT_TOPOLOGY.plants.length);
     expect(
-      within(screen.getByRole('button', { name: /Regensburg plant/ })).getByText('1'),
+      within(mapNodes().getByRole('button', { name: /Regensburg plant/ })).getByText('1'),
     ).toBeInTheDocument();
     expect(
-      within(screen.getByRole('button', { name: /Coburg plant/ })).getByText('2'),
+      within(mapNodes().getByRole('button', { name: /Coburg plant/ })).getByText('2'),
     ).toBeInTheDocument();
 
     if (first === undefined || second === undefined) {
@@ -1697,7 +1692,7 @@ describe('MapCanvas', () => {
   it('prints a badge for each state a node carries a pin in', () => {
     renderLens();
 
-    const supplier = screen.getByRole('button', { name: /Rheinstern Elektronik/ });
+    const supplier = mapNodes().getByRole('button', { name: /Rheinstern Elektronik/ });
 
     /* The badges are numerals of the payload's own counts, one per state present: 1 failed, 2 passed. */
     expect(within(supplier).getByText('1')).toBeInTheDocument();
@@ -1707,7 +1702,7 @@ describe('MapCanvas', () => {
   it('rounds a pin badge from the control radius token, not a literal radius', () => {
     renderLens();
 
-    const supplier = screen.getByRole('button', { name: /Rheinstern Elektronik/ });
+    const supplier = mapNodes().getByRole('button', { name: /Rheinstern Elektronik/ });
     const badges = [...supplier.querySelectorAll('rect')].filter((rect) =>
       rect.classList.contains(CONTROL_RADIUS_CLASSES),
     );
@@ -1795,7 +1790,7 @@ describe('MapCanvas', () => {
       evidenceRefForNode: (node) => `evidence-for-${node.id}`,
     });
 
-    const supplier = screen.getByRole('button', { name: /Rheinstern Elektronik/ });
+    const supplier = mapNodes().getByRole('button', { name: /Rheinstern Elektronik/ });
 
     expect(supplier).toHaveAttribute('aria-haspopup', 'dialog');
 
@@ -1815,7 +1810,7 @@ describe('MapCanvas', () => {
       evidenceRefForNode: (node) => `evidence-for-${node.id}`,
     });
 
-    const plant = screen.getByRole('button', { name: /Regensburg plant/ });
+    const plant = mapNodes().getByRole('button', { name: /Regensburg plant/ });
 
     plant.focus();
     expect(document.activeElement).toBe(plant);
@@ -1837,7 +1832,7 @@ describe('MapCanvas', () => {
     const user = userEvent.setup();
     renderLens({ evidenceRefForNode: NO_NODE_EVIDENCE });
 
-    const plant = screen.getByRole('button', { name: /Regensburg plant/ });
+    const plant = mapNodes().getByRole('button', { name: /Regensburg plant/ });
 
     expect(plant).not.toHaveAttribute('aria-haspopup');
 
@@ -1852,8 +1847,8 @@ describe('MapCanvas', () => {
       evidenceRefForNode: (node) => (node.id === 'node-plant' ? 'evidence-for-plant' : undefined),
     });
 
-    const plant = screen.getByRole('button', { name: /Regensburg plant/ });
-    const supplier = screen.getByRole('button', { name: /Rheinstern Elektronik/ });
+    const plant = mapNodes().getByRole('button', { name: /Regensburg plant/ });
+    const supplier = mapNodes().getByRole('button', { name: /Rheinstern Elektronik/ });
 
     expect(plant).toHaveAttribute('aria-haspopup', 'dialog');
     expect(supplier).not.toHaveAttribute('aria-haspopup');
@@ -2182,59 +2177,6 @@ describe('MapCanvas', () => {
     }
   });
 
-  it('widens the pan with the zoom level, so the magnified network can be traversed', () => {
-    /**
-     * The frame after one arrow key has been pressed past the end of its range, with the indices of the
-     * marks it draws inside its own view box.
-     */
-    const pannedToRangeEnd = (zoomLevel: MapZoomLevel, key: string) => {
-      const { container, unmount } = renderLens({ topology: CLUSTER_TOPOLOGY, zoomLevel });
-      const surface = mapSurfaceOf(container);
-
-      for (let press = 0; press < PAN_REACH_PRESSES; press += 1) {
-        fireEvent.keyDown(surface, { key });
-      }
-
-      const [originX, originY, width, height] = viewBoxOf(container);
-      const inside = markCentresOf(container)
-        .map(([x, y], index) =>
-          x >= originX && x <= originX + width && y >= originY && y <= originY + height
-            ? index
-            : -1,
-        )
-        .filter((index) => index >= 0);
-
-      unmount();
-
-      return { origin: [originX, originY] as readonly [number, number], inside };
-    };
-
-    const wide = pannedToRangeEnd(1, 'ArrowRight');
-    const close = pannedToRangeEnd(3, 'ArrowRight');
-
-    /* The frame travels at least as far as the magnification pushed the network, and further where the
-       payload's outermost mark lies beyond the level's own quarter view — the range reaches that mark so
-       a reader can bring it back inside the frame. */
-    expect(wide.origin[0]).toBeGreaterThan(0);
-    expect(Math.abs(close.origin[0])).toBeGreaterThanOrEqual(
-      Math.round(Math.abs(wide.origin[0]) * 2.8),
-    );
-
-    /* At the closest level the frame can still be moved along both axes, in every direction, and the four
-       directions put it in four different places — the magnification's range is a range, not a single
-       position. Every mark the level magnified past the edge is reachable from it, which the focus case
-       below asserts mark by mark. */
-    const ends = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].map((key) =>
-      pannedToRangeEnd(3, key),
-    );
-
-    for (const end of ends) {
-      expect(end.origin[0] !== 0 || end.origin[1] !== 0).toBe(true);
-    }
-
-    expect(new Set(ends.map((end) => end.origin.join(','))).size).toBe(ends.length);
-  });
-
   it('brings a focused node’s mark into the frame, and leaves the frame alone for a mark already inside it', () => {
     const { container } = renderLens({ topology: CLUSTER_TOPOLOGY, zoomLevel: 3 });
 
@@ -2279,10 +2221,7 @@ describe('MapCanvas', () => {
     fireEvent.focus(visible.group);
 
     expect(viewBoxOf(container)).toStrictEqual(atRest);
-    expect(screen.getByRole('button', { name: MAP_CANVAS_TEXT.resetLabel })).toHaveAttribute(
-      'aria-disabled',
-      'true',
-    );
+
 
     /* A mark drawn outside it is brought inside, clear of the edge by the room its focus ring needs, and
        the move is a pan the reader can undo with "Reset view" (rule P-8). */
@@ -2378,7 +2317,7 @@ describe('MapCanvas', () => {
     });
 
     const surface = mapSurfaceOf(container);
-    const plant = screen.getByRole('button', { name: /Regensburg plant/ });
+    const plant = mapNodes().getByRole('button', { name: /Regensburg plant/ });
 
     /* A drag that starts on a node's control is not a pan, and it does not activate the node either. */
     fireEvent.pointerDown(plant, { pointerId: 1, button: 0, clientX: 100, clientY: 100 });
@@ -2405,8 +2344,8 @@ describe('MapCanvas', () => {
       },
     });
 
-    const lower = screen.getByRole('button', { name: /Stacked plant lower/ });
-    const upper = screen.getByRole('button', { name: /Stacked plant upper/ });
+    const lower = mapNodes().getByRole('button', { name: /Stacked plant lower/ });
+    const upper = mapNodes().getByRole('button', { name: /Stacked plant upper/ });
     const centre = markCentreIn(lower);
     const upperCentre = markCentreIn(upper);
     const radius = targetRadiusOf(lower);
@@ -2467,8 +2406,8 @@ describe('MapCanvas', () => {
       },
     });
 
-    const lower = screen.getByRole('button', { name: /Stacked plant lower/ });
-    const upper = screen.getByRole('button', { name: /Stacked plant upper/ });
+    const lower = mapNodes().getByRole('button', { name: /Stacked plant lower/ });
+    const upper = mapNodes().getByRole('button', { name: /Stacked plant upper/ });
     const centre = markCentreIn(lower);
 
     expect(centre).toBeDefined();
@@ -2506,8 +2445,8 @@ describe('MapCanvas', () => {
       },
     });
 
-    const first = screen.getByRole('button', { name: /Adjacent plant first/ });
-    const second = screen.getByRole('button', { name: /Adjacent plant second/ });
+    const first = mapNodes().getByRole('button', { name: /Adjacent plant first/ });
+    const second = mapNodes().getByRole('button', { name: /Adjacent plant second/ });
     const firstCentre = markCentreIn(first);
     const secondCentre = markCentreIn(second);
     const radius = targetRadiusOf(second);
@@ -2544,7 +2483,7 @@ describe('MapCanvas', () => {
     ctm.mockRestore();
   });
 
-  it('pans the frame from the arrow keys, in a range it cannot leave', async () => {
+  it('pans freely with the arrow keys and can return home', async () => {
     const user = userEvent.setup();
     const { container } = renderLens();
 
@@ -2568,17 +2507,41 @@ describe('MapCanvas', () => {
     await user.keyboard('{ArrowLeft}{ArrowUp}');
     expect(viewBoxOf(container)).toStrictEqual([0, 0, 960, 520]);
 
-    /* The pan is clamped: once the frame has reached the end of its range another press changes nothing,
-       so the network cannot be walked off the screen. */
     for (let press = 0; press < 20; press += 1) {
       await user.keyboard('{ArrowRight}');
     }
 
-    const clamped = viewBoxOf(container);
-
+    const distant = viewBoxOf(container);
     await user.keyboard('{ArrowRight}');
+    expect(viewBoxOf(container)[0]).toBe(distant[0]! + 40);
+    await user.keyboard('{Home}');
+    expect(viewBoxOf(container)).toStrictEqual([0, 0, 960, 520]);
+  });
 
-    expect(viewBoxOf(container)).toStrictEqual(clamped);
+  it('zooms continuously around the pointer and restores the fitted extent', () => {
+    const { container } = renderLens();
+    const surface = mapSurfaceOf(container);
+    Object.defineProperty(surface, 'getScreenCTM', {
+      value: () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }),
+    });
+
+    const pointer = { x: 240, y: 130 };
+    const wheel = new WheelEvent('wheel', {
+      clientX: pointer.x,
+      clientY: pointer.y,
+      deltaY: -80,
+      cancelable: true,
+    });
+    fireEvent(surface, wheel);
+
+    const [left, top, width, height] = viewBoxOf(container);
+    expect(wheel.defaultPrevented).toBe(true);
+    expect(width).toBeLessThan(960);
+    expect((pointer.x - left!) / width!).toBeCloseTo(0.25);
+    expect((pointer.y - top!) / height!).toBeCloseTo(0.25);
+
+    fireEvent.keyDown(surface, { key: '0' });
+    expect(viewBoxOf(container)).toStrictEqual([0, 0, 960, 520]);
   });
 
   it('returns the frame with "Reset view", which states why it cannot act at the start', async () => {
@@ -2610,11 +2573,11 @@ describe('MapCanvas', () => {
   it('states the selection on the node it belongs to and names it under the drawing', () => {
     renderLens({ selectedNodeId: 'node-plant' });
 
-    expect(screen.getByRole('button', { name: /Regensburg plant/ })).toHaveAttribute(
+    expect(mapNodes().getByRole('button', { name: /Regensburg plant/ })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
-    expect(screen.getByRole('button', { name: /Brno plant/ })).toHaveAttribute(
+    expect(mapNodes().getByRole('button', { name: /Brno plant/ })).toHaveAttribute(
       'aria-pressed',
       'false',
     );

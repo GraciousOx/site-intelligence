@@ -85,9 +85,6 @@ import type {
  * amount, an identifier or a date (rule P-6).
  */
 const SCREEN_TEXT = {
-  /** The eyebrow above the title: the product name rule P-7 fixes. */
-  eyebrow: 'Site Intelligence',
-
   title: 'Overview',
 
   primaryAction: 'Review critical exceptions',
@@ -967,7 +964,6 @@ export function OverviewScreen({ scope, onNarrowQueue }: OverviewScreenProps): R
     <div className={SCREEN_CLASSES}>
       <PageHeader
         title={SCREEN_TEXT.title}
-        eyebrow={SCREEN_TEXT.eyebrow}
         actions={
           <ActionButton
             variant="primary"

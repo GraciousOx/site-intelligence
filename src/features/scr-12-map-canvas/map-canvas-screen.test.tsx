@@ -1236,7 +1236,7 @@ describe('MapCanvasScreen', () => {
     expect(screen.queryByText(MAP_CANVAS_SCREEN_TEXT.atlasUnavailable)).not.toBeInTheDocument();
   });
 
-  it('draws the lens in a 65% canvas region beside the stack, stacked below the wide breakpoint', async () => {
+  it('gives the lens the remaining width beside the stack at the wide breakpoint', async () => {
     renderScreen();
 
     const canvas = await screen.findByRole('region', {
@@ -1246,7 +1246,7 @@ describe('MapCanvasScreen', () => {
 
     /* The proportion is the screen's own, stated as a fraction of the row so the lens keeps it at
        every viewport above the breakpoint; below it the row stacks and the fraction takes no effect. */
-    expect(canvas.className).toContain('xl:basis-[65%]');
+    expect(canvas.className).toContain('flex-1');
 
     const row = canvas.parentElement;
 
@@ -1257,7 +1257,7 @@ describe('MapCanvasScreen', () => {
     /* The stack is the other region of the same row, in its own named landmark. */
     expect(stack).not.toBeNull();
     expect(stack?.parentElement).toBe(row);
-    expect(stack?.className).toContain('xl:basis-[35%]');
+    expect(stack?.className).toContain('xl:w-[25%]');
   });
 
   it('shows six ribbon tiles, each labelling its own figure with the fixed computed-figure string', async () => {
@@ -1636,18 +1636,18 @@ describe('MapCanvasScreen', () => {
       name: MAP_CANVAS_SCREEN_TEXT.canvasRegionLabel,
     });
 
-    expect(canvas.className).toContain('xl:basis-[65%]');
+    expect(canvas.className).toContain('flex-1');
     expect(stackRegion()).not.toBeNull();
 
     await activate(user, MAP_CANVAS_SCREEN_TEXT.wallModeEnter);
 
     expect(canvas.className).toContain('xl:basis-full');
-    expect(canvas.className).not.toContain('xl:basis-[65%]');
+    expect(canvas.className).not.toContain('flex-1');
     expect(stackRegion()).toBeNull();
 
     await activate(user, MAP_CANVAS_SCREEN_TEXT.wallModeExit);
 
-    expect(canvas.className).toContain('xl:basis-[65%]');
+    expect(canvas.className).toContain('flex-1');
     expect(stackRegion()).not.toBeNull();
   });
 
@@ -2283,7 +2283,7 @@ describe('MapCanvasScreen', () => {
       /* The proportion, the ribbon's labels, both lenses, the action and the dock are the surface's
          contract rather than its colouring, so each of them holds in both themes. No assertion here
          reads a colour, which is why the same expectations run twice. */
-      expect(canvas.className).toContain('xl:basis-[65%]');
+      expect(canvas.className).toContain('flex-1');
       expect(stackRegion()).not.toBeNull();
 
       const ribbon = ribbonGroup();

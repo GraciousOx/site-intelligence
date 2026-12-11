@@ -159,8 +159,7 @@ const SCREEN_TEXT = {
   title: 'Audit trail',
 
   /** What the trail is, under the title. */
-  description:
-    'Every action this workspace records, in chain order, with the values each action changed.',
+  description: 'Track recorded actions and changes.',
 
   /** The caption of the group holding the verification control and its note. */
   verificationGroup: 'Chain verification',
