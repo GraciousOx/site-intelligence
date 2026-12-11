@@ -865,6 +865,27 @@ test('the dock projects the exception every selected plant answers, wherever it 
  * The map lens's view: three zoom levels, five presets, and the table view of both lenses
  * ------------------------------------------------------------------------------------------- */
 
+test('site cards show more of the network as the map zooms in', async ({ page }) => {
+  test.setTimeout(120_000);
+
+  await landAs(page, CANVAS_PERSONA, /\/canvas$/);
+  const cards = page.getByRole('group', { name: 'Site cards' });
+  const zoom = page.getByRole('group', { name: ZOOM_GROUP });
+  await expect(cards.getByRole('button').nth(1)).toBeVisible({ timeout: 30_000 });
+  await expect(cards.getByText(/connected lanes?/)).toHaveCount(0);
+
+  await zoom.getByRole('button', { name: ZOOM_IN, exact: true }).click();
+  await expect(cards.getByText(/connected lanes?/).first()).toBeVisible();
+  await expect(cards.getByText(/evidence pins/i)).toHaveCount(0);
+
+  await zoom.getByRole('button', { name: ZOOM_IN, exact: true }).click();
+  await expect(cards.getByText(/evidence pins/i).first()).toBeVisible();
+
+  await page.getByRole('button', { name: 'Reset view', exact: true }).click();
+  await expect(cards.getByRole('button').nth(1)).toBeVisible();
+  await expect(cards.getByText(/connected lanes?/)).toHaveCount(0);
+});
+
 test('the map lens offers three zoom levels and five view presets over one drawing', async ({
   page,
 }) => {
@@ -960,7 +981,10 @@ test('the map lens offers three zoom levels and five view presets over one drawi
      client's own network first, then the marks the atlas paints over them, every row labelled with the
      family its figures belong to (success criterion 9, rule P-5). */
   const mapFrame = frameOf(page, MAP_REGION);
-  const drawnOnMap = await mapDrawing(page).getByRole('button').count();
+  const drawnOnMap = await mapDrawing(page)
+    .getByRole('group', { name: 'Network nodes' })
+    .getByRole('button')
+    .count();
 
   await mapFrame.getByRole('button', { name: VIEW_AS_TABLE }).click();
   const mapTable = mapFrame.getByRole('table');
