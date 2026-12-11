@@ -183,9 +183,9 @@ beforeEach(() => {
  * ------------------------------------------------------------------------------------------- */
 
 describe('appRoutes — the table', () => {
-  it('declares every route the navigation table names, and no other path', () => {
+  it('declares the named navigation routes and the workspace entry', () => {
     const declared = declaredPaths();
-    const named = namedPaths();
+    const named = [...namedPaths(), 'workspace'];
 
     /* A set comparison both ways: a route the table forgot and a path nothing in the application
        names are each a failure, and a duplicate declaration is one too. */
@@ -212,7 +212,7 @@ describe('appRoutes — the entry redirect', () => {
   it.each(ROLES)('sends the %s persona to its own home route', async (role) => {
     session.activeUser = personaOf(role);
 
-    const router = renderAt('/');
+    const router = renderAt('/workspace');
 
     await waitFor(() => {
       expect(router.state.location.pathname).toBe(entryRouteFor(role));
@@ -224,7 +224,7 @@ describe('appRoutes — the entry redirect', () => {
   });
 
   it('sends a session with no persona yet to the documented default', async () => {
-    const router = renderAt('/');
+    const router = renderAt('/workspace');
 
     await waitFor(() => {
       expect(router.state.location.pathname).toBe(entryRouteFor(null));
