@@ -853,6 +853,10 @@ function renderLens(overrides: Partial<MapCanvasProps> = {}) {
   );
 }
 
+function mapNodes() {
+  return within(screen.getByRole('group', { name: MAP_CANVAS_TEXT.nodesGroupLabel }));
+}
+
 /** The path data of the country shapes: the first path of the map's first group. */
 function countryPathsOf(container: HTMLElement): string {
   return container.querySelector('svg > g:first-of-type > path')?.getAttribute('d') ?? '';
@@ -1533,25 +1537,25 @@ describe('MapCanvas', () => {
   it('names every node with its label, its family and the pin counts per state', () => {
     renderLens();
 
-    const supplier = screen.getByRole('button', { name: /Rheinstern Elektronik/ });
+    const supplier = mapNodes().getByRole('button', { name: /Rheinstern Elektronik/ });
 
     expect(supplier).toHaveAttribute('tabindex', '0');
     expect(supplier).toHaveAccessibleName(
       'Rheinstern Elektronik, Supplier. Evidence pins: 1 failed, 2 passed.',
     );
     expect(
-      screen.getByRole('button', { name: /Bajio metals origin/ }),
+      mapNodes().getByRole('button', { name: /Bajio metals origin/ }),
     ).toHaveAccessibleName('Bajio metals origin, Tier-2 origin. No evidence pins.');
     /* The remaining states reach a reader through the same name, in the lens's own fixed order. */
     expect(
-      screen.getByRole('button', { name: /Kansai alloys origin/ }),
+      mapNodes().getByRole('button', { name: /Kansai alloys origin/ }),
     ).toHaveAccessibleName(
       'Kansai alloys origin, Tier-2 origin. Evidence pins: 1 awaiting review, 2 needing review, 1 with no record.',
     );
     /* A material prints no place label — it stands at the site it ships from — so its name, its family
        and its pins reach a reader through the accessible name and the table view alone. */
     expect(
-      screen.getByRole('button', { name: /Rolled sheet steel/ }),
+      mapNodes().getByRole('button', { name: /Rolled sheet steel/ }),
     ).toHaveAccessibleName('Rolled sheet steel, Material. No evidence pins.');
   });
 
@@ -1597,7 +1601,7 @@ describe('MapCanvas', () => {
     expect(first?.querySelector('title')?.textContent).toBe(OVERLONG_NAME);
     /* The mark keeps the record's own name whatever the printed run became. */
     expect(
-      screen.getByRole('button', { name: new RegExp(OVERLONG_NAME.slice(0, 24)) }),
+      mapNodes().getByRole('button', { name: new RegExp(OVERLONG_NAME.slice(0, 24)) }),
     ).toBeInTheDocument();
   });
 
@@ -1646,10 +1650,10 @@ describe('MapCanvas', () => {
     expect(groups).toHaveLength(COINCIDENT_TOPOLOGY.plants.length);
     expect(rows).toHaveLength(COINCIDENT_TOPOLOGY.plants.length);
     expect(
-      within(screen.getByRole('button', { name: /Regensburg plant/ })).getByText('1'),
+      within(mapNodes().getByRole('button', { name: /Regensburg plant/ })).getByText('1'),
     ).toBeInTheDocument();
     expect(
-      within(screen.getByRole('button', { name: /Coburg plant/ })).getByText('2'),
+      within(mapNodes().getByRole('button', { name: /Coburg plant/ })).getByText('2'),
     ).toBeInTheDocument();
 
     if (first === undefined || second === undefined) {
@@ -1688,7 +1692,7 @@ describe('MapCanvas', () => {
   it('prints a badge for each state a node carries a pin in', () => {
     renderLens();
 
-    const supplier = screen.getByRole('button', { name: /Rheinstern Elektronik/ });
+    const supplier = mapNodes().getByRole('button', { name: /Rheinstern Elektronik/ });
 
     /* The badges are numerals of the payload's own counts, one per state present: 1 failed, 2 passed. */
     expect(within(supplier).getByText('1')).toBeInTheDocument();
@@ -1698,7 +1702,7 @@ describe('MapCanvas', () => {
   it('rounds a pin badge from the control radius token, not a literal radius', () => {
     renderLens();
 
-    const supplier = screen.getByRole('button', { name: /Rheinstern Elektronik/ });
+    const supplier = mapNodes().getByRole('button', { name: /Rheinstern Elektronik/ });
     const badges = [...supplier.querySelectorAll('rect')].filter((rect) =>
       rect.classList.contains(CONTROL_RADIUS_CLASSES),
     );
@@ -1786,7 +1790,7 @@ describe('MapCanvas', () => {
       evidenceRefForNode: (node) => `evidence-for-${node.id}`,
     });
 
-    const supplier = screen.getByRole('button', { name: /Rheinstern Elektronik/ });
+    const supplier = mapNodes().getByRole('button', { name: /Rheinstern Elektronik/ });
 
     expect(supplier).toHaveAttribute('aria-haspopup', 'dialog');
 
@@ -1806,7 +1810,7 @@ describe('MapCanvas', () => {
       evidenceRefForNode: (node) => `evidence-for-${node.id}`,
     });
 
-    const plant = screen.getByRole('button', { name: /Regensburg plant/ });
+    const plant = mapNodes().getByRole('button', { name: /Regensburg plant/ });
 
     plant.focus();
     expect(document.activeElement).toBe(plant);
@@ -1828,7 +1832,7 @@ describe('MapCanvas', () => {
     const user = userEvent.setup();
     renderLens({ evidenceRefForNode: NO_NODE_EVIDENCE });
 
-    const plant = screen.getByRole('button', { name: /Regensburg plant/ });
+    const plant = mapNodes().getByRole('button', { name: /Regensburg plant/ });
 
     expect(plant).not.toHaveAttribute('aria-haspopup');
 
@@ -1843,8 +1847,8 @@ describe('MapCanvas', () => {
       evidenceRefForNode: (node) => (node.id === 'node-plant' ? 'evidence-for-plant' : undefined),
     });
 
-    const plant = screen.getByRole('button', { name: /Regensburg plant/ });
-    const supplier = screen.getByRole('button', { name: /Rheinstern Elektronik/ });
+    const plant = mapNodes().getByRole('button', { name: /Regensburg plant/ });
+    const supplier = mapNodes().getByRole('button', { name: /Rheinstern Elektronik/ });
 
     expect(plant).toHaveAttribute('aria-haspopup', 'dialog');
     expect(supplier).not.toHaveAttribute('aria-haspopup');
@@ -2313,7 +2317,7 @@ describe('MapCanvas', () => {
     });
 
     const surface = mapSurfaceOf(container);
-    const plant = screen.getByRole('button', { name: /Regensburg plant/ });
+    const plant = mapNodes().getByRole('button', { name: /Regensburg plant/ });
 
     /* A drag that starts on a node's control is not a pan, and it does not activate the node either. */
     fireEvent.pointerDown(plant, { pointerId: 1, button: 0, clientX: 100, clientY: 100 });
@@ -2340,8 +2344,8 @@ describe('MapCanvas', () => {
       },
     });
 
-    const lower = screen.getByRole('button', { name: /Stacked plant lower/ });
-    const upper = screen.getByRole('button', { name: /Stacked plant upper/ });
+    const lower = mapNodes().getByRole('button', { name: /Stacked plant lower/ });
+    const upper = mapNodes().getByRole('button', { name: /Stacked plant upper/ });
     const centre = markCentreIn(lower);
     const upperCentre = markCentreIn(upper);
     const radius = targetRadiusOf(lower);
@@ -2402,8 +2406,8 @@ describe('MapCanvas', () => {
       },
     });
 
-    const lower = screen.getByRole('button', { name: /Stacked plant lower/ });
-    const upper = screen.getByRole('button', { name: /Stacked plant upper/ });
+    const lower = mapNodes().getByRole('button', { name: /Stacked plant lower/ });
+    const upper = mapNodes().getByRole('button', { name: /Stacked plant upper/ });
     const centre = markCentreIn(lower);
 
     expect(centre).toBeDefined();
@@ -2441,8 +2445,8 @@ describe('MapCanvas', () => {
       },
     });
 
-    const first = screen.getByRole('button', { name: /Adjacent plant first/ });
-    const second = screen.getByRole('button', { name: /Adjacent plant second/ });
+    const first = mapNodes().getByRole('button', { name: /Adjacent plant first/ });
+    const second = mapNodes().getByRole('button', { name: /Adjacent plant second/ });
     const firstCentre = markCentreIn(first);
     const secondCentre = markCentreIn(second);
     const radius = targetRadiusOf(second);
@@ -2569,11 +2573,11 @@ describe('MapCanvas', () => {
   it('states the selection on the node it belongs to and names it under the drawing', () => {
     renderLens({ selectedNodeId: 'node-plant' });
 
-    expect(screen.getByRole('button', { name: /Regensburg plant/ })).toHaveAttribute(
+    expect(mapNodes().getByRole('button', { name: /Regensburg plant/ })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
-    expect(screen.getByRole('button', { name: /Brno plant/ })).toHaveAttribute(
+    expect(mapNodes().getByRole('button', { name: /Brno plant/ })).toHaveAttribute(
       'aria-pressed',
       'false',
     );
