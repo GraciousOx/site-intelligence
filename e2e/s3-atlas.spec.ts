@@ -75,6 +75,7 @@
  * product's own vocabulary) and P-8 (a refused view names its permission, the roles that hold it and
  * the trace id, rather than leaving a blank screen).
  */
+import { enterMapCanvas } from './helpers/enter-map-canvas';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 
@@ -248,7 +249,7 @@ async function textsOf(items: Locator): Promise<string[]> {
  * ready before a persona is switched.
  */
 async function openApp(page: Page): Promise<void> {
-  await page.goto('/');
+  await enterMapCanvas(page);
   await expect(page.getByRole('navigation', { name: NAV_LANDMARK })).toBeVisible();
 }
 

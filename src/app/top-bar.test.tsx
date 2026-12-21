@@ -172,7 +172,7 @@ function positionOf(child: Element): string {
   if (text.includes(ROLE_SWITCHER_LABEL)) {
     return 'role switcher';
   }
-  if (text.includes(THEME_LABELS.command)) {
+  if (text.includes(THEME_LABELS.paper)) {
     return 'theme switch';
   }
   if (text.includes(DENSITY_LABELS.comfortable)) {
@@ -305,10 +305,10 @@ describe('TopBar — the children it composes', () => {
 
     /* Both switches are the modules' own controls: each offers the other value of its pair by name,
        so a stub in their place would have to reproduce the labels those modules print to pass. The
-       theme in force is the module's default, so its switch offers Paper; the density in force with
+       theme in force is the module's default, so its switch offers Command; the density in force with
        no persona known is the compact fallback, so its switch offers Comfortable. */
     expect(
-      screen.getByRole('button', { name: new RegExp(THEME_LABELS.paper) }),
+      screen.getByRole('button', { name: new RegExp(THEME_LABELS.command) }),
     ).toBeInTheDocument();
 
     /* The density switch prints the density in effect and offers the other one, so the label it
@@ -322,7 +322,7 @@ describe('TopBar — the children it composes', () => {
     ).toBeInTheDocument();
 
     /* The theme in effect is stated beside its switch, not only inside the control's name. */
-    expect(screen.getByText(THEME_LABELS.command)).toBeInTheDocument();
+    expect(screen.getByText(THEME_LABELS.paper)).toBeInTheDocument();
 
     /* Rule P-3: the switcher names itself a demonstration control and states in body text that the
        checks behind it are not production authorisation. */

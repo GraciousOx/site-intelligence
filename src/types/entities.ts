@@ -81,7 +81,7 @@ import type {
   ChainBreak,
 } from './audit';
 import type { EvidenceRuleId } from './packages';
-import type { SolverResult } from './solver';
+import type { SolverCase, SolverResult } from './solver';
 
 /* ---------------------------------------------------------------------------------------------
  * A. Closed vocabularies the inputs enumerate
@@ -540,6 +540,8 @@ export interface Rejected {
  * with its computed figures, so the badge on screen is never unexplained (AAP 0.8, 0.10).
  */
 export interface ScenarioSet {
+  /** Optional, scoped inputs for non-mutating what-if replays. Presets remain authoritative for approvals. */
+  replayCase?: SolverCase;
   /** The exception these options answer. */
   exceptionId: ExceptionId;
 

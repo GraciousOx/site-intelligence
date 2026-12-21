@@ -5,8 +5,8 @@
  * `setTheme` activates the control rendered by `src/theme/theme-switch.tsx` and then waits for the
  * application itself to settle `<html data-theme="…">` — the attribute `src/theme/theme-provider.tsx`
  * applies at module initialisation and the one `src/theme/command.css` and `src/theme/paper.css`
- * select on. Command is the default theme, so a suite that never switches would assert twice against
- * Command; the confirmation inside `setTheme` is what makes a both-theme loop mean two themes.
+ * select on. Paper is the default theme, so a suite that never switches would assert twice against
+ * Paper; the confirmation inside `setTheme` is what makes a both-theme loop mean two themes.
  *
  * It serves T-16 (`e2e/s1-keyboard-and-axe.spec.ts`), whose axe pass runs on every route in Command
  * and Paper, and T-20 (`e2e/network-origin.spec.ts`), which visits every route in both themes while

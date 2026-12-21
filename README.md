@@ -2,7 +2,16 @@
 
 by Gracious Intelligence
 
-Site Intelligence is a customer-controlled decision workspace for manufacturers with several plants, and its visual workspace is the Map canvas. This repository is a self-contained, browser-only demonstration of that product on synthetic data: a planner sees a supply disruption, sees what it touches, compares response options with their arithmetic, approves one, watches a simulated write-back and reads the audit record. Nothing leaves the browser — there is no backend, no database, no model, no sign-in and no connector.
+Site Intelligence is a browser-based demonstration of how a manufacturing team can respond to a supply disruption. The planner starts in an interactive facility view and can follow an affected material through to the customer orders at risk. The records, role checks, approval steps and write-backs are simulated. The application does not connect to a factory, a model endpoint or an identity provider.
+
+## Explore supply recovery
+
+1. Open the planner’s **Facility Twin** at `/canvas` and select Receiving to inspect the purchase order. Switch to **Ontology** to follow dependencies or **Synthesis** to see them over the plant. The facility is an illustrative layout. The case, quantities and dates come from the scoped demonstration service.
+2. Open **Workflows** to compare plans. **Simulate on Twin** previews the selected plan. For cases with a replay model, adjust the air freight and transfer quantities. Custom forecasts stay local to the preview. Only saved plans can enter approval.
+3. To review the seeded request, switch the demo role in Workflows to Head of supply chain. Inspect the effects on service kits, enter a decision note and confirm. The receipt links to the audit log for users with audit access. A failed step remains visible for review.
+4. Use **Workspace menu → Map canvas** for the network view, filters and the existing investigation tools. The menu also contains the Daylight and Night shift theme control.
+
+Use `1`, `2` and `3` for the three views, `O` for the overlay, `F` for flow paths and `R` to reset the camera. Space toggles playback. Press `/` or Cmd/Ctrl+K to find a record, relationship or plan. Escape exits a preview or closes the open panel.
 
 ## Run
 

@@ -47,6 +47,7 @@
 
   body {
     margin: 0;
+    font-variant-numeric: tabular-nums;
     font-family: var(--font-sans, "Urbanist", ui-sans-serif, system-ui, sans-serif);
     background-color: var(--color-ground, var(--palette-ground));
     color: var(--color-text-primary, var(--palette-text-primary));

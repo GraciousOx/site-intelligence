@@ -87,6 +87,7 @@
  */
 import type { ReactElement, ReactNode } from 'react';
 
+import { Link } from 'react-router';
 import { DensitySwitch } from '../theme/density-switch';
 import { ThemeSwitch } from '../theme/theme-switch';
 import { FreshnessStrip } from './freshness-strip';
@@ -238,7 +239,7 @@ export function TopBar({ badge }: TopBarProps): ReactElement {
     <header className={HEADER_CLASSES}>
       <div className={ROW_CLASSES}>
         {/* 1 — the wordmark: the product's name with the company line beneath. */}
-        <Wordmark />
+        <Link to="/canvas" title="Open Facility Twin"><Wordmark /></Link>
 
         {/* 2 — the plant and product scope filters, controlled by the shell store. */}
         <ScopeFilters />

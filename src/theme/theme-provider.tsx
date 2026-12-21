@@ -4,7 +4,7 @@
  *
  * Fixed by specification §4.1-§4.3 (the two themes and the 32 px / 44 px density scale), contracts
  * §1 (state lives in memory, with theme and density the only values written to browser storage),
- * AAP 0.5.3 (Command is the default theme) and AAP 0.12.4 (the density each persona starts on).
+ * AAP 0.5.3 (Paper is the default theme) and AAP 0.12.4 (the density each persona starts on).
  *
  * Both attributes are applied while this module is first evaluated, before any component renders, and
  * this module stays their only writer: `index.html` and `src/main.tsx` set nothing, and
@@ -30,7 +30,7 @@
  * switches it serves stay keyboard-operable with their focus ring intact), P-2 (it imports no seed
  * record — its only repository imports are the type vocabulary of `src/types`: the `Role` it maps
  * to a density, and the theme and density names it re-exports) and P-6 (the only values stated here
- * are the design defaults `command` and `compact`).
+ * are the design defaults `paper` and `compact`).
  */
 import {
   createContext,
@@ -100,7 +100,7 @@ export const DENSITY_LABELS: Readonly<Record<Density, string>> = {
  * ------------------------------------------------------------------------------------------- */
 
 /** Command is the theme a first-time visitor sees (AAP 0.5.3). */
-const DEFAULT_THEME: Theme = 'command';
+const DEFAULT_THEME: Theme = 'paper';
 
 /**
  * The density in force while no persona is, which is the density the seeded persona starts on.

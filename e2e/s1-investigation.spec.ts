@@ -70,6 +70,7 @@
  * screen being a record value (rule P-7); and it does not test the comparison matrix (T-04), the
  * approval path (T-07 to T-09) or the seven screen states (T-17), which their own specs own.
  */
+import { enterMapCanvas } from './helpers/enter-map-canvas';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 
@@ -384,7 +385,7 @@ function projectedStockFigure(page: Page): Locator {
  * @param page The browser page showing the application.
  */
 async function openExceptionQueue(page: Page): Promise<void> {
-  await page.goto('/');
+  await enterMapCanvas(page);
   await switchRole(page, PERSONA);
   await page.getByRole('link', { name: SCREEN_COPY.navQueue, exact: true }).click();
   await expect(queueTable(page)).toBeVisible();

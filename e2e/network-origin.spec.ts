@@ -49,6 +49,7 @@
  * routes rather than reading a business value; P-7 — the product's own vocabulary only, Site
  * Intelligence and the Map canvas.
  */
+import { enterMapCanvas } from './helpers/enter-map-canvas';
 import { expect, test } from '@playwright/test';
 import type { Page, TestInfo } from '@playwright/test';
 
@@ -714,7 +715,7 @@ test('T-20 no request leaves the application origin on any route, in either them
     collected.push(request.url());
   });
 
-  await page.goto('/');
+  await enterMapCanvas(page);
   await expectRouteRendered(page, 'The entry route');
 
   const expectedOrigin = expectedOriginOf(testInfo.project.use.baseURL, page);

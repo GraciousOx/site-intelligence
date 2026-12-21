@@ -49,6 +49,7 @@
  * another, never with literals), P-2, P-7 (the product's own vocabulary only), B-2 (no configuration,
  * credential or environment read) and B-1 (this file names no host and issues no request of its own).
  */
+import { enterMapCanvas } from './helpers/enter-map-canvas';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 
@@ -464,7 +465,7 @@ async function rowMentioning(table: Locator, value: string): Promise<Locator> {
 test('T-12 the sovereignty screen shows declared configuration under "Declared, not verified" and claims nothing it cannot support', async ({
   page,
 }) => {
-  await page.goto('/');
+  await enterMapCanvas(page);
   await switchRole(page, 'USR-04');
   await expect(page).toHaveURL(/\/admin\/sovereignty$/);
   await expect(
@@ -617,7 +618,7 @@ test('T-13 a stale source is named in the banner and in each disabled approval a
   page,
 }) => {
   /* The head of supply chain holds both approval permissions and reaches every plant (contracts §7.1). */
-  await page.goto('/');
+  await enterMapCanvas(page);
   await switchRole(page, 'USR-03');
 
   /*
@@ -858,7 +859,7 @@ test('T-13 a stale source is named in the banner and in each disabled approval a
 test('T-14 the policy set declares POL-009 without evaluating it and records a time-boxed exception as pending', async ({
   page,
 }) => {
-  await page.goto('/');
+  await enterMapCanvas(page);
   await switchRole(page, 'USR-04');
   await expect(page).toHaveURL(/\/admin\/sovereignty$/);
 

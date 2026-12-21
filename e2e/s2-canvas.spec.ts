@@ -64,6 +64,7 @@
  * - P-7: the product's own vocabulary only — the Map canvas — and every company, plant and place
  *   name printed is the payload's own.
  */
+import { enterMapCanvas } from './helpers/enter-map-canvas';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 
@@ -273,7 +274,7 @@ function escaped(text: string): string {
  * the session to that persona's entry route, so both paths end at the same assertion.
  */
 async function landAs(page: Page, persona: string, entryRoute: RegExp): Promise<void> {
-  await page.goto('/');
+  await enterMapCanvas(page);
   await switchRole(page, persona);
   await expect(page).toHaveURL(entryRoute, { timeout: 30_000 });
 }

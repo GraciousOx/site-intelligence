@@ -116,7 +116,7 @@ const DOCUMENTED_THEME_KEY = 'site-intelligence:theme';
 const DOCUMENTED_DENSITY_KEY = 'site-intelligence:density';
 
 /** The theme a first-time visitor sees, as the module's default declares it. */
-const DEFAULT_THEME = 'command';
+const DEFAULT_THEME = 'paper';
 
 /**
  * The density in force while no persona is, as the module documents it: its own documented default,
@@ -190,7 +190,7 @@ function ThemeProbe(): ReactElement {
       <button
         type="button"
         onClick={() => {
-          setTheme('paper');
+          setTheme('command');
           setDensity('compact');
         }}
       >
@@ -385,14 +385,14 @@ describe('AppProviders — the theme', () => {
   });
 
   it('adopts a preference already stored when the tree mounts', () => {
-    window.localStorage.setItem(THEME_STORAGE_KEY, 'paper');
+    window.localStorage.setItem(THEME_STORAGE_KEY, 'command');
     window.localStorage.setItem(DENSITY_STORAGE_KEY, 'compact');
 
     renderThroughProviders(<ThemeProbe />);
 
-    expect(screen.getByTestId('theme').textContent).toBe('paper');
+    expect(screen.getByTestId('theme').textContent).toBe('command');
     expect(screen.getByTestId('density').textContent).toBe('compact');
-    expect(document.documentElement.dataset.theme).toBe('paper');
+    expect(document.documentElement.dataset.theme).toBe('command');
     expect(document.documentElement.dataset.density).toBe('compact');
   });
 
@@ -403,9 +403,9 @@ describe('AppProviders — the theme', () => {
 
     await user.click(screen.getByRole('button', { name: 'choose the other preferences' }));
 
-    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('paper');
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('command');
     expect(window.localStorage.getItem(DENSITY_STORAGE_KEY)).toBe('compact');
-    expect(screen.getByTestId('theme').textContent).toBe('paper');
+    expect(screen.getByTestId('theme').textContent).toBe('command');
 
     /* Nothing else is persisted: the two preferences are the only keys the application writes, so a
        third entry here would be state a reload should have discarded (contracts §1). */
