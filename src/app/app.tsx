@@ -62,7 +62,8 @@
 import { useId, useState } from 'react';
 import type { ReactElement } from 'react';
 
-import { NavLink, Outlet, RouterProvider, createBrowserRouter, useLocation } from 'react-router';
+declare const __PAGES_BUILD__: boolean;
+import { NavLink, Outlet, RouterProvider, createBrowserRouter, createHashRouter, useLocation } from 'react-router';
 
 import { SimulatedDataBadge } from '../components/simulated-data-badge';
 import {
@@ -460,8 +461,11 @@ export function AppShell(): ReactElement {
  * @returns The application.
  */
 export function App(): ReactElement {
+  const createRouter = typeof __PAGES_BUILD__ !== 'undefined' && __PAGES_BUILD__
+    ? createHashRouter
+    : createBrowserRouter;
   const [router] = useState(() =>
-    createBrowserRouter([{ path: '/', element: <AppShell />, children: appRoutes }]),
+    createRouter([{ path: '/', element: <AppShell />, children: appRoutes }]),
   );
 
   return (

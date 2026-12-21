@@ -24,6 +24,8 @@ npm run dev
 
 `npm ci` installs exactly the committed `package-lock.json`, and fails if the manifest and the lockfile disagree. `npm run dev` serves the application in development on its own port; `npm run preview` serves a built bundle instead, and needs `npm run build` first.
 
+To build the static GitHub Pages edition, run `npm run build -- --mode pages`. Publish only the contents of `dist/` and an empty `.nojekyll` marker at the root of the `gh-pages` branch. Relative asset paths and hash routes keep refreshes inside the repository path. The standard build keeps its browser history routes.
+
 The application needs no configuration, no server and no credentials: there is no `.env` file, no service address, no model endpoint and no identity provider to point at.
 
 The root path resolves to the active persona's entry route, so the demonstration opens where that persona works:
