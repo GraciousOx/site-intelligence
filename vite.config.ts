@@ -18,7 +18,10 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  // On GitHub Pages the project lives below a path prefix and has no SPA rewrite.
+  base: mode === 'pages' ? './' : '/',
+  define: { __PAGES_BUILD__: JSON.stringify(mode === 'pages') },
   plugins: [react(), tailwindcss()],
   // No `preview` block, so the port belongs to whoever starts the server: the browser suite passes
   // the port it derives (see playwright.config.ts), and a bare `npm run preview` takes Vite's own 4173
@@ -79,4 +82,4 @@ export default defineConfig({
     // `workers` setting), so the unit run and the browser run cannot drift into different caps.
     maxWorkers: 2,
   },
-});
+}));

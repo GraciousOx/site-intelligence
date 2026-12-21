@@ -54,6 +54,7 @@
  * - B-1, B-2: no address, host or port is named, no request is made by this file, and no credential shape
  *   appears in it.
  */
+import { enterMapCanvas } from './helpers/enter-map-canvas';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 
@@ -273,7 +274,7 @@ function openActionName(reference: string): RegExp {
  * @returns The assistant's panel region, once it has rendered.
  */
 async function openAssistant(page: Page): Promise<Locator> {
-  await page.goto('/');
+  await enterMapCanvas(page);
 
   const navigation = page.getByRole('navigation', { name: TEXT.navigationLandmark, exact: true });
   await navigation.getByRole('link', { name: TEXT.assistantEntry, exact: true }).click();

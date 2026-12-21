@@ -62,7 +62,8 @@
 import { useId, useState } from 'react';
 import type { ReactElement } from 'react';
 
-import { NavLink, Outlet, RouterProvider, createBrowserRouter } from 'react-router';
+declare const __PAGES_BUILD__: boolean;
+import { NavLink, Outlet, RouterProvider, createBrowserRouter, createHashRouter, useLocation } from 'react-router';
 
 import { SimulatedDataBadge } from '../components/simulated-data-badge';
 import {
@@ -285,7 +286,7 @@ const MAIN_CLASSES = 'flex min-w-0 flex-col gap-6 px-4 py-4';
 function NavEntry({ item }: { readonly item: NavItem }): ReactElement {
   if (item.disabledReason === null) {
     return (
-      <NavLink to={item.to} className={NAV_ENTRY_CLASSES}>
+      <NavLink to={item.to} state={item.id === 'canvas' ? { network: true } : null} className={NAV_ENTRY_CLASSES}>
         {item.label}
       </NavLink>
     );
@@ -397,6 +398,8 @@ function PrimaryNavigation(): ReactElement {
  */
 export function AppShell(): ReactElement {
   useGlobalShortcuts();
+  const location = useLocation();
+  const spatial = location.pathname.replace(/\/+$/, '') === '/canvas' && !location.state?.network;
 
   const wallMode = useShellStore((state) => state.wallMode);
   const setSimulationOpen = useShellStore((state) => state.setSimulationOpen);
@@ -419,7 +422,7 @@ export function AppShell(): ReactElement {
         {APP_SHELL_TEXT.skipLink}
       </a>
 
-      <TopBar badge={badge} />
+      {spatial ? null : <TopBar badge={badge} />}
 
       {/*
         The shell's one live region. An action that closes the panel it was pressed in — the simulation
@@ -433,10 +436,10 @@ export function AppShell(): ReactElement {
         {announcement}
       </p>
 
-      {wallMode ? null : <PrimaryNavigation />}
+      {spatial || wallMode ? null : <PrimaryNavigation />}
 
-      <main id={APP_SHELL_TEXT.mainContentId} className={MAIN_CLASSES} tabIndex={-1}>
-        <Outlet />
+      <main id={APP_SHELL_TEXT.mainContentId} className={spatial ? undefined : MAIN_CLASSES} tabIndex={-1}>
+        <Outlet context={{ spatial, badge }} />
       </main>
     </>
   );
@@ -458,8 +461,11 @@ export function AppShell(): ReactElement {
  * @returns The application.
  */
 export function App(): ReactElement {
+  const createRouter = typeof __PAGES_BUILD__ !== 'undefined' && __PAGES_BUILD__
+    ? createHashRouter
+    : createBrowserRouter;
   const [router] = useState(() =>
-    createBrowserRouter([{ path: '/', element: <AppShell />, children: appRoutes }]),
+    createRouter([{ path: '/', element: <AppShell />, children: appRoutes }]),
   );
 
   return (

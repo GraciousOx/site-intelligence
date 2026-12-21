@@ -75,8 +75,8 @@
   /* Specification §4.3 fixes the type scale, so it is closed at these six
      sizes and no other size is available as a utility. */
   --text-*: initial;
-  --font-sans: "Urbanist", sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, system-ui, sans-serif;
+  --font-mono: "SF Mono", "Geist Mono", ui-monospace, monospace;
   --text-12: 12px;
   --text-13: 13px;
   --text-14: 14px;
@@ -99,9 +99,9 @@
      step of the scale records that decision here first, as a named step in this
      block. */
   --radius-*: initial;
-  --radius-control: 2px;
-  --radius-card: 4px;
-  --radius-panel: 8px;
+  --radius-control: 9px;
+  --radius-card: 14px;
+  --radius-panel: 18px;
 }
 
 /* Row density, specification §4.3: plain custom properties, so both the

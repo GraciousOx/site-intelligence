@@ -54,6 +54,7 @@
  * from a colour or a size — the one measurement this file takes is the density token itself) and P-7
  * (only the synthetic names the application renders).
  */
+import { enterMapCanvas } from './helpers/enter-map-canvas';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 
@@ -466,7 +467,7 @@ async function recordRoute(page: Page, visited: Set<string>): Promise<string> {
  * @param page The Playwright page showing the application.
  */
 async function enterDemonstration(page: Page): Promise<void> {
-  await page.goto('/');
+  await enterMapCanvas(page);
   await expect(
     simulatorBadge(page),
     'The shell never rendered the badge that opens the simulation popover.',

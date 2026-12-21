@@ -54,6 +54,7 @@
  * copy, read back to scope an assertion, or the contracts' own action vocabulary (`decision`,
  * `simulated write-back`) used to identify a row.
  */
+import { enterMapCanvas } from './helpers/enter-map-canvas';
 import { test, expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 
@@ -306,7 +307,7 @@ function writeBackStateIn(text: string): string {
  * @returns Nothing; the call resolves once the pending plan's plan summary is on screen.
  */
 async function openPendingApproval(page: Page): Promise<void> {
-  await page.goto('/');
+  await enterMapCanvas(page);
   await switchRole(page, 'USR-02');
 
   await page

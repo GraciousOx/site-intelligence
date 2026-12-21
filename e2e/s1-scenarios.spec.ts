@@ -37,6 +37,7 @@
  * fixture module and no configuration file is added: the only shared code is `./helpers/role`.
  */
 
+import { enterMapCanvas } from './helpers/enter-map-canvas';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 
@@ -257,7 +258,7 @@ function recommendedRowOf(rows: readonly ExpectedSolverRow[]): ExpectedSolverRow
 
 /** Loads the application at its entry point and switches to the persona that reaches every record. */
 async function enterApplication(page: Page): Promise<void> {
-  await page.goto('/');
+  await enterMapCanvas(page);
   await switchRole(page, PERSONA);
 }
 

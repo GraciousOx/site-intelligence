@@ -1375,7 +1375,10 @@ export async function getScenarioSet(
     return emptyScenarioSet(ctx, exceptionId);
   }
 
-  return computedScenarioSet(ctx, exception);
+  return {
+    ...computedScenarioSet(ctx, exception),
+    replayCase: structuredClone(solverCaseFor(ctx, exception)),
+  };
 }
 
 /**

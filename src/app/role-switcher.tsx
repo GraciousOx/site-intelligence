@@ -403,7 +403,7 @@ async function readPersonas(
  *   sentence explaining any state in which it cannot act, and the non-authorisation note — with the
  *   label and the select behind one disclosure below the `md` breakpoint.
  */
-export function RoleSwitcher(): ReactElement {
+export function RoleSwitcher({ stayOnTwin = false }: { stayOnTwin?: boolean } = {}): ReactElement {
   const demonstration = useDemonstration();
   const activeUser = useActiveUser();
   const activeRole = useActiveRole();
@@ -506,7 +506,9 @@ export function RoleSwitcher(): ReactElement {
         predicate: (query) => query.queryKey[0] !== ROSTER_QUERY_KEY[0],
       });
       queryClient.setQueryData(ACTIVE_USER_QUERY_KEY, result);
-      navigate(entryRouteFor(persona.role));
+      if (!stayOnTwin || !persona.permissions.includes('exception.read')) {
+        navigate(entryRouteFor(persona.role), { state: { network: true } });
+      }
     } catch (error: unknown) {
       setFailure(messageOf(error) ?? ROLE_SWITCHER_TEXT.switchFailed);
     } finally {

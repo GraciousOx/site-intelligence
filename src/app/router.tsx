@@ -29,7 +29,8 @@
  * screen's code into this chunk.
  */
 import type { ComponentType, ReactElement } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router';
+import { lazy, Suspense } from 'react';
+import { Navigate, useLocation, useNavigate, useOutletContext } from 'react-router';
 import type { RouteObject } from 'react-router';
 
 import { StateBoundary } from '../components/state-boundary';
@@ -68,6 +69,7 @@ import { StageNoticePage } from './stage-notice-page';
  * caption and bars, so a cold load of a detail address is never a silent empty region (rule B-3) and
  * nothing here paints a second kind of placeholder beside the one the screens already use.
  */
+const SpatialWorkspace = lazy(() => import('../features/spatial/workspace'));
 const CHUNK_LOADING_REGION = <StateBoundary state="loading">{null}</StateBoundary>;
 
 /**
@@ -404,10 +406,19 @@ function CanvasRoute({
   readonly Screen: ComponentType<MapCanvasScreenProps>;
 }): ReactElement {
   const scope = useShellStore((state) => state.scope);
+  const shell = useOutletContext<{ spatial: boolean; badge: ReactElement } | null>();
   const selectedNodeId = useShellStore((state) => state.selectedNodeId);
   const setSelectedNodeId = useShellStore((state) => state.setSelectedNodeId);
   const setWallMode = useShellStore((state) => state.setWallMode);
   const demonstrationEpoch = useShellStore((state) => state.demonstrationEpoch);
+
+  if (shell?.spatial) {
+    return (
+      <Suspense fallback={CHUNK_LOADING_REGION}>
+        <SpatialWorkspace key={demonstrationEpoch} badge={shell.badge} scope={scope} />
+      </Suspense>
+    );
+  }
 
   return (
     <Screen

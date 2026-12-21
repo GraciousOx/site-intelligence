@@ -1,0 +1,47 @@
+.si-stage{position:absolute;inset:0;overflow:hidden;transition:right .34s var(--ease),bottom .34s var(--ease)}
+.si-scene{width:100%;height:100%;cursor:grab;touch-action:none;user-select:none;display:block}
+.si-scene:active{cursor:grabbing}
+.si-scene .camera{transform-origin:center;transition:transform .54s var(--ease)}
+.si-scene text{text-anchor:middle;fill:var(--ink);pointer-events:none}
+.si-scene .si-object,.si-pin{cursor:pointer;color:var(--signal);transition:opacity .26s}
+.si-scene .si-object:focus-visible{outline-offset:5px}
+.si [data-state=bad]{--signal:var(--bad)}
+.si [data-state=warn]{--signal:var(--warn)}
+.si [data-state=idle]{--signal:#8998ac}
+.si [data-state=info]{--signal:var(--blue)}
+.si [data-state=good]{--signal:var(--good)}
+.si [data-state=plan]{--signal:var(--violet)}
+.si-building{transition:opacity .52s var(--ease)}
+.si[data-night=true] .si-building[data-lens="Facility Twin"]>g:first-child{filter:brightness(.8) saturate(.88)}
+.si-building[data-lens=Ontology]{opacity:0;pointer-events:none}
+.si-building[data-lens=Synthesis]{opacity:.15;filter:grayscale(1);pointer-events:none}
+.si .footprint{stroke:var(--signal);fill:var(--signal);fill-opacity:0;stroke-opacity:0;stroke-width:2.2;transition:fill-opacity .15s}
+.si .zone[data-state=bad] .footprint{fill-opacity:.062;stroke-opacity:.6}
+.si .zone:is([data-picked=true],:hover,:focus-visible) .footprint{fill-opacity:.16;stroke-opacity:1}
+.si .si-pin rect{filter:drop-shadow(0 3px 4px #1b395320)}
+.si .si-pin:hover rect{stroke:var(--signal)}
+.si .beacon{animation:si-beacon 2.5s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.si-flows{pointer-events:none;fill:none}
+.si .stream{stroke-dasharray:8 7;animation:si-flow 1.1s linear infinite}
+.si .route{stroke:var(--blue);stroke-width:3.5;stroke-linejoin:round}
+.si .route.preview{stroke:var(--violet);stroke-width:4;filter:drop-shadow(0 0 3px white)}
+.si .production{stroke:var(--good);stroke-width:3}
+.si-plane{stroke:var(--stem);fill:var(--glass);fill-opacity:.38;stroke-width:1.4}
+.si-graph{animation:si-rise .52s var(--ease)}
+.si .si-object[data-dim=true]{opacity:.25}
+.si .si-object:hover{opacity:1}
+.si .edge:hover rect,.si .node:hover ellipse{stroke:var(--violet);stroke-width:2}
+.si .si-scene .verb{font-size:13px;font-weight:600;fill:var(--verb)}
+.si .node-label,.si .node-meta{paint-order:stroke;stroke:var(--canvas);stroke-width:4;stroke-linejoin:round;font-size:16px;font-weight:600}
+.si .si-scene .node-meta{font:500 12px var(--mono);fill:var(--body)}
+.si .si-callout{position:absolute;pointer-events:none;padding:12px 15px;border-radius:15px;width:228px;border-left:2px solid var(--signal);animation:si-rise .15s var(--ease)}
+.si .si-callout .metric{margin:6px 0}
+.si .si-callout p{font-size:12px}
+@keyframes si-rise{from{transform:translateY(12px);opacity:0}}
+@keyframes si-beacon{0%{transform:scale(.55);opacity:.7}85%,100%{transform:scale(1.85);opacity:0}}
+@keyframes si-flow{to{stroke-dashoffset:-30}}
+
+.si-graph[data-portrait=true] .node-label{font-size:20px}
+.si .si-graph[data-portrait=true] .node-meta{font-size:15px}
+.si .si-graph[data-portrait=true] .verb{font-size:16px}
+.si-graph[data-portrait=true] .node-meta{transform:translateY(4px)}

@@ -38,6 +38,7 @@
  * demonstration does not implement), P-2, P-6, P-7 and P-8 (a control that cannot act is reported
  * with the explanation it gives rather than clicked into a timeout).
  */
+import { enterMapCanvas } from './helpers/enter-map-canvas';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
@@ -359,7 +360,7 @@ async function openThroughNavigation(
   route: RegExp,
   where: string,
 ): Promise<void> {
-  await page.goto('/');
+  await enterMapCanvas(page);
   const navigation = page.getByRole('navigation', { name: NAV_LANDMARK });
   await expect(
     navigation,

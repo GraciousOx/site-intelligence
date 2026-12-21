@@ -56,6 +56,7 @@
  *   the keyboard because the controls it drives are.
  * - B-1, B-2: no origin, port, address, credential or configuration is named here.
  */
+import { enterMapCanvas } from './helpers/enter-map-canvas';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 
@@ -472,7 +473,7 @@ test("the planner journey: from the disruption to the audit record, with the sol
   let plannedSteps: readonly string[] | undefined;
 
   await test.step('1 · entry: the head of supply chain lands on the Map canvas', async () => {
-    await page.goto('/');
+    await enterMapCanvas(page);
     await switchRole(page, 'USR-03');
 
     await expect

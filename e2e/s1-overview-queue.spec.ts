@@ -45,6 +45,7 @@
  * demonstration switcher is driven only through its own labelled control, nothing here asserts or
  * implies a deployment property, and no competitor figure is read or shown.
  */
+import { enterMapCanvas } from './helpers/enter-map-canvas';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 
@@ -484,7 +485,7 @@ function regionNamed(page: Page, name: string): Locator {
 test('T-01 the exception queue is reached from the Map canvas through the navigation', async ({
   page,
 }) => {
-  await page.goto('/');
+  await enterMapCanvas(page);
   await switchRole(page, 'USR-03');
 
   /* The landing assertion AAP §0.7 attaches to T-01: the persona whose home is the canvas arrives
@@ -625,7 +626,7 @@ test('T-01 the exception queue is reached from the Map canvas through the naviga
 test('the queue’s plant filter narrows it, clearing it restores it, and a saved view re-applies it', async ({
   page,
 }) => {
-  await page.goto('/');
+  await enterMapCanvas(page);
   await primaryNavigation(page).getByRole('link', { name: 'Exceptions' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Exception queue' })).toBeVisible();
 
@@ -765,7 +766,7 @@ test('the queue’s plant filter narrows it, clearing it restores it, and a save
 test('the queue narrows to the acting role’s plant scope when the persona changes', async ({
   page,
 }) => {
-  await page.goto('/');
+  await enterMapCanvas(page);
   await switchRole(page, 'USR-03');
   await expect(page).toHaveURL(/\/canvas$/);
 
@@ -992,7 +993,7 @@ function dayOfQueueDateControl(text: string, context: string): string {
 test('the overview shows its tiles, changed-since list, risk-by-plant table and both charts, and its date marks, series table rows and revenue bars narrow the queue', async ({
   page,
 }) => {
-  await page.goto('/');
+  await enterMapCanvas(page);
   await primaryNavigation(page).getByRole('link', { name: 'Overview' }).click();
 
   await expect(page).toHaveURL(/\/overview$/);
@@ -1480,7 +1481,7 @@ test('the overview shows its tiles, changed-since list, risk-by-plant table and 
  * through the route, the screen's heading and its first row.
  */
 test('the overview’s primary action opens the exception queue', async ({ page }) => {
-  await page.goto('/');
+  await enterMapCanvas(page);
   await primaryNavigation(page).getByRole('link', { name: 'Overview' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Overview' })).toBeVisible();
   await expect(simulatedDataBadge(page)).toBeVisible();
