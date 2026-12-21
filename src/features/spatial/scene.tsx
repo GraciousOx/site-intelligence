@@ -4,7 +4,7 @@ import { Building, Display, Equipment, Footprint, FrontWall, zones } from './arc
 import { activate, anchors, caption, Graph, graphPosition, names } from './ontology';
 import type { SceneProps } from './ontology';
 import type { Camera } from './camera';
-import { money, num } from './recovery';
+import { money, num } from './format';
 import type { Lens, NodeId, Point, Zone } from './recovery';
 
 const aisle=[[402,249],[495,374],[899,484]] as const;
@@ -89,7 +89,7 @@ export function Scene({camera,lens,flow,dismiss,...props}:Omit<SceneProps,'hover
       <h3>{names[node]} · {f.ex.plantId}</h3>
       <small>{owner} · {f.ex.id}</small>
       <div className="row between"><b className="metric">{f.covered===null?'—':f.covered+'%'}</b><small>Units covered</small></div>
-      <p>{money(f.delayed)} in delayed revenue</p>
+      <p>{f.delayed===null?num(f.units)+' units late':money(f.delayed)+' in delayed revenue'}</p>
     </div>}
   </div>;
 }

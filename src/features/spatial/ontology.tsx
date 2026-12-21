@@ -1,7 +1,7 @@
 import { ClipboardText, CurrencyEur, Factory, Van, Package, Truck, User, Warehouse, Microscope, Cpu } from '@phosphor-icons/react';
 import type { KeyboardEvent } from 'react';
 import type { Frame, NodeId, Point, Zone } from './recovery';
-import { money, num, date } from './recovery';
+import { money, num, date } from './format';
 import { project } from './architecture';
 
 export const names: Record<NodeId,string>={
@@ -34,7 +34,17 @@ export const relations:Relation[]=[
   {from:'line',to:'order',verb:'Fulfils',route:true},
   {from:'order',to:'value',verb:'Commits',route:true},
 ];
-export function caption(id:NodeId,f:Frame,owner:string){
+// Visuals need only a projection of the case. The isolated public tour never imports the service.
+export type SceneFrame = Pick<Frame, 'chapter'|'status'|'projected'|'confirmed'|'total'|'units'|'covered'|'orders'> & {
+  ex: Pick<Frame['ex'],'id'|'type'|'lineId'|'materialId'|'plantId'|'purchaseOrderId'|'affectedLines'>;
+  delayed:number|null;
+  step:{orderId?:string};
+  plan:{levers:{airSets:number;transferSets:number}}|null|undefined;
+  reading:{unitsLate:number}|null|undefined;
+  stock?:{units:number}|undefined;
+  due?:{unitsLate:number}|undefined;
+};
+export function caption(id:NodeId,f:SceneFrame,owner:string){
   const {ex,step,stock,due}=f;
   switch(id){
     case 'dock':return ex.purchaseOrderId;
@@ -46,7 +56,7 @@ export function caption(id:NodeId,f:Frame,owner:string){
     case 'ship':return due ? (due.unitsLate?num(due.unitsLate)+' late':'On time') : ex.affectedLines[0]?date(ex.affectedLines[0].dueDate):ex.plantId;
     case 'owner':return owner;
     case 'order':return step.orderId??num(f.orders)+' orders';
-    case 'value':return money(f.delayed)+' delayed';
+    case 'value':return f.delayed===null?(f.units?num(f.units)+' late':'On time'):money(f.delayed)+' delayed';
   }
 }
 
@@ -55,7 +65,7 @@ export const activate=(run:()=>void)=>(e:KeyboardEvent<SVGGElement>)=>{
 };
 export type Selection=NodeId|Relation|null;
 export type SceneProps={
-  f:Frame; owner:string; selected:Selection; pick:(node:Selection)=>void;
+  f:SceneFrame; owner:string; selected:Selection; pick:(node:Selection)=>void;
   focus:(node:NodeId)=>void; hover:(node:NodeId|null)=>void;
 };
 export function graphPosition(id:NodeId,synthesis:boolean):Point{
