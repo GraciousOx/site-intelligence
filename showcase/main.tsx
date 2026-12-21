@@ -44,7 +44,7 @@ function Tour(){
   const f: SceneFrame = {
     chapter, projected, confirmed:false, units, orders:1, total:100, covered:100-units, delayed:null,
     step:{}, stock:{units:30-moved}, plan:{levers:{airSets:0,transferSets:moved}}, reading:{unitsLate:units},
-    ex:{type:'supply-delay',lineId:'Assembly',purchaseOrderId:'Inbound kits',materialId:'Parts kit',
+    ex:{type:'supply-delay',lineId:'Assembly line',purchaseOrderId:'Inbound kits',materialId:'Parts kit',
       plantId:'Demo factory',id:'Simulation',affectedLines:[]},
     status(id){
       if (id==='owner') return 'info';
@@ -94,7 +94,7 @@ function Tour(){
     </header>
     <div className="si-field">
       <Scene camera={camera} f={f} lens={lens} flow={flow} selected={selected} owner="Planning"
-        pick={pick} dismiss={close} focus={id=>camera.focus(lens==='Facility Twin'?anchors[id]:graphPosition(id,lens==='Synthesis'))}/>
+        pick={pick} dismiss={close} focus={id=>camera.focus(lens==='Facility Twin'?anchors[id]:graphPosition(id,lens==='Synthesis',camera.portrait))}/>
       {camera.view.k===1&&<>
         <button className="si-summary" onClick={review}>
           <span className="eyebrow row"><i className="dot" data-state={units?'bad':'good'}/>Supply recovery</span>
@@ -104,7 +104,7 @@ function Tour(){
         </button>
         <button className="si-recommend glass" onClick={review}>
           <span className="row between ai"><Sparkle/>{projected?'Simulation':'Recovery option'}<ArrowRight/></span>
-          <strong>Transfer {kits} spare kits</strong><p>{70+kits} of 100 units on time</p>
+          <strong>Transfer {kits} spare {kits===1?'kit':'kits'}</strong><p>{70+kits} of 100 units on time</p>
         </button>
       </>}
       <div className="si-tools glass">
@@ -137,7 +137,7 @@ function Tour(){
           </label>
           <div className="si-box stack" aria-live="polite"><span className="eyebrow">Dispatch forecast</span>
             <b className="metric">{70+kits}% on time</b>
-            <p>{30-kits} units late · {30-kits} spare kits remaining</p>
+            <p>{30-kits} {kits===29?'unit':'units'} late · {30-kits} spare {kits===29?'kit':'kits'} remaining</p>
           </div>
           <button className="action" onClick={()=>{jump(2);close()}}>Simulate on Twin <ArrowRight/></button>
           <button className="ghost" onClick={()=>{jump(1);close()}}>Return to baseline</button>

@@ -71,7 +71,8 @@ export function useCamera(){
     onPointerLeave(e:PointerEvent<SVGSVGElement>){if(!e.currentTarget.hasPointerCapture(e.pointerId))release(e)},
     onClickCapture(e:MouseEvent){if(moved.current && e.detail)e.stopPropagation()},
   };
-  return {surface,view,direct,handlers,scale,size,reset:()=>move(origin),
+  const portrait=size.w<680 && size.h>size.w*1.35;
+  return {surface,view,direct,handlers,scale,size,portrait,reset:()=>move(origin),
     zoom:(by:number)=>move(v=>about(v,by,[0,0])),
     focus:([x,y]:Point,k=1.72)=>move({k,x:(640-x)*scale*k,y:(345-y)*scale*k})};
 }

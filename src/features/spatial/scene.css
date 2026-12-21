@@ -40,3 +40,8 @@
 @keyframes si-rise{from{transform:translateY(12px);opacity:0}}
 @keyframes si-beacon{0%{transform:scale(.55);opacity:.7}85%,100%{transform:scale(1.85);opacity:0}}
 @keyframes si-flow{to{stroke-dashoffset:-30}}
+
+.si-graph[data-portrait=true] .node-label{font-size:20px}
+.si .si-graph[data-portrait=true] .node-meta{font-size:15px}
+.si .si-graph[data-portrait=true] .verb{font-size:16px}
+.si-graph[data-portrait=true] .node-meta{transform:translateY(4px)}

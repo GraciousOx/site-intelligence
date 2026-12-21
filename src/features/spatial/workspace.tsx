@@ -109,7 +109,7 @@ function Board({row,rows,detail,set,select,plants,approvals,health,badge,reviewI
   const focus=(node:NodeId)=>{
     const mode=lens==='Facility Twin'&&!physical(node)?'Synthesis':lens;
     setLens(mode);
-    camera.focus(mode==='Facility Twin'?anchors[node]:graphPosition(node,mode==='Synthesis'));
+    camera.focus(mode==='Facility Twin'?anchors[node]:graphPosition(node,mode==='Synthesis',camera.portrait));
   };
   const locate=(node:NodeId)=>{
     pick(node);focus(node);

@@ -20,8 +20,8 @@ export function Scene({camera,lens,flow,dismiss,...props}:Omit<SceneProps,'hover
   const twin=lens==='Facility Twin', overlay=lens==='Synthesis';
   const {view:{x,y,k},scale,size,direct}=camera;
   const zoomed=k>1.28;
-  const node=direct?null:over;
-  const [nx,ny]=node?(twin?anchors[node]:graphPosition(node,overlay)):[0,0];
+  const node=direct||size.w<680?null:over;
+  const [nx,ny]=node?(twin?anchors[node]:graphPosition(node,overlay,camera.portrait)):[0,0];
   const style={
     transform:'translate('+x+'px,'+y+'px) scale('+k+')',
     transition:direct?'none':undefined,
@@ -71,7 +71,7 @@ export function Scene({camera,lens,flow,dismiss,...props}:Omit<SceneProps,'hover
                 <path d={'M'+a+' '+b+'L'+u+' '+v} stroke="var(--signal)" strokeWidth="1.6" opacity=".8"/>
                 {active&&<circle className="beacon" cx={a} cy={b} r="13" fill="var(--signal)"/>}
                 <circle cx={a} cy={b} r={active?7:5} stroke="white" strokeWidth="2.5" fill="var(--signal)"/>
-                <g transform={'translate('+u+' '+v+') scale('+Math.max(.74,Math.min(1.28,1/(scale*k)))+')'}>
+                <g transform={'translate('+u+' '+v+') scale('+Math.max(.74,Math.min(1.84,1/(scale*k)))+')'}>
                   <rect x={-width/2} y="-17" rx="16" width={width} height={detail?53:34} fill="var(--paper)" stroke={active?'var(--signal)':'var(--line)'} strokeWidth="1.3"/>
                   <circle cx={15-width/2} r="4" fill="var(--signal)"/>
                   <text x="7" y="5" fontSize="14" fontWeight="600">{title}</text>
@@ -80,7 +80,7 @@ export function Scene({camera,lens,flow,dismiss,...props}:Omit<SceneProps,'hover
               </g>;
             })}
           </g>
-          {!twin && <g className="si-graph" key={lens}><Graph {...props} hover={hover} synthesis={overlay}/></g>}
+          {!twin && <g className="si-graph" data-portrait={camera.portrait} key={lens}><Graph {...props} portrait={camera.portrait} hover={hover} synthesis={overlay}/></g>}
         </svg>
       </g>
     </svg>
