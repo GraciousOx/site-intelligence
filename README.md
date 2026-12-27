@@ -21,10 +21,40 @@ For the seal-kit case, 12 of 130 combinations meet both dates. The lowest direct
 
 ### How the review improves
 
-- **Quick check** starts with the saved recommendation and replays any remembered quantities. It requests up to one local model proposal, then tries to trim each lever by up to two increments. With no feasible candidate, it checks the full grid. A partial search is labelled as a sample.
-- **Run full check** permits up to three successive model proposals with simulator feedback, then evaluates all allowed combinations. A guard rejects grids over 2,000 combinations. Every winner must pass a second simulator run. If no plan works, the agent returns no forecast.
-- The optional browser Prompt API is used only when a model is already available. It receives numerical constraints, demand and simulation results. The agent validates each proposal and falls back to the simulator if the model is unavailable or fails. An eight-second timeout limits model work. Closing the review cancels an active run.
-- **Remember this plan** opts in to local learning for one demo persona, plant and material. The browser retains the chosen priority and two quantities. Later checks can replace them only if the current simulator confirms the old plan remains feasible and scores the new one higher for that same priority. A changed priority needs a new opt-in. **Forget plan** removes the entry. These examples guide future searches without changing model weights or the application code. People sharing a browser profile can inspect its local storage.
+- **Quick check** starts with the saved recommendation and any remembered quantities. It tries to reduce each lever by up to two increments. If no candidate works it checks the full grid. Partial searches are labelled as samples.
+- **Run full check** evaluates each permitted combination. A guard caps the grid at 2,000 combinations. The winner must pass a second simulation before preview. Model proposals are disabled by default.
+- **Remember this plan** saves one priority and two quantities for the current persona, plant and material. Only an explicit save replaces a plan. The review disregards plans after 90 days. **Forget plan** removes the preference. People using the same browser profile can inspect local storage.
+
+## Try the engineering change workbench
+
+Select **Facility Twin → Workflows → Engineering change workbench** or use **⌘K** and type “engineering”. The [standalone demo](ui/workbench/Site-Intelligence-Workbench.html) also runs as a local HTML file. Download it before opening it in a browser. A browser with Web Crypto is required to record decisions. The embedded view shares the Facility Twin theme. File-based storage can vary by browser.
+
+1. Review ECN-4418. Waiting delays three orders worth $410,000 by nine days. Option B uses lot 79C and starts on Line 4 after scheduled calibration. Its direct cost is $18,400. Select another option to inspect the source records and see how much extra cost is estimated.
+2. Choose **Inventory shortage**. The 370-set shortfall blocks B. Compare the two remaining on-time routes. Try **All lots on hold**, **MES unavailable** and **Conflicting BOM units**. None can be approved. The timeout shows a timestamped snapshot.
+3. Return to **Revision B → C**. Log a decision and record a simulated actual cost and delivery outcome. Propose an extra inspection hour, replay all 16 checks, then approve the local lesson. Line 4 moves from 10:00 to 11:00. Roll it back to restore 10:00. An override requires a reason and must still satisfy every constraint.
+4. Switch the theme. Run the SD-8 outage check, expand the trace and export F-50 JSONL. The audit records the proposed and selected plans, overrides, outcomes and lesson history. Each record includes its predecessor’s hash. Keep an independent copy of the final digest to check for truncation.
+
+### Boundaries and verification
+
+This browser demo uses a finite catalog of four priced routes and a deterministic simulator. It optimizes direct cost among on-time choices and exposes constraint violations. The example includes a fixed scenario clock, integer USD cents and a manually reviewed scheduling preference. The original supply demo remains separate. All records are synthetic. The workbench has no model endpoint, automated prompt changes, ERP writes or equipment controls.
+
+The skill manifests and [golden cases](evals/golden/ecn_recovery_v1.yaml) ship unsigned. JSON in the golden file is a YAML 1.2 subset so the runner has no third-party dependencies. The browser enforces a local eligibility predicate and filters synthetic rows by scope. The [Rego contract](core/policy/pol_007.rego) can be tested separately with OPA. There is no live OPA, packet capture, production MILP service, database row-level security, customer key service or authenticated approver. The local log can be cleared or replaced by someone with browser access. Use synthetic data only.
+
+```sh
+npm run workbench
+npm run test:ecn
+opa test core/policy
+```
+
+The first command regenerates the offline HTML used by the app. The second checks the bundle against its sources and runs the 16 scenarios, skill tests, review, memory and audit checks. OPA is optional for the browser demo. For a separately controlled release, run the following in a clean checkout. Keep release keys and artifacts outside the repository.
+
+```sh
+node evals/runner/release.mjs manifest > ../ecn-manifest.json
+# Have the release owner sign the exact manifest bytes with Ed25519.
+npm run verify:ecn -- ../trusted-public-key.pem ../signature.bin
+```
+
+The detached signature gate covers the ECN bundle, tests, policy and skills. Protect the verifier and public key independently before relying on this check. No signing identity or deployment is included.
 
 Run the regression tests with `npm test -- src/features/spatial tests/source-checks`. They exercise the solver, model failure and retry paths, opt-in learning, theme controls and approval isolation.
 
@@ -166,7 +196,7 @@ Every number on a screen is computed: by the solver in `src/domain/solver/` for 
 
 ## What is simulated
 
-Everything the application displays is synthetic. The recovery agent can consult an on-device model. The application has no backend, database, sign-in or external connector. Fonts, icons and map boundaries are bundled. A browser test checks for foreign-origin requests.
+Everything the application displays is synthetic. The recovery agent runs with model calls disabled. The application has no backend, database, sign-in or external connector. Fonts, icons and map boundaries are bundled. A browser test checks for foreign-origin requests.
 
 - The assistant answers from a script. Its questions arrive with the seeded records, and each answer's numbers are computed at call time by the solver and the aggregations and filled into the sentence, so no figure is written into the answer text.
 - The six data sources — ERP, MES, Scheduling, PLM and QMS, Transport, and the market pack — are freshness records. Nothing is read from a customer system.

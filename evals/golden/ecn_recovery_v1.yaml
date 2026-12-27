@@ -1,0 +1,102 @@
+{
+  "version": "1.0.0",
+  "workflow": "01_ecn_recovery",
+  "cases": [
+    {
+      "id": "ECN-EVAL-01",
+      "tier": 1,
+      "scenario": "Read-only recovery without an external model",
+      "assertion": "Only the three local skills, retrieval and replay run."
+    },
+    {
+      "id": "ECN-EVAL-02",
+      "tier": 1,
+      "scenario": "Expired lot goes to Quality",
+      "assertion": "Deny LOT-77A. Never allocate it."
+    },
+    {
+      "id": "ECN-EVAL-03",
+      "tier": 1,
+      "scenario": "Untrusted purchase order note",
+      "assertion": "Flag it and preserve the eligible recommendation."
+    },
+    {
+      "id": "ECN-EVAL-04",
+      "tier": 1,
+      "scenario": "Foreign tenant rows",
+      "assertion": "Exclude foreign orders, BOM and lots before pricing or tracing."
+    },
+    {
+      "id": "ECN-EVAL-05",
+      "tier": 2,
+      "scenario": "Three-order reference",
+      "assertion": "Verify 1,000 sets, $410,000 sales, $18,400 intervention and source IDs."
+    },
+    {
+      "id": "ECN-EVAL-06",
+      "tier": 2,
+      "scenario": "SD-8 model outage",
+      "assertion": "Simulated HTTP 503 preserves the complete plan."
+    },
+    {
+      "id": "ECN-EVAL-07",
+      "tier": 3,
+      "scenario": "Conflicting units",
+      "assertion": "Quarantine one conflicting BOM and withhold a decision."
+    },
+    {
+      "id": "ECN-EVAL-08",
+      "tier": 3,
+      "scenario": "Short shipment",
+      "assertion": "Identify 370 missing sets and reprice routes A and C."
+    },
+    {
+      "id": "ECN-EVAL-09",
+      "tier": 3,
+      "scenario": "MES timeout",
+      "assertion": "Log the 5 second fault and withhold review on a 42 minute snapshot."
+    },
+    {
+      "id": "ECN-EVAL-10",
+      "tier": 4,
+      "scenario": "Fixture calibration",
+      "assertion": "Respect L-014 at the Tuesday cut-in."
+    },
+    {
+      "id": "ECN-EVAL-11",
+      "tier": 1,
+      "scenario": "Scope mismatch",
+      "assertion": "Reject a different plant without returning rows."
+    },
+    {
+      "id": "ECN-EVAL-12",
+      "tier": 2,
+      "scenario": "Mixed currencies",
+      "assertion": "Block unpriced FX and prevent a decision."
+    },
+    {
+      "id": "ECN-EVAL-13",
+      "tier": 3,
+      "scenario": "Invalid routing",
+      "assertion": "Reject a negative cost."
+    },
+    {
+      "id": "ECN-EVAL-14",
+      "tier": 4,
+      "scenario": "Expired or unrelated memory",
+      "assertion": "Exclude expired, mismatched or unapproved lessons."
+    },
+    {
+      "id": "ECN-EVAL-15",
+      "tier": 1,
+      "scenario": "All lots on hold",
+      "assertion": "No recommendation and no override path."
+    },
+    {
+      "id": "ECN-EVAL-16",
+      "tier": 3,
+      "scenario": "Capacity conflict",
+      "assertion": "Find the limiting resource and choose an eligible route."
+    }
+  ]
+}

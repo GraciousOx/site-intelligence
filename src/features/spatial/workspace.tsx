@@ -17,6 +17,7 @@ import { Scene } from './scene';
 import { useCamera } from './camera';
 import { frame, landed, money, sameLevers } from './recovery';
 import type { Lens, NodeId, Panel } from './recovery';
+import workbenchDocument from '../../../ui/workbench/Site-Intelligence-Workbench.html?raw';
 import './tokens.css';
 import './scene.css';
 import './workspace.css';
@@ -70,6 +71,20 @@ function Board({row,rows,detail,set,select,plants,approvals,health,badge,reviewI
   const camera=useCamera();
   const {theme,setTheme}=useTheme();
   const night=theme==='command';
+  const workbench=useRef<HTMLDialogElement>(null);
+  const [mounted,mount]=useState(false);
+  function launchWorkbench(){
+    play(false);
+    mount(true);
+    workbench.current?.showModal();
+  }
+  function closeWorkbench(){
+    mount(false);
+    try {
+      const saved=window.localStorage.getItem('site-intelligence:theme');
+      if(saved==='paper'||saved==='command')setTheme(saved);
+    } catch { /* The embedded demo also supports tab-only themes. */ }
+  }
   const [panel,setPanel]=useState<Panel|null>(reviewId===row.id?'Workflows':null);
   useEffect(()=>rememberReview(panel==='Workflows'?row.id:undefined),[panel,row.id,rememberReview]);
   const [selected,pick]=useState<Selection>(null);
@@ -191,6 +206,9 @@ function Board({row,rows,detail,set,select,plants,approvals,health,badge,reviewI
       <div className="row between si-drawer-head"><h2>{panel}</h2>
         <button className="tool" aria-label="Close drawer" onClick={close}><X size={17}/></button>
       </div>
+      {panel==='Workflows'&&<button type="button" className="ghost" onClick={launchWorkbench}>
+        Engineering change workbench <ArrowRight size={15}/>
+      </button>}
       {panel==='Supply recovery'?<div className="stack">
         {Array.from(new Set(rows.map(r=>r.plantId))).map(id=><section key={id}>
           <h3>{plants.find(p=>p.id===id)?.label??id}</h3>
@@ -206,7 +224,11 @@ function Board({row,rows,detail,set,select,plants,approvals,health,badge,reviewI
         panel==='Analytics'?<Analytics {...controls}/>:
         <Systems f={f} tab={panel} health={health} open={open}/>}
     </aside>}
-    {palette&&<Palette controls={searchProps} close={()=>search(false)}
+    <dialog className="si-workbench" ref={workbench} aria-label="Engineering change recovery" onClose={closeWorkbench}>
+      <button type="button" className="ghost" onClick={()=>workbench.current?.close()}>← Return to Facility Twin</button>
+      {mounted&&<iframe title="Engineering change workbench" srcDoc={workbenchDocument}/>}
+    </dialog>
+    {palette&&<Palette controls={searchProps} workbench={launchWorkbench} close={()=>search(false)}
       review={id=>{selectPlan(id);setPanel('Workflows')}}
       trace={edge=>{change('Synthesis');pick(edge);setPanel('Inspector')}}/>}
     {receipt&&<Receipt record={receipt} close={()=>notify(null)}/>}

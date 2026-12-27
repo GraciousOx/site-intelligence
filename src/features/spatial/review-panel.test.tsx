@@ -24,6 +24,10 @@ it('shares the toolbar theme and learns only from opted-in simulator runs', asyn
   expect(document.documentElement.dataset.theme).toBe('paper');
   fireEvent.click(view.getByLabelText('Workflows'));
   await view.findByLabelText('Recovery agent', {}, {timeout:5000});
+  fireEvent.click(view.getByRole('button',{name:/Engineering change workbench/}));
+  const workbench = view.getByRole('dialog',{name:'Engineering change recovery'});
+  expect(within(workbench).getByTitle('Engineering change workbench').getAttribute('srcdoc')).toContain('F-50');
+  fireEvent.click(within(workbench).getByRole('button',{name:/Return to Facility Twin/}));
   const panel=()=>within(view.getByLabelText('Recovery agent'));
   const run=(name:string)=>fireEvent.click(panel().getByRole('button',{name}));
   run('Quick check');
@@ -38,8 +42,10 @@ it('shares the toolbar theme and learns only from opted-in simulator runs', asyn
   expect(panel().getByText(/Remembered · Lowest direct cost/)).toBeTruthy();
   run('Run full check');
   await panel().findByText('€7,750 lower direct cost');
+  expect(localStorage.getItem(key)).toEqual(first);
+  run('Remember this plan');
   expect(localStorage.getItem(key)).not.toEqual(first);
-  expect(JSON.parse(localStorage.getItem(key)!)).toEqual({goal:'cost',levers:{airSets:350,transferSets:900}});
+  expect(JSON.parse(localStorage.getItem(key)!)).toMatchObject({goal:'cost',levers:{airSets:350,transferSets:900}});
   expect(view.container.querySelector('.si-board')).toHaveAttribute('data-preview','false');
   run('Preview on twin');
   expect(view.container.querySelector('.si-board')).toHaveAttribute('data-preview','true');

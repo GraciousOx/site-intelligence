@@ -1,0 +1,13 @@
+skill_id: material_shortage_replan
+version: "1.0.0"
+status: DEMO_UNSIGNED
+owner_role: Plant operations
+compatible_stacks: [S4-DEMO]
+permissions: ["read:sandbox_snapshot", "write:none"]
+entrypoint: "executor.mjs:evaluate"
+inputs: [route, impact, cutIn, lessons]
+outputs: [policy, cost, slippage, capacity, reasons, provenance, protects]
+llm_required: false
+verification_gate:
+  suite: test_skill.mjs
+  min_pass_rate: 1.0

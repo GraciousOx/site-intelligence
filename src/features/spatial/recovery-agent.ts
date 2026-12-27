@@ -1,6 +1,6 @@
 import { solveSupplyDelay } from '../../domain/solver/solve-supply-delay';
 import type { Levers, SolverCase, SolverResult } from '../../types';
-import { consultModel, readLevers } from './local-planner';
+import { readLevers } from './local-planner';
 import type { Goal, ModelRun, ModelStatus } from './local-planner';
 
 export type Lesson = { goal: Goal; levers: Levers };
@@ -68,7 +68,7 @@ function compare(a: SolverResult, b: SolverResult, goal: Goal) {
 // Proposals, including remembered ones, are untrusted. The same solver scores
 // every proposal and an independent replay must agree before showing a result.
 export async function reviewPlan(request: Request,
-  consult: (run: ModelRun) => Promise<ModelStatus> = consultModel,
+  consult: (run: ModelRun) => Promise<ModelStatus> = async () => 'unavailable' as const,
 ): Promise<Review> {
   const { input, goal, signal, lesson, depth } = request;
   const size = searchSize(input);

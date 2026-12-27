@@ -14,7 +14,10 @@
     "test": "vitest run",
     "build": "tsc --noEmit && vite build",
     "test:e2e": "playwright test",
-    "check": "npm run typecheck && npm test && npm run build && npm run test:e2e"
+    "workbench": "node ui/workbench/build.mjs",
+    "test:ecn": "node ui/workbench/build.mjs --check && node --test evals/runner/test_ecn.mjs agent/skills/*/test_skill.mjs",
+    "verify:ecn": "npm run test:ecn && node evals/runner/release.mjs verify",
+    "check": "npm run typecheck && npm test && npm run test:ecn && npm run build && npm run test:e2e"
   },
   "dependencies": {
     "@phosphor-icons/react": "2.1.10",

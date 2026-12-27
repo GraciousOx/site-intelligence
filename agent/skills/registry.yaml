@@ -1,0 +1,6 @@
+version: "1.0.0"
+production: []
+sandbox:
+  - ecn_bom_impact_trace/manifest.yaml
+  - supplier_lot_containment/manifest.yaml
+  - material_shortage_replan/manifest.yaml

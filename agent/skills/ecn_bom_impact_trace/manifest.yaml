@@ -1,0 +1,13 @@
+skill_id: ecn_bom_impact_trace
+version: "1.0.0"
+status: DEMO_UNSIGNED
+owner_role: Planning
+compatible_stacks: [S4-DEMO]
+permissions: ["read:sandbox_snapshot", "write:none"]
+entrypoint: "executor.mjs:traceImpact"
+inputs: [snapshot, scope]
+outputs: [orders, lots, part, demand, value, faults]
+llm_required: false
+verification_gate:
+  suite: test_skill.mjs
+  min_pass_rate: 1.0

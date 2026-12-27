@@ -1,0 +1,13 @@
+skill_id: supplier_lot_containment
+version: "1.0.0"
+status: DEMO_UNSIGNED
+owner_role: Quality engineering
+compatible_stacks: [S4-DEMO]
+permissions: ["read:sandbox_snapshot", "write:none"]
+entrypoint: "executor.mjs:qualify"
+inputs: [lot, part, day]
+outputs: [allow, rule, reason]
+llm_required: false
+verification_gate:
+  suite: test_skill.mjs
+  min_pass_rate: 1.0

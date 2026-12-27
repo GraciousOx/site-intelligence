@@ -1,0 +1,18 @@
+[
+  {
+    "id": "L-014",
+    "version": 1,
+    "tenant": "demo-industrial",
+    "plant": "STUTTGART-02",
+    "stack": "S4-DEMO",
+    "workflow": "01_ecn_recovery",
+    "equipment": "LINE-04/F-12",
+    "day": "Tuesday",
+    "kind": "avoid-calibration",
+    "status": "APPROVED_ACTIVE",
+    "origin": "DEMO-SEED-01",
+    "approvedBy": "Demo plant lead",
+    "approvedAt": "2026-12-01T00:00:00.000Z",
+    "due": "2027-03-01T00:00:00.000Z"
+  }
+]

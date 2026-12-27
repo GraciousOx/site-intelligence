@@ -86,7 +86,8 @@ export function Summary({f,open}:Controls){
   </>;
 }
 
-export function Palette({controls,close,review,trace}:{
+export function Palette({controls,close,review,trace,workbench}:{
+  workbench:()=>void;
   controls:Controls;close:()=>void;review:(id:string)=>void;trace:(edge:Relation)=>void;
 }){
   const {f,owner,open,change,locate}=controls;
@@ -105,6 +106,7 @@ export function Palette({controls,close,review,trace}:{
     ...[...tabs,...rails].map(([title])=>({title,run:()=>open(title)})),
     ...f.set.scenarios.filter(s=>s.constraintCheck==='pass').map(s=>({title:s.id+' · '+s.name+' · review action',run:()=>review(s.id)})),
     ...NAV_ITEMS.filter(i=>!i.disabledReason).map(i=>({title:i.label,run:()=>navigate(i.to,{state:{network:true}})})),
+    {title:'Engineering change workbench · Recovery agent',run:workbench},
     {title:'Search all identifiers',run:()=>open('Workspace')},
   ].filter(i=>fuzzy(i.title,query));
   function run(i:number){const item=items[i];if(item){close();item.run()}}

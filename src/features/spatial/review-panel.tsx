@@ -16,14 +16,15 @@ interface Props {
 }
 
 export function lessonKey(persona: string, plant: string, material: string) {
-  return 'si.recovery.v1.' + JSON.stringify([persona, plant, material]);
+  return 'si.recovery.v2.' + JSON.stringify([persona, plant, material]);
 }
 
 function loadLesson(key: string): Lesson | undefined {
   try {
     const value = JSON.parse(window.localStorage.getItem(key) ?? 'null');
     const levers = readLevers(value?.levers);
-    if (levers && (value.goal === 'idle' || value.goal === 'transfers' || value.goal === 'cost')) {
+    const age = Date.now() - value?.savedAt;
+    if (Number.isSafeInteger(value?.savedAt) && age >= 0 && age < 90 * 86400000 && levers && (value.goal === 'idle' || value.goal === 'transfers' || value.goal === 'cost')) {
       return { goal: value.goal, levers };
     }
   } catch { /* Storage is optional. Never block the simulator. */ }
@@ -61,7 +62,7 @@ function Outcome({ review, adjust, missing }: Pick<Props, 'adjust' | 'missing'> 
       <summary>How the agent checked the plan</summary>
       <p>{recall === 'replayed' ? 'Rechecked a remembered plan with current inputs.' :
         recall === 'outdated' ? 'Discarded an outdated plan that failed the current checks.' : 'Started from the saved recommendation.'}</p>
-      <p>{source === 'unavailable' ? 'No ready local model. Used the simulator alone.' :
+      <p>{source === 'unavailable' ? 'Model disabled. Used the simulator alone.' :
         source === 'interrupted' ? 'Local model interrupted. Continued with the simulator.' : 'Used the on-device model and simulator.'}
         {proposals > 0 && ' Checked ' + proposals + ' model proposals and rejected ' + rejected + '.'}</p>
       <p>Excluded missed dates and invalid quantities. Ranked by your priority, then direct cost.
@@ -87,7 +88,7 @@ function Agent({ input, saved, adjust, memoryKey, missing }: Props) {
 
   function remember(value: Lesson | undefined) {
     try {
-      if (value) window.localStorage.setItem(memoryKey, JSON.stringify(value));
+      if (value) window.localStorage.setItem(memoryKey, JSON.stringify({ ...value, savedAt: Date.now() }));
       else window.localStorage.removeItem(memoryKey);
       setLesson(value);
       setMessage(value ? 'Updated this browser’s starting plan for future checks.' : 'Forgot this preference.');
@@ -104,14 +105,11 @@ function Agent({ input, saved, adjust, memoryKey, missing }: Props) {
     setReview(undefined);
     setMessage('');
     try {
-      const result = await reviewPlan({ input, saved, lesson, goal, depth, signal: controller.signal });
+      const available = loadLesson(memoryKey);
+      setLesson(available);
+      const result = await reviewPlan({ input, saved, lesson: available, goal, depth, signal: controller.signal });
       if (controller.signal.aborted) return;
       setReview(result);
-      // Only improve a previously opted-in strategy. Do not overwrite a
-      // planner's revised/removed preference from another tab.
-      if (result.best && result.improvedLesson && JSON.stringify(loadLesson(memoryKey)) === JSON.stringify(lesson)) {
-        remember({ goal, levers: result.best.levers });
-      }
     } catch (error) {
       if (!controller.signal.aborted) setMessage(error instanceof Error ? error.message : 'Unable to verify this forecast.');
     } finally {
@@ -140,7 +138,7 @@ function Agent({ input, saved, adjust, memoryKey, missing }: Props) {
     {review && <Outcome review={review} adjust={adjust} missing={missing}/>}
     {review?.best && <div>
       <button className="chip" onClick={() => remember({ goal, levers: review.best!.levers })}>Remember this plan</button>
-      <p><small>Save this priority and quantities in this browser for this planner, plant and material. Future checks keep verified improvements automatically.</small></p>
+      <p><small>Save this priority and quantities in this browser for this planner, plant and material. Only this button replaces a saved plan. It expires after 90 days.</small></p>
     </div>}
     {lesson && <div className="row between wrap"><small>Remembered · {goals[lesson.goal]} · {num(lesson.levers.airSets)} by air, {num(lesson.levers.transferSets)} transferred</small>
       <button className="chip" disabled={busy} onClick={() => { remember(undefined); setReview(undefined); setGoal('cost'); }}>Forget plan</button>

@@ -209,3 +209,11 @@
   .si .beacon{opacity:.25}
   .si-pulse{display:none}
 }
+
+.si dialog.si-workbench {
+  position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;background:Canvas;color:CanvasText;
+}
+.si dialog.si-workbench[open] {display:flex;flex-direction:column;align-items:stretch}
+.si .si-workbench>.ghost {align-self:flex-start;margin:4px 12px}
+.si .si-workbench iframe {width:100%;flex:1;min-height:0;border:0}

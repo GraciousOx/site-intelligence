@@ -1,0 +1,25 @@
+# Local fixture contract. Only the identifiers below map to scheduling preferences.
+type: object
+required: [id, version, tenant, plant, stack, workflow, equipment, day, kind, status, origin]
+properties:
+  id: {enum: [L-014, L-041]}
+  version: {const: 1}
+  tenant: {type: string, minLength: 1}
+  plant: {type: string, minLength: 1}
+  stack: {type: string, minLength: 1}
+  workflow: {type: string, minLength: 1}
+  equipment: {const: LINE-04/F-12}
+  day: {const: Tuesday}
+  kind: {enum: [avoid-calibration, calibration-buffer]}
+  status: {enum: [CANDIDATE, SHADOW_VERIFIED, APPROVED_ACTIVE, DEPRECATED]}
+  origin: {type: string, minLength: 1}
+  approvedBy: {type: string}
+  approvedAt: {type: string, format: date-time}
+  due: {type: string, format: date-time}
+  replay: {const: "16/16"}
+if:
+  properties:
+    status: {const: APPROVED_ACTIVE}
+then:
+  required: [approvedBy, approvedAt, due]
+additionalProperties: false
