@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { ArrowRight, CaretDown, ChartLine, Cube, Database, FlowArrow, Graph, MagnifyingGlass,
-  Minus, Pause, Play, PlugsConnected, Plus, Scan, Stack, TreeStructure, X, Path, Crosshair, List, Sparkle, CirclesThreePlus } from '@phosphor-icons/react';
+  Moon, Sun, Minus, Pause, Play, PlugsConnected, Plus, Scan, Stack, TreeStructure, X, Path, Crosshair, List, Sparkle, CirclesThreePlus } from '@phosphor-icons/react';
 import { NAV_ITEMS } from '../../app/nav-items';
+import { useTheme } from '../../theme/theme-provider';
 import { DensitySwitch } from '../../theme/density-switch';
 import { RoleSwitcher } from '../../app/role-switcher';
 import { ScopeFilters } from '../../app/scope-filters';
@@ -22,6 +23,8 @@ export type Controls={
   change:(lens:Lens)=>void; open:(p:Panel)=>void; locate:(n:NodeId)=>void; search:()=>void;
 };
 export function Header({f,lens,panel,site,change,open,search}:Controls){
+  const {theme,setTheme}=useTheme();
+  const night=theme==='command';
   return <header className="si-bar glass">
     <div className="row si-brand">
       <button className="tool" aria-label="Workspace menu" title="Workspace menu" onClick={()=>open('Workspace')}>
@@ -38,6 +41,10 @@ export function Header({f,lens,panel,site,change,open,search}:Controls){
     <nav className="row si-nav" aria-label="AI and human teaming">
       {tabs.map(([tab,Icon])=><button className="tool" key={tab} aria-pressed={panel===tab}
         aria-label={tab} title={tab} onClick={()=>open(tab)}><Icon size={18}/><span>{tab}</span></button>)}
+      <button type="button" className="tool" aria-label="Dark mode" aria-pressed={night}
+        title={night?'Switch to light mode':'Switch to dark mode'} onClick={()=>setTheme(night?'paper':'command')}>
+        {night?<Sun size={19} aria-hidden="true"/>:<Moon size={19} aria-hidden="true"/>}
+      </button>
       <button className="tool si-search" aria-label="Search commands and records" onClick={search}><MagnifyingGlass size={17}/><kbd>⌘K</kbd></button>
     </nav>
   </header>;

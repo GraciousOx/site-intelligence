@@ -9,9 +9,24 @@ Site Intelligence is a browser-based demonstration of how a manufacturing team c
 1. Open the planner’s **Facility Twin** at `/canvas` and select Receiving to inspect the purchase order. Switch to **Ontology** to follow dependencies or **Synthesis** to see them over the plant. The facility is an illustrative layout. The case, quantities and dates come from the scoped demonstration service.
 2. Open **Workflows** to compare plans. **Simulate on Twin** previews the selected plan. For cases with a replay model, adjust the air freight and transfer quantities. Custom forecasts stay local to the preview. Only saved plans can enter approval.
 3. To review the seeded request, switch the demo role in Workflows to Head of supply chain. Inspect the effects on service kits, enter a decision note and confirm. The receipt links to the audit log for users with audit access. A failed step remains visible for review.
-4. Use **Workspace menu → Map canvas** for the network view, filters and the existing investigation tools. The menu also contains the Daylight and Night shift theme control.
+4. Use **Workspace menu → Map canvas** for the network view, filters and the existing investigation tools. Use the moon or sun next to Search to switch **Dark mode**. The toolbar and the Workspace menu share one saved theme.
 
 Use `1`, `2` and `3` for the three views, `O` for the overlay, `F` for flow paths and `R` to reset the camera. Space toggles playback. Press `/` or Cmd/Ctrl+K to find a record, relationship or plan. Escape exits a preview or closes the open panel.
+
+## Challenge a recovery plan
+
+In **Facility Twin → Workflows → Recovery agent**, select a priority and **Run full check**. This panel appears on open cases with a saved recommendation and a replay model. Every order must arrive on time. Rank the feasible plans by direct cost, deferred kits or idle days. Direct cost breaks ties. **Preview on twin** displays the result. The agent has no approval or execution tool. Custom quantities remain a forecast, and the existing approval process applies only to saved scenarios.
+
+For the seal-kit case, 12 of 130 combinations meet both dates. The lowest direct cost uses 350 sets by air and 900 transfers. It reduces modeled spending from €21,300 to €13,550, while idle time rises from 10 to 10.83 working days. Both plans defer 900 service kits for 10 working days. Direct cost excludes the cost of idle time and deferrals. The simulation assumes all recovered sets are available on day one. Confirm delivery timing before relying on these results.
+
+### How the review improves
+
+- **Quick check** starts with the saved recommendation and replays any remembered quantities. It requests up to one local model proposal, then tries to trim each lever by up to two increments. With no feasible candidate, it checks the full grid. A partial search is labelled as a sample.
+- **Run full check** permits up to three successive model proposals with simulator feedback, then evaluates all allowed combinations. A guard rejects grids over 2,000 combinations. Every winner must pass a second simulator run. If no plan works, the agent returns no forecast.
+- The optional browser Prompt API is used only when a model is already available. It receives numerical constraints, demand and simulation results. The agent validates each proposal and falls back to the simulator if the model is unavailable or fails. An eight-second timeout limits model work. Closing the review cancels an active run.
+- **Remember this plan** opts in to local learning for one demo persona, plant and material. The browser retains the chosen priority and two quantities. Later checks can replace them only if the current simulator confirms the old plan remains feasible and scores the new one higher for that same priority. A changed priority needs a new opt-in. **Forget plan** removes the entry. These examples guide future searches without changing model weights or the application code. People sharing a browser profile can inspect its local storage.
+
+Run the regression tests with `npm test -- src/features/spatial tests/source-checks`. They exercise the solver, model failure and retry paths, opt-in learning, theme controls and approval isolation.
 
 ## Run
 
@@ -151,11 +166,11 @@ Every number on a screen is computed: by the solver in `src/domain/solver/` for 
 
 ## What is simulated
 
-Everything the application displays is synthetic. There is no backend, no database, no model, no sign-in and no connector, and the application makes no request to any host other than its own: the fonts, the icons and the map boundaries are bundled in this repository, and a browser test fails on any foreign-origin request.
+Everything the application displays is synthetic. The recovery agent can consult an on-device model. The application has no backend, database, sign-in or external connector. Fonts, icons and map boundaries are bundled. A browser test checks for foreign-origin requests.
 
 - The assistant answers from a script. Its questions arrive with the seeded records, and each answer's numbers are computed at call time by the solver and the aggregations and filled into the sentence, so no figure is written into the answer text.
 - The six data sources — ERP, MES, Scheduling, PLM and QMS, Transport, and the market pack — are freshness records. Nothing is read from a customer system.
-- The four models are placeholders in the record set. No model is called, and the assistant's model selector chooses between a labelled in-boundary entry and an external entry that the policy rules block whenever the context carries confidential material.
+- The four models in the assistant are placeholders. Its scripted replies are separate from the recovery agent. The assistant's model selector chooses between a labelled in-boundary entry and an external entry that the policy rules block whenever the context carries confidential material.
 - Market intelligence is synthetic. The competitive atlas is a simulated market-intelligence pack: every competitor element carries `Simulated market intelligence`, every competitor name carries the tag `Synthetic company`, and no number anywhere blends a first-party value with a market-intelligence value — the series are drawn and labelled apart, and no aggregate sums across the two.
 - The audit chain is a browser-side mechanism. It computes a real SHA-256 chain over the seeded events and every action taken, and "Verify chain" recomputes it in the page, which demonstrates the linkage and reports where a break falls. It is labelled `Simulated control`, and it goes no further than that: a page served to a reader cannot establish that a stored record has gone unaltered, and nothing on screen says otherwise.
 - Every deployment and control posture is declared configuration, labelled `Declared, not verified`. The top bar's sovereignty pill states the declared position and is tagged `Simulated control`; the sovereignty screen shows, for each row, the status "Declared", the record behind it and the date it was last declared; the outbound endpoints are listed with counts computed from audit events over a thirty-day window. The application does not establish sovereignty, prevent copying or resist tampering, and nothing on screen claims that it does.

@@ -5,6 +5,7 @@ import { RoleSwitcher } from '../../app/role-switcher';
 import { useActiveUser, useService } from '../../services/service-provider';
 import { FREE_TEXT_MAX_LENGTH, SOURCE_LABELS } from '../../types';
 import type { Approval, Levers, WriteBack } from '../../types';
+import { ReviewPanel, lessonKey } from './review-panel';
 import { date, frontier, money, num } from './recovery';
 import type { Frame, NodeId } from './recovery';
 
@@ -52,11 +53,12 @@ type Props={
 
 function LeversForm({f,adjust}:Pick<Props,'f'|'adjust'>){
   const input=f.set.replayCase;
-  const options=useMemo(()=>input?frontier(input):[],[input]);
+  const [expanded,setExpanded]=useState(false);
+  const options=useMemo(()=>input&&expanded?frontier(input):[],[input,expanded]);
   if(!input||!f.plan)return null;
   const current=f.plan.levers;
   const cheapest=options[0], fewest=options.reduce((best,s)=>best && best.levers.transferSets<=s.levers.transferSets?best:s,cheapest);
-  return <details className="si-disclosure" open={!f.preset||undefined}>
+  return <details className="si-disclosure" open={!f.preset||undefined} onToggle={e=>setExpanded(e.currentTarget.open)}>
     <summary>Adjust air freight and transfers</summary>
     <div className="stack">
       {(['airSets','transferSets'] as const).map(key=><label key={key}>
@@ -141,6 +143,7 @@ export function Workflow(props:Props){
   const decided=f.history.find(a=>a.scenarioId===preset?.id&&a.status!=='pending');
   const noChange=preset===f.baseline;
   const served=preset?.id===set.recommendedId;
+  const recommended=options.find(s=>s.id===set.recommendedId);
   return <div className="stack">
     <span className="eyebrow">{ex.id} · {ex.status}</span>
     <h2>{ex.title}</h2>
@@ -155,6 +158,9 @@ export function Workflow(props:Props){
           <span>{s.ordersOnTime} / {s.ordersTotal}</span><span>{num(s.unitsLate)}</span><span>{money(s.addedCostEur)}</span>
         </button>)}
       </div>
+      {user && set.replayCase && recommended && ex.status==='open' &&
+        <ReviewPanel input={set.replayCase} saved={recommended.levers} missing={f.detail.missingInputs}
+          memoryKey={lessonKey(user.id,ex.plantId,ex.materialId)} adjust={props.adjust}/>}
       <LeversForm {...props}/>
       <div className="si-box stack">
         <b className="row ai"><Sparkle weight="duotone" size={17}/>{served?'Recommended plan':preset?'Selected plan':'Custom forecast'}</b>

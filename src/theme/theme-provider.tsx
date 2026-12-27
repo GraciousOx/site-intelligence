@@ -1,9 +1,8 @@
 /**
- * The single owner of the `data-theme` and `data-density` attributes on `<html>`, and of the only
- * two preferences the application persists.
+ * The single owner of the `data-theme` and `data-density` attributes on `<html>`, and of the
+ * two visual preferences. Optional recovery lessons have separate per-planner storage.
  *
- * Fixed by specification §4.1-§4.3 (the two themes and the 32 px / 44 px density scale), contracts
- * §1 (state lives in memory, with theme and density the only values written to browser storage),
+ * Fixed by specification §4.1-§4.3 (the two themes and the 32 px / 44 px density scale),
  * AAP 0.5.3 (Paper is the default theme) and AAP 0.12.4 (the density each persona starts on).
  *
  * Both attributes are applied while this module is first evaluated, before any component renders, and

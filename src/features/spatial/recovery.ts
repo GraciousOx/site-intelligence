@@ -1,4 +1,5 @@
 import { solveSupplyDelay } from '../../domain/solver/solve-supply-delay';
+import { combinations } from './recovery-agent';
 import { DEMO_CLOCK } from '../../types';
 import type {
   Approval, ExceptionDetail, ExceptionRow, Levers, Scenario, ScenarioSet, SolverCase, SolverResult,
@@ -31,14 +32,10 @@ export function chapters(detail:ExceptionDetail, set:ScenarioSet): Chapter[] {
 
 // A sweep is read-only. Calling solveScenario on each slider tick would append spurious audit events.
 export function frontier(input:SolverCase) {
-  const {airSets,transferSets} = input;
-  if (airSets.step <= 0 || transferSets.step <= 0) return [];
   const feasible: SolverResult[] = [];
-  for (let a=0; a<=airSets.max; a+=airSets.step) {
-    for (let t=0; t<=transferSets.max; t+=transferSets.step) {
-      const plan=solveSupplyDelay(input,{airSets:a,transferSets:t});
-      if (plan.constraintCheck==='pass' && plan.unitsLate===0) feasible.push(plan);
-    }
+  for (const levers of combinations(input)) {
+    const plan=solveSupplyDelay(input,levers);
+    if (plan.constraintCheck==='pass' && plan.unitsLate===0) feasible.push(plan);
   }
   return feasible.sort((a,b)=>a.addedCostEur-b.addedCostEur);
 }

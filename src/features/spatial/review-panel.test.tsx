@@ -1,0 +1,54 @@
+import { act, fireEvent, render, cleanup, within } from '@testing-library/react';
+import { createMemoryRouter, RouterProvider } from 'react-router';
+import { afterEach, expect, it } from 'vitest';
+import { AppShell } from '../../app/app';
+import { AppProviders, useShellStore } from '../../app/providers';
+import { appRoutes } from '../../app/router';
+
+afterEach(()=>{
+  cleanup();
+  localStorage.clear();
+  useShellStore.getState().resetShell();
+});
+
+it('shares the toolbar theme and learns only from opted-in simulator runs', async () => {
+  const router=createMemoryRouter([{path:'/',element:<AppShell/>,children:appRoutes}]);
+  const view=await act(async()=>render(<AppProviders><RouterProvider router={router}/></AppProviders>));
+  const toggle=await view.findByRole('button',{name:'Dark mode'},{timeout:12000});
+  fireEvent.click(toggle);
+  expect(toggle).toHaveAttribute('aria-pressed','true');
+  expect(localStorage.getItem('site-intelligence:theme')).toBe('command');
+  fireEvent.click(view.getByLabelText('Workspace menu'));
+  fireEvent.click(view.getByText('Daylight theme'));
+  expect(toggle).toHaveAttribute('aria-pressed','false');
+  expect(document.documentElement.dataset.theme).toBe('paper');
+  fireEvent.click(view.getByLabelText('Workflows'));
+  await view.findByLabelText('Recovery agent', {}, {timeout:5000});
+  const panel=()=>within(view.getByLabelText('Recovery agent'));
+  const run=(name:string)=>fireEvent.click(panel().getByRole('button',{name}));
+  run('Quick check');
+  await panel().findByText('Remember this plan');
+  const stored=()=>Object.keys(localStorage).find(k=>k.startsWith('si.recovery.'));
+  expect(stored()).toBeUndefined();
+  run('Remember this plan');
+  const key=stored()!;
+  const first=localStorage.getItem(key);
+  fireEvent.click(view.getByLabelText('Close drawer'));
+  fireEvent.click(view.getByLabelText('Workflows'));
+  expect(panel().getByText(/Remembered · Lowest direct cost/)).toBeTruthy();
+  run('Run full check');
+  await panel().findByText('€7,750 lower direct cost');
+  expect(localStorage.getItem(key)).not.toEqual(first);
+  expect(JSON.parse(localStorage.getItem(key)!)).toEqual({goal:'cost',levers:{airSets:350,transferSets:900}});
+  expect(view.container.querySelector('.si-board')).toHaveAttribute('data-preview','false');
+  run('Preview on twin');
+  expect(view.container.querySelector('.si-board')).toHaveAttribute('data-preview','true');
+  expect(view.container.querySelector('aside .action')).toBeNull();
+  run('Forget plan');
+  expect(stored()).toBeUndefined();
+  run('Fewest deferred kits');
+  run('Run full check');
+  await panel().findByText('€2,150 lower direct cost');
+  expect(stored()).toBeUndefined();
+  router.dispose();
+},30000);
